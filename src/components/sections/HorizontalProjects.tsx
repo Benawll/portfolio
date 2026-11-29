@@ -1,15 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, ArrowUpRight, ZoomIn } from 'lucide-react';
 import { PROJECTS, type Project } from '../../data/projects';
 import { CANDIDATE_PROFILE } from '../../data/skills';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { applyEditorialTheme } from '../../lib/theme';
 import { MediaLightbox } from '../ui/MediaFrame';
-
-gsap.registerPlugin(ScrollTrigger);
 
 function ProjectShowcaseCard({
   project,
@@ -155,7 +150,6 @@ function ProjectShowcaseCard({
 
 export function HorizontalProjects() {
   const { t } = useLanguage();
-  const sectionRef = useRef<HTMLElement>(null);
   const [lightboxProject, setLightboxProject] = useState<Project | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
@@ -164,40 +158,15 @@ export function HorizontalProjects() {
     setLightboxIndex(0);
   };
 
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) {
-      return;
-    }
-
-    const themeTrigger = ScrollTrigger.create({
-      trigger: section,
-      start: 'top 60%',
-      end: 'bottom 45%',
-      invalidateOnRefresh: true,
-      onEnter: () => applyEditorialTheme('dark'),
-      onEnterBack: () => applyEditorialTheme('dark'),
-      onLeave: () => applyEditorialTheme('light'),
-      onLeaveBack: () => applyEditorialTheme('light'),
-    });
-
-    ScrollTrigger.refresh();
-
-    return () => {
-      themeTrigger.kill();
-    };
-  }, []);
-
   const lightboxItems =
     lightboxProject?.media.filter((item) => item.type === 'image') ?? [];
 
   return (
     <>
       <section
-        ref={sectionRef}
         id="projects"
         aria-labelledby="projects-heading"
-        className="relative border-t border-border py-24 lg:py-32"
+        className="relative border-t border-border bg-surface/40 py-24 lg:py-32"
       >
         <div className="mx-auto max-w-7xl px-6 lg:px-10">
           {/* Editorial section header */}

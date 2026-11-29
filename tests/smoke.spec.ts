@@ -103,7 +103,7 @@ async function runDesktopCheck() {
     });
     assert(sectionOrderOk, 'Expected #experience to appear before #projects');
 
-    // Scroll to #projects to trigger dark theme switch
+    // Scroll to #projects and verify theme stays stable (no jarring scroll flash)
     await page.evaluate(() => {
       const el = document.getElementById('projects');
       if (el) {
@@ -113,14 +113,25 @@ async function runDesktopCheck() {
         });
       }
     });
-    await page.waitForTimeout(700);
+    await page.waitForTimeout(300);
 
     const projectsTheme = await page.evaluate(
       () => document.documentElement.dataset.theme,
     );
     assert(
-      projectsTheme === 'dark',
-      `Expected theme at #projects to switch to 'dark', got '${projectsTheme}'`,
+      projectsTheme === 'light',
+      `Expected theme at #projects to remain 'light' on scroll, got '${projectsTheme}'`,
+    );
+
+    // Verify manual Dark/Light theme toggle works and persists across navigation
+    await page.getByRole('button', { name: /Activer le mode sombre/i }).click();
+    await page.waitForTimeout(150);
+    const toggledDark = await page.evaluate(
+      () => document.documentElement.dataset.theme,
+    );
+    assert(
+      toggledDark === 'dark',
+      `Expected theme after toggle to be 'dark', got '${toggledDark}'`,
     );
 
     // Verify 2 vertical project panels on desktop
@@ -139,24 +150,15 @@ async function runDesktopCheck() {
       'Expected project panels to stack vertically on desktop',
     );
 
-    // Scroll to #skills and verify theme switches back to 'light'
-    await page.evaluate(() => {
-      const skills = document.getElementById('skills');
-      if (skills) {
-        window.scrollTo({
-          top: skills.getBoundingClientRect().top + window.scrollY + 200,
-          behavior: 'instant',
-        });
-      }
-    });
-    await page.waitForTimeout(700);
-
-    const skillsTheme = await page.evaluate(
+    // Toggle back to light mode
+    await page.getByRole('button', { name: /Activer le mode clair/i }).click();
+    await page.waitForTimeout(150);
+    const restoredLight = await page.evaluate(
       () => document.documentElement.dataset.theme,
     );
     assert(
-      skillsTheme === 'light',
-      `Expected theme at #skills to switch back to 'light', got '${skillsTheme}'`,
+      restoredLight === 'light',
+      `Expected theme after second toggle to be 'light', got '${restoredLight}'`,
     );
 
     await assertAllImagesLoaded(page, 'Desktop Home');

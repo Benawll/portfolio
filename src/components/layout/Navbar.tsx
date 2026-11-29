@@ -5,6 +5,7 @@ import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { CANDIDATE_PROFILE } from '../../data/skills';
 import { LanguageToggle } from '../ui/LanguageToggle';
+import { ThemeToggle } from '../ui/ThemeToggle';
 import { useSmoothScroll } from './SmoothScrollProvider';
 
 export function Navbar() {
@@ -94,7 +95,8 @@ export function Navbar() {
         </nav>
 
         {/* Controls */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          <ThemeToggle />
           <LanguageToggle />
 
           <a

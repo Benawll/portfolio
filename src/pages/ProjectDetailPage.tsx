@@ -10,7 +10,6 @@ import {
   getProjectBySlug,
 } from '../data/projects';
 import { useLanguage } from '../i18n/LanguageContext';
-import { applyEditorialTheme } from '../lib/theme';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 import { ArchitectureDiagram } from '../components/ui/ArchitectureDiagram';
@@ -48,7 +47,6 @@ export function ProjectDetailPage() {
   const nextProject = project ? getNextProject(project.slug) : undefined;
 
   useEffect(() => {
-    applyEditorialTheme('light', true);
     setLightboxSrc(null);
     setFailedSources(new Set());
 

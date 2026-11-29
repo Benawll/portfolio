@@ -136,6 +136,38 @@ describe('Portfolio App', () => {
     expect(screen.getByText(/Matrice technique/i)).toBeInTheDocument();
   });
 
+  it('toggles between light and dark theme and persists preference', async () => {
+    const user = userEvent.setup();
+    renderAt('/');
+
+    await screen.findByRole('heading', {
+      level: 1,
+      name: /Ingénierie Data/i,
+    });
+
+    expect(document.documentElement.dataset.theme).toBe('light');
+
+    const toDarkBtn = screen.getByRole('button', {
+      name: /Activer le mode sombre/i,
+    });
+    await user.click(toDarkBtn);
+
+    await waitFor(() => {
+      expect(document.documentElement.dataset.theme).toBe('dark');
+    });
+    expect(window.localStorage.getItem('portfolio-theme')).toBe('dark');
+
+    const toLightBtn = screen.getByRole('button', {
+      name: /Activer le mode clair/i,
+    });
+    await user.click(toLightBtn);
+
+    await waitFor(() => {
+      expect(document.documentElement.dataset.theme).toBe('light');
+    });
+    expect(window.localStorage.getItem('portfolio-theme')).toBe('light');
+  });
+
   it('filters SkillsMatrix by category across both tiers', async () => {
     const user = userEvent.setup();
     renderAt('/');

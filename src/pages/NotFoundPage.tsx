@@ -3,7 +3,6 @@ import { Link } from 'react-router';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { PROJECTS } from '../data/projects';
 import { useLanguage } from '../i18n/LanguageContext';
-import { applyEditorialTheme } from '../lib/theme';
 import { Navbar } from '../components/layout/Navbar';
 import { Footer } from '../components/layout/Footer';
 
@@ -11,7 +10,6 @@ export function NotFoundPage() {
   const { t, lang } = useLanguage();
 
   useEffect(() => {
-    applyEditorialTheme('light', true);
     document.title = `404 — ${t.meta.title}`;
     return () => {
       document.title = t.meta.title;

@@ -7,7 +7,8 @@
    ========================================================================== */
 
 :root {
-  /* Reference constants — Light Editorial (Sections 1, 2, 4, 5) */
+  color-scheme: light;
+  /* Reference constants — Light Editorial (default) */
   --theme-light-bg: #f5f2eb;
   --theme-light-surface: #ece8df;
   --theme-light-fg: #141413;
@@ -43,8 +44,9 @@
   --grain-opacity: 0.03;
 }
 
-/* Explicit dark surface scope (fallback / standalone dark sections) */
+/* Explicit dark theme scope (user toggle) */
 [data-theme='dark'] {
+  color-scheme: dark;
   --bg: var(--theme-dark-bg);
   --surface: var(--theme-dark-surface);
   --fg: var(--theme-dark-fg);
@@ -91,6 +93,9 @@
     background-color: var(--bg);
     color: var(--fg);
     overflow-x: clip;
+    transition:
+      background-color 220ms ease,
+      color 220ms ease;
   }
 
   ::selection {

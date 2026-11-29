@@ -1,37 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useState } from 'react';
 import { ArrowUpRight, Check, Copy, Mail } from 'lucide-react';
 import { CANDIDATE_PROFILE } from '../../data/skills';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { applyEditorialTheme } from '../../lib/theme';
-
-gsap.registerPlugin(ScrollTrigger);
 
 export function ContactSection() {
   const { t } = useLanguage();
-  const sectionRef = useRef<HTMLElement>(null);
   const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) {
-      return;
-    }
-
-    const trigger = ScrollTrigger.create({
-      trigger: section,
-      start: 'top 65%',
-      end: 'bottom bottom',
-      onEnter: () => applyEditorialTheme('dark'),
-      onEnterBack: () => applyEditorialTheme('dark'),
-      onLeaveBack: () => applyEditorialTheme('light'),
-    });
-
-    return () => {
-      trigger.kill();
-    };
-  }, []);
 
   const handleCopyEmail = async () => {
     try {
@@ -56,10 +30,9 @@ export function ContactSection() {
 
   return (
     <section
-      ref={sectionRef}
       id="contact"
       aria-labelledby="contact-heading"
-      className="border-t border-border py-28 lg:py-36"
+      className="border-t border-border bg-surface/40 py-28 lg:py-36"
     >
       <div className="mx-auto max-w-7xl px-6 lg:px-10">
         {/* Eyebrow & status */}
