@@ -131,7 +131,7 @@ function AgentFlowDiagram({ isFr }: { isFr: boolean }) {
         • Trace Inspector
       </text>
       <text x="40" y="258" fill={C.tech} fontSize="10" fontFamily={C.mono}>
-        Vitest 11 · 81.86%
+        Vitest 12 · 79.85%
       </text>
 
       {/* Arrow UI -> FastAPI */}
@@ -219,7 +219,7 @@ function AgentFlowDiagram({ isFr }: { isFr: boolean }) {
         GET /metrics
       </text>
       <text x="282" y="258" fill={C.tech} fontSize="10" fontFamily={C.mono}>
-        Pytest 47 · 95%
+        Pytest 54 · 94%
       </text>
 
       {/* Arrow FastAPI -> LangGraph */}
@@ -406,7 +406,7 @@ function AgentFlowDiagram({ isFr }: { isFr: boolean }) {
         fontWeight="600"
         fontFamily={C.mono}
       >
-        Recall@5: 95.0%
+        Recall@5: 96.0% (12 docs)
       </text>
 
       {/* 2. Redis 7 */}
@@ -439,7 +439,7 @@ function AgentFlowDiagram({ isFr }: { isFr: boolean }) {
         Redis 7 (Cache &amp; DLQ)
       </text>
       <text x="704" y="211" fill={C.muted} fontSize="10" fontFamily={C.mono}>
-        Semantic Cache (cos ≥ 0.92)
+        Semantic Cache (cos ≥ 0.70)
       </text>
       <text x="704" y="228" fill={C.muted} fontSize="10" fontFamily={C.mono}>
         Webhook Dead-Letter Queue
@@ -452,7 +452,7 @@ function AgentFlowDiagram({ isFr }: { isFr: boolean }) {
         fontWeight="600"
         fontFamily={C.mono}
       >
-        -20.0% LLM calls
+        Warm P50: 47.7 ms (16% hits)
       </text>
 
       {/* 3. Prometheus + Grafana */}
@@ -495,7 +495,7 @@ function AgentFlowDiagram({ isFr }: { isFr: boolean }) {
         fontWeight="600"
         fontFamily={C.mono}
       >
-        P50 3.52 ms · P95 4.68 ms
+        Cold 1.60 s · Warm 47.7 ms
       </text>
 
       {/* Footer legend */}
@@ -571,7 +571,7 @@ function PulseLakeDiagram({ isFr }: { isFr: boolean }) {
         Kafka API · EV Telemetry
       </text>
       <text x="38" y="149" fill={C.muted} fontSize="10" fontFamily={C.mono}>
-        100 000 events / 5.92 s
+        100 000 events / 3.17 s
       </text>
       <text
         x="38"
@@ -581,7 +581,7 @@ function PulseLakeDiagram({ isFr }: { isFr: boolean }) {
         fontWeight="600"
         fontFamily={C.mono}
       >
-        16 892 evt/s
+        31 504 evt/s (Redpanda)
       </text>
 
       <line
@@ -605,7 +605,7 @@ function PulseLakeDiagram({ isFr }: { isFr: boolean }) {
         strokeWidth="1.25"
         strokeDasharray="5 4"
       />
-      <rect x="254" y="51" width="236" height="18" fill={C.bg} />
+      <rect x="254" y="51" width="256" height="18" fill={C.bg} />
       <text
         x="260"
         y="63"
@@ -615,7 +615,7 @@ function PulseLakeDiagram({ isFr }: { isFr: boolean }) {
         fontFamily={C.mono}
         letterSpacing="1"
       >
-        PYSPARK MEDALLION + PANDERA (54.47 s)
+        PYSPARK MEDALLION · RULES (39.66 s)
       </text>
 
       {/* Bronze */}
@@ -689,7 +689,7 @@ function PulseLakeDiagram({ isFr }: { isFr: boolean }) {
         fontSize="9.5"
         fontFamily={C.mono}
       >
-        92 993 valid
+        93 069 valid
       </text>
 
       <line
@@ -770,7 +770,7 @@ function PulseLakeDiagram({ isFr }: { isFr: boolean }) {
         fontWeight="600"
         fontFamily={C.mono}
       >
-        Quarantine · 4 952 rows (4.95%)
+        Quarantine · 4 887 rows (4.89%)
       </text>
       <text
         x="529"
@@ -832,7 +832,7 @@ function PulseLakeDiagram({ isFr }: { isFr: boolean }) {
         fontWeight="600"
         fontFamily={C.mono}
       >
-        dbt build: 6.35 s
+        31/31 tests · 1.60 s
       </text>
 
       {/* Down arrow from Silver/Gold to MLOps row */}
@@ -868,10 +868,10 @@ function PulseLakeDiagram({ isFr }: { isFr: boolean }) {
         LightGBM + MLflow Registry
       </text>
       <text x="42" y="293" fill={C.muted} fontSize="10" fontFamily={C.mono}>
-        Train 74 394 / Test 18 599
+        Split 80/20 (t → t+1) · 70.9k / 17.7k
       </text>
       <text x="42" y="311" fill={C.muted} fontSize="10" fontFamily={C.mono}>
-        Accuracy 0.9999 · ROC-AUC 1.0
+        ROC-AUC 0.8838 · PR-AUC 0.6124
       </text>
       <text
         x="42"
@@ -881,7 +881,7 @@ function PulseLakeDiagram({ isFr }: { isFr: boolean }) {
         fontWeight="600"
         fontFamily={C.mono}
       >
-        F1 Score: 0.9995
+        F1 0.7193 (Prec 0.739 · Rec 0.700)
       </text>
 
       {/* Connector from Silver vertical line to LightGBM and Evidently */}
@@ -966,7 +966,7 @@ function PulseLakeDiagram({ isFr }: { isFr: boolean }) {
         fontWeight="600"
         fontFamily={C.mono}
       >
-        P50 6.10 ms · P95 7.14 ms
+        P50 5.99 ms · P95 7.98 ms
       </text>
 
       {/* 6. Evidently AI Drift CronJob */}
@@ -990,10 +990,10 @@ function PulseLakeDiagram({ isFr }: { isFr: boolean }) {
         Evidently AI · K8s CronJob
       </text>
       <text x="672" y="293" fill={C.muted} fontSize="10" fontFamily={C.mono}>
-        92 993 ref vs 5 000 drifted batch
+        93 069 ref vs 5 000 drifted batch
       </text>
       <text x="672" y="311" fill={C.muted} fontSize="10" fontFamily={C.mono}>
-        {isFr ? 'Rapport HTML en 14.51 s' : 'HTML report in 14.51 s'}
+        {isFr ? 'Rapport HTML en 4.13 s' : 'HTML report in 4.13 s'}
       </text>
       <text
         x="672"
@@ -1015,351 +1015,6 @@ function PulseLakeDiagram({ isFr }: { isFr: boolean }) {
   );
 }
 
-function AwllDiskUtilityDiagram({ isFr }: { isFr: boolean }) {
-  return (
-    <svg
-      viewBox="0 0 960 400"
-      className="h-auto w-full select-none"
-      role="img"
-      aria-label={
-        isFr
-          ? "Schéma d'architecture logicielle d'Awll Disk Utility"
-          : 'Awll Disk Utility software architecture diagram'
-      }
-    >
-      <title>
-        {isFr
-          ? 'Architecture Desktop WPF + WebView2 — Awll Disk Utility'
-          : 'WPF + WebView2 Desktop Architecture — Awll Disk Utility'}
-      </title>
-      <ArrowDefs idPrefix="aw" />
-
-      <rect x="0" y="0" width="960" height="400" fill={C.bg} />
-
-      <text
-        x="28"
-        y="30"
-        fill={C.muted}
-        fontSize="10"
-        fontFamily={C.mono}
-        letterSpacing="1.6"
-      >
-        FIG 04 — WINDOWS DESKTOP ARCHITECTURE · C# .NET 6 + WPF + WEBVIEW2 + WIN32
-      </text>
-      <line x1="28" y1="42" x2="932" y2="42" stroke={C.border} strokeWidth="1" />
-
-      {/* Left: WebView2 UI */}
-      <rect
-        x="28"
-        y="76"
-        width="206"
-        height="252"
-        fill={C.surface}
-        stroke={C.ink}
-        strokeWidth="1.25"
-      />
-      <rect x="28" y="76" width="206" height="24" fill={C.ink} />
-      <text x="40" y="92" fill={C.bg} fontSize="10" fontFamily={C.mono}>
-        PRESENTATION · WEBVIEW2
-      </text>
-      <text
-        x="40"
-        y="122"
-        fill={C.ink}
-        fontSize="12.5"
-        fontWeight="600"
-        fontFamily={C.mono}
-      >
-        Light / Dark UI
-      </text>
-      <text x="40" y="146" fill={C.muted} fontSize="10" fontFamily={C.mono}>
-        • Space Lens Treemap
-      </text>
-      <text x="40" y="166" fill={C.muted} fontSize="10" fontFamily={C.mono}>
-        • {isFr ? 'Audit multi-disques' : 'Multi-drive audit'}
-      </text>
-      <text x="40" y="186" fill={C.muted} fontSize="10" fontFamily={C.mono}>
-        • {isFr ? 'Doublons SHA-256' : 'SHA-256 duplicates'}
-      </text>
-      <text x="40" y="206" fill={C.muted} fontSize="10" fontFamily={C.mono}>
-        • {isFr ? 'Enquête forensique' : 'Forensic inspector'}
-      </text>
-      <rect
-        x="40"
-        y="236"
-        width="182"
-        height="76"
-        fill={C.bg}
-        stroke={C.accent}
-        strokeWidth="1"
-      />
-      <text
-        x="50"
-        y="256"
-        fill={C.accent}
-        fontSize="10"
-        fontWeight="600"
-        fontFamily={C.mono}
-      >
-        Dry-Run Modal
-      </text>
-      <text x="50" y="274" fill={C.muted} fontSize="9.5" fontFamily={C.mono}>
-        {isFr ? 'Prévisualisation obligatoire' : 'Mandatory preview'}
-      </text>
-      <text x="50" y="290" fill={C.muted} fontSize="9.5" fontFamily={C.mono}>
-        {isFr ? 'avant toute suppression' : 'before every deletion'}
-      </text>
-
-      {/* Bidirectional bridge */}
-      <line
-        x1="234"
-        y1="202"
-        x2="298"
-        y2="202"
-        stroke={C.accent}
-        strokeWidth="1.5"
-        markerStart="url(#aw-arrow-accent)"
-        markerEnd="url(#aw-arrow-accent)"
-      />
-      <text
-        x="266"
-        y="188"
-        textAnchor="middle"
-        fill={C.accent}
-        fontSize="9.5"
-        fontWeight="600"
-        fontFamily={C.mono}
-      >
-        IPC
-      </text>
-      <text
-        x="266"
-        y="218"
-        textAnchor="middle"
-        fill={C.muted}
-        fontSize="9"
-        fontFamily={C.mono}
-      >
-        Bridge
-      </text>
-
-      {/* Center: C# / .NET 6 Systems Engine */}
-      <rect
-        x="304"
-        y="66"
-        width="348"
-        height="274"
-        fill="none"
-        stroke={C.ink}
-        strokeWidth="1.25"
-        strokeDasharray="5 4"
-      />
-      <rect x="316" y="57" width="234" height="18" fill={C.bg} />
-      <text
-        x="322"
-        y="69"
-        fill={C.ink}
-        fontSize="10"
-        fontWeight="600"
-        fontFamily={C.mono}
-        letterSpacing="0.8"
-      >
-        WPF HOST · C# / .NET 6 ENGINE
-      </text>
-
-      {/* Module 1: Space Lens */}
-      <rect
-        x="322"
-        y="86"
-        width="312"
-        height="72"
-        fill={C.surface}
-        stroke={C.tech}
-        strokeWidth="1.25"
-      />
-      <text
-        x="336"
-        y="108"
-        fill={C.ink}
-        fontSize="11.5"
-        fontWeight="600"
-        fontFamily={C.mono}
-      >
-        Scanners/ · FileSystemEnumerator
-      </text>
-      <text x="336" y="126" fill={C.muted} fontSize="9.5" fontFamily={C.mono}>
-        {isFr
-          ? 'Indexation bottom-up sans allocation FileInfo'
-          : 'Zero-allocation bottom-up indexing (no FileInfo)'}
-      </text>
-      <text
-        x="336"
-        y="145"
-        fill={C.tech}
-        fontSize="10"
-        fontWeight="600"
-        fontFamily={C.mono}
-      >
-        Space Lens navigation: 0 ms
-      </text>
-
-      {/* Module 2: SHA-256 3-stage pipeline */}
-      <rect
-        x="322"
-        y="170"
-        width="312"
-        height="74"
-        fill={C.surface}
-        stroke={C.ink}
-        strokeWidth="1"
-      />
-      <text
-        x="336"
-        y="192"
-        fill={C.ink}
-        fontSize="11.5"
-        fontWeight="600"
-        fontFamily={C.mono}
-      >
-        Services/ · SHA-256 3-Stage Parallel
-      </text>
-      <text x="336" y="211" fill={C.muted} fontSize="9.5" fontFamily={C.mono}>
-        1. Size Filter → 2. Partial Hash (H/M/T)
-      </text>
-      <text x="336" y="229" fill={C.accent} fontSize="9.5" fontFamily={C.mono}>
-        3. Full Parallel SHA-256 on collisions only
-      </text>
-
-      {/* Module 3: Forensic + Optional AI */}
-      <rect
-        x="322"
-        y="256"
-        width="312"
-        height="68"
-        fill={C.surface}
-        stroke={C.ink}
-        strokeWidth="1"
-      />
-      <text
-        x="336"
-        y="278"
-        fill={C.ink}
-        fontSize="11.5"
-        fontWeight="600"
-        fontFamily={C.mono}
-      >
-        Models/ · Forensic &amp; Opt-in Gemini AI
-      </text>
-      <text x="336" y="297" fill={C.muted} fontSize="9.5" fontFamily={C.mono}>
-        {isFr
-          ? 'Classification hors-ligne + mode IA optionnel'
-          : 'Offline classification + optional AI mode'}
-      </text>
-      <text x="336" y="313" fill={C.muted} fontSize="9.5" fontFamily={C.mono}>
-        MainWindow.xaml.cs · MVVM
-      </text>
-
-      {/* Right Column: Win32 Safety & Release */}
-      <line
-        x1="652"
-        y1="148"
-        x2="698"
-        y2="148"
-        stroke={C.tech}
-        strokeWidth="1.25"
-        markerEnd="url(#aw-arrow-tech)"
-      />
-      <rect
-        x="704"
-        y="76"
-        width="228"
-        height="136"
-        fill={C.surface}
-        stroke={C.tech}
-        strokeWidth="1.25"
-      />
-      <rect x="704" y="76" width="228" height="22" fill={C.tech} />
-      <text x="716" y="91" fill={C.bg} fontSize="9.5" fontFamily={C.mono}>
-        WIN32 OS SAFETY
-      </text>
-      <text
-        x="716"
-        y="118"
-        fill={C.ink}
-        fontSize="11"
-        fontWeight="600"
-        fontFamily={C.mono}
-      >
-        SHQueryRecycleBin
-      </text>
-      <text x="716" y="137" fill={C.muted} fontSize="9.5" fontFamily={C.mono}>
-        • {isFr ? 'Corbeille Win32 par défaut' : 'Win32 Recycle Bin default'}
-      </text>
-      <text x="716" y="155" fill={C.muted} fontSize="9.5" fontFamily={C.mono}>
-        • {isFr ? 'Résidus $R* détectés' : 'Orphaned $R* detection'}
-      </text>
-      <text x="716" y="176" fill={C.tech} fontSize="9.5" fontFamily={C.mono}>
-        Protected: System32,
-      </text>
-      <text x="716" y="192" fill={C.tech} fontSize="9.5" fontFamily={C.mono}>
-        Java, NVIDIA NGX
-      </text>
-
-      {/* Release & Quality box */}
-      <line
-        x1="652"
-        y1="274"
-        x2="698"
-        y2="274"
-        stroke={C.ink}
-        strokeWidth="1.25"
-        markerEnd="url(#aw-arrow-ink)"
-      />
-      <rect
-        x="704"
-        y="228"
-        width="228"
-        height="100"
-        fill={C.surface}
-        stroke={C.ink}
-        strokeWidth="1.25"
-      />
-      <text
-        x="716"
-        y="251"
-        fill={C.ink}
-        fontSize="11.5"
-        fontWeight="600"
-        fontFamily={C.mono}
-      >
-        Awll.Tests &amp; Release
-      </text>
-      <text
-        x="716"
-        y="272"
-        fill={C.tech}
-        fontSize="10"
-        fontWeight="600"
-        fontFamily={C.mono}
-      >
-        23 / 23 xUnit PASS
-      </text>
-      <text x="716" y="292" fill={C.muted} fontSize="9.5" fontFamily={C.mono}>
-        Setup (.NET 4.8): ~62.8 MB
-      </text>
-      <text x="716" y="310" fill={C.muted} fontSize="9.5" fontFamily={C.mono}>
-        Portable (.NET 6): ~68.0 MB
-      </text>
-
-      {/* Footer */}
-      <line x1="28" y1="368" x2="932" y2="368" stroke={C.border} strokeWidth="1" />
-      <text x="28" y="386" fill={C.muted} fontSize="9.5" fontFamily={C.mono}>
-        BUILD-RELEASE.PS1 · AUTOMATED XUNIT GATE · SINGLE-FILE PORTABLE + IN-PLACE UPGRADE INSTALLER
-      </text>
-    </svg>
-  );
-}
-
 export function ArchitectureDiagram({ projectId }: ArchitectureDiagramProps) {
   const { lang } = useLanguage();
   const isFr = lang === 'fr';
@@ -1372,9 +1027,6 @@ export function ArchitectureDiagram({ projectId }: ArchitectureDiagramProps) {
             <AgentFlowDiagram isFr={isFr} />
           )}
           {projectId === 'pulselake-mlops' && <PulseLakeDiagram isFr={isFr} />}
-          {projectId === 'awll-disk-utility' && (
-            <AwllDiskUtilityDiagram isFr={isFr} />
-          )}
         </div>
       </div>
     </figure>

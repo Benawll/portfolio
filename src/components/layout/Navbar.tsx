@@ -22,8 +22,8 @@ export function Navbar() {
   });
 
   const navItems = [
-    { href: '#projects', label: t.nav.projects },
     { href: '#experience', label: t.nav.experience },
+    { href: '#projects', label: t.nav.projects },
     { href: '#skills', label: t.nav.skills },
     { href: '#contact', label: t.nav.contact },
   ];

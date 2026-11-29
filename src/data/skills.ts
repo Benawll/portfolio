@@ -2,9 +2,11 @@ import type { LocalizedText } from '../i18n/LanguageContext';
 
 export type SkillCategoryId =
   | 'data-cloud'
-  | 'ai-mlops'
   | 'full-stack'
+  | 'ai-mlops'
   | 'quality-devops';
+
+export type SkillTier = 'core' | 'project';
 
 export interface SkillCategory {
   id: SkillCategoryId;
@@ -14,6 +16,7 @@ export interface SkillCategory {
 export interface SkillItem {
   name: string;
   category: SkillCategoryId;
+  tier: SkillTier;
   proofs: string[];
   note?: LocalizedText;
 }
@@ -24,12 +27,12 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     label: { fr: 'Data & Cloud', en: 'Data & Cloud' },
   },
   {
-    id: 'ai-mlops',
-    label: { fr: 'IA & MLOps', en: 'AI & MLOps' },
+    id: 'full-stack',
+    label: { fr: 'Full-Stack & Backend', en: 'Full-Stack & Backend' },
   },
   {
-    id: 'full-stack',
-    label: { fr: 'Full-Stack', en: 'Full-Stack' },
+    id: 'ai-mlops',
+    label: { fr: 'IA & ML', en: 'AI & ML' },
   },
   {
     id: 'quality-devops',
@@ -38,147 +41,144 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
 ];
 
 export const SKILLS: SkillItem[] = [
-  // Data & Cloud
+  // =========================================================================
+  // TIER 1 — SOCLE PRATIQUÉ EN ENTREPRISE & FORMATION
+  // =========================================================================
   {
-    name: 'Python (ETL, Pandas, NumPy)',
+    name: 'Python (ETL, traitement de données, Pandas, NumPy)',
     category: 'data-cloud',
-    proofs: ['Engie Vianeo', 'PulseLake MLOps', 'AgentFlow Studio'],
+    tier: 'core',
+    proofs: ['ENGIE Vianeo', 'Umeå University', 'PulseLake', 'AgentFlow'],
   },
   {
-    name: 'AWS (Lambda, S3, EventBridge, Athena)',
+    name: 'AWS (Lambda, S3, EventBridge, Athena, Secrets Manager)',
     category: 'data-cloud',
-    proofs: ['Engie Vianeo'],
+    tier: 'core',
+    proofs: ['ENGIE Vianeo'],
   },
   {
-    name: 'Databricks & Parquet / Avro',
+    name: 'Databricks, Parquet / Avro & Power BI',
     category: 'data-cloud',
-    proofs: ['Engie Vianeo', 'PulseLake MLOps'],
+    tier: 'core',
+    proofs: ['ENGIE Vianeo'],
   },
   {
-    name: 'PySpark & Pandera (Medallion)',
+    name: 'SQL / SOQL, Oracle Database & MySQL',
     category: 'data-cloud',
+    tier: 'core',
+    proofs: ['Sopra Steria', 'ENGIE Vianeo', 'Albearson'],
+  },
+  {
+    name: 'Java 17 (Quarkus), JPA / JPQL & MapStruct',
+    category: 'full-stack',
+    tier: 'core',
+    proofs: ['Sopra Steria', 'ENGIE Digital'],
+  },
+  {
+    name: 'Angular & TypeScript',
+    category: 'full-stack',
+    tier: 'core',
+    proofs: ['Sopra Steria', 'ENGIE Digital'],
+  },
+  {
+    name: 'Architecture Hexagonale, Clean Arch & API REST / Swagger',
+    category: 'full-stack',
+    tier: 'core',
+    proofs: ['Sopra Steria', 'ENGIE Digital', 'AgentFlow Studio'],
+  },
+  {
+    name: 'PHP (MVC) & Interfaces d’administration CRUD',
+    category: 'full-stack',
+    tier: 'core',
+    proofs: ['Albearson'],
+  },
+  {
+    name: 'PyTorch, Hugging Face (DistilBERT, Flan-T5) & Scikit-learn',
+    category: 'ai-mlops',
+    tier: 'core',
+    proofs: ['Umeå University (NLP)'],
+  },
+  {
+    name: 'TensorFlow / Keras, CNN, ResNet, Transformers & DQN',
+    category: 'ai-mlops',
+    tier: 'core',
+    proofs: ['Umeå University (AV & NLP)'],
+  },
+  {
+    name: 'Cypress (Gherkin), JUnit, GitLab CI, Concourse & SonarQube',
+    category: 'quality-devops',
+    tier: 'core',
+    proofs: ['Sopra Steria'],
+  },
+
+  // =========================================================================
+  // TIER 2 — EXPLORÉ SUR PROJETS PERSONNELS (ASSISTÉS PAR IA)
+  // =========================================================================
+  {
+    name: 'PySpark Medallion & Contrat qualité Pandera',
+    category: 'data-cloud',
+    tier: 'project',
     proofs: ['PulseLake MLOps'],
   },
   {
     name: 'Redpanda / Kafka Streaming',
     category: 'data-cloud',
+    tier: 'project',
     proofs: ['PulseLake MLOps'],
   },
   {
-    name: 'dbt Core, DuckDB & GCP BigQuery',
+    name: 'dbt Core (DuckDB local & cible GCP BigQuery)',
     category: 'data-cloud',
+    tier: 'project',
     proofs: ['PulseLake MLOps'],
   },
   {
-    name: 'SQL / SOQL, PostgreSQL & Oracle',
+    name: 'PostgreSQL 16 (pgvector, tsvector) & Redis 7',
     category: 'data-cloud',
-    proofs: ['Sopra Steria', 'Engie Vianeo', 'AgentFlow Studio'],
-  },
-  {
-    name: 'Power BI',
-    category: 'data-cloud',
-    proofs: ['Engie Vianeo'],
-  },
-
-  // AI & MLOps
-  {
-    name: 'LangGraph & Hybrid RAG (pgvector + RRF)',
-    category: 'ai-mlops',
+    tier: 'project',
     proofs: ['AgentFlow Studio'],
   },
   {
-    name: 'Redis Semantic Cache & LLMOps Eval',
-    category: 'ai-mlops',
-    proofs: ['AgentFlow Studio'],
-  },
-  {
-    name: 'LightGBM, MLflow & Evidently AI',
-    category: 'ai-mlops',
-    proofs: ['PulseLake MLOps'],
-  },
-  {
-    name: 'PyTorch, Hugging Face (DistilBERT, Flan-T5)',
-    category: 'ai-mlops',
-    proofs: ['Umeå University (NLP)'],
-  },
-  {
-    name: 'TensorFlow / Keras, CNN, ResNet, Transformers',
-    category: 'ai-mlops',
-    proofs: ['Umeå University (AV & NLP)'],
-  },
-  {
-    name: 'Reinforcement Learning (DQN, Gymnasium, SB3)',
-    category: 'ai-mlops',
-    proofs: ['Umeå University (AV)'],
-  },
-
-  // Full-Stack
-  {
-    name: 'Java (Quarkus), JPA / JPQL & MapStruct',
+    name: 'FastAPI (REST / SSE) & Pydantic v2',
     category: 'full-stack',
-    proofs: ['Sopra Steria', 'Engie Digital'],
+    tier: 'project',
+    proofs: ['AgentFlow Studio', 'PulseLake MLOps'],
   },
   {
-    name: 'Angular & TypeScript',
+    name: 'React 19, Vite, Tailwind CSS & Vitest',
     category: 'full-stack',
-    proofs: ['Sopra Steria', 'Engie Digital'],
-  },
-  {
-    name: 'React 19, Vite & Tailwind CSS',
-    category: 'full-stack',
+    tier: 'project',
     proofs: ['AgentFlow Studio', 'Portfolio'],
   },
   {
-    name: 'FastAPI (REST / SSE) & Swagger',
-    category: 'full-stack',
-    proofs: ['AgentFlow Studio', 'PulseLake MLOps'],
+    name: 'LangGraph, RAG Hybride (RRF) & Cache sémantique Redis',
+    category: 'ai-mlops',
+    tier: 'project',
+    proofs: ['AgentFlow Studio'],
   },
   {
-    name: 'Hexagonal Architecture, DDD & Clean Arch',
-    category: 'full-stack',
-    proofs: ['Sopra Steria', 'Engie Digital', 'AgentFlow Studio'],
-  },
-  {
-    name: 'C#, .NET 6, WPF, WebView2 & Win32 API',
-    category: 'full-stack',
-    proofs: ['Awll Disk Utility'],
-  },
-  {
-    name: 'PHP (MVC) & MySQL',
-    category: 'full-stack',
-    proofs: ['Albearson'],
-  },
-
-  // Quality & DevOps
-  {
-    name: 'Pytest, Vitest, Cypress (Gherkin), xUnit, JUnit',
-    category: 'quality-devops',
-    proofs: ['AgentFlow Studio', 'Sopra Steria', 'Awll Disk Utility'],
-  },
-  {
-    name: 'Ruff, Mypy (strict) & SonarQube',
-    category: 'quality-devops',
-    proofs: ['AgentFlow Studio', 'PulseLake MLOps', 'Sopra Steria'],
-  },
-  {
-    name: 'Docker & Docker Compose',
-    category: 'quality-devops',
-    proofs: ['AgentFlow Studio', 'PulseLake MLOps'],
-  },
-  {
-    name: 'Terraform, Kubernetes & kubeconform',
-    category: 'quality-devops',
+    name: 'LightGBM, MLflow Registry & Evidently AI (drift)',
+    category: 'ai-mlops',
+    tier: 'project',
     proofs: ['PulseLake MLOps'],
   },
   {
-    name: 'Prometheus & Grafana',
+    name: 'Pytest, Ruff & Mypy (strict)',
     category: 'quality-devops',
+    tier: 'project',
     proofs: ['AgentFlow Studio', 'PulseLake MLOps'],
   },
   {
-    name: 'GitHub Actions, Concourse & GitLab CI',
+    name: 'Docker Compose, GitHub Actions, Prometheus & Grafana',
     category: 'quality-devops',
-    proofs: ['Sopra Steria', 'AgentFlow Studio', 'PulseLake MLOps'],
+    tier: 'project',
+    proofs: ['AgentFlow Studio', 'PulseLake MLOps'],
+  },
+  {
+    name: 'Notions Terraform & Kubernetes (validation CI kubeconform)',
+    category: 'quality-devops',
+    tier: 'project',
+    proofs: ['PulseLake MLOps'],
   },
 ];
 

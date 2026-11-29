@@ -76,6 +76,9 @@ export function ExperienceTimeline() {
             <h2 id="experience-heading" className="display-section text-fg">
               {t.experience.title}
             </h2>
+            <p className="mt-4 text-sm leading-relaxed text-fg-muted">
+              {t.experience.subtitle}
+            </p>
 
             {/* Sticky step tracker */}
             <ol className="mt-10 hidden border-l border-border lg:block">
@@ -133,9 +136,12 @@ export function ExperienceTimeline() {
                       </span>
                     </div>
 
-                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+                    <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm">
                       <span className="font-medium text-fg">
                         {pick(exp.role)}
+                      </span>
+                      <span className="font-mono-metric border border-accent/40 bg-surface px-2 py-0.5 text-[10px] tracking-[0.08em] text-accent uppercase">
+                        {pick(exp.contractType)}
                       </span>
                       <span className="text-fg-muted" aria-hidden="true">
                         ·

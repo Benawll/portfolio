@@ -29,109 +29,314 @@ export interface Project {
   tagline: LocalizedText;
   summary: LocalizedText;
   role: LocalizedText;
+  methodology: LocalizedText;
   highlightMetrics: ProjectMetric[];
   allMetrics: ProjectMetric[];
   media: ProjectMedia[];
   problem: LocalizedText;
   architectureSummary: LocalizedText;
   decisions: EngineeringDecision[];
+  limitations: LocalizedText[];
   stack: string[];
 }
 
 export const PROJECTS: Project[] = [
   {
-    id: 'agentflow-studio',
-    slug: 'agentflow-studio',
+    id: 'pulselake-mlops',
+    slug: 'pulselake-mlops',
     index: '01',
-    name: 'AgentFlow Studio',
+    name: 'PulseLake MLOps',
     year: '2026',
-    repoUrl: 'https://github.com/Benawll/Agentflow-studio',
+    repoUrl: 'https://github.com/Benawll/PulseLake-MLOps',
     category: {
-      fr: 'Plateforme Full-Stack IA-Native & LLMOps',
-      en: 'AI-Native Full-Stack & LLMOps Platform',
+      fr: 'Projet personnel · Data Engineering & ML (télémétrie VE)',
+      en: 'Personal project · Data Engineering & ML (EV Telemetry)',
     },
     tagline: {
-      fr: 'Agent LangGraph, RAG Hybride (pgvector + FTS RRF), cache sémantique Redis et observabilité Prometheus/Grafana en architecture hexagonale.',
-      en: 'LangGraph agent, Hybrid RAG (pgvector + FTS RRF), Redis semantic cache, and Prometheus/Grafana observability in Hexagonal Architecture.',
+      fr: 'Pipeline local bout-en-bout sur télémétrie synthétique de bornes VE : Redpanda, PySpark Medallion, dbt Core (DuckDB), prédiction LightGBM t→t+1 (MLflow) et drift Evidently AI.',
+      en: 'Local end-to-end pipeline on synthetic EV charging telemetry: Redpanda, PySpark Medallion, dbt Core (DuckDB), t→t+1 LightGBM prediction (MLflow), and Evidently AI drift checks.',
     },
     summary: {
-      fr: "Plateforme Full-Stack & LLMOps conçue en architecture hexagonale, DDD et TDD : graphe LangGraph à 3 nœuds, recherche hybride fusionnée par Reciprocal Rank Fusion (k=60), webhooks idempotents avec backoff exponentiel et DLQ, et interface React 19 avec streaming SSE et citations cliquables.",
-      en: 'Full-Stack & LLMOps platform built with Hexagonal Architecture, DDD, and TDD: 3-node LangGraph agent, Reciprocal Rank Fusion (k=60) Hybrid RAG, idempotent webhooks with exponential backoff & DLQ, and a React 19 UI with SSE streaming and clickable citations.',
+      fr: "Projet personnel conçu dans le prolongement de mon stage chez ENGIE Vianeo (mobilité électrique, budget 0 €) : ingestion de 100 000 événements synthétiques dans Redpanda, couches Bronze/Silver/Quarantine/Gold en PySpark, modèles dbt testés sur DuckDB, prédiction de panne à court terme (t → t+1) avec découpage chronologique sous MLflow, API FastAPI et monitoring Evidently AI.",
+      en: 'Personal project extending my ENGIE Vianeo internship (EV mobility, €0 budget): 100,000 synthetic events ingested into Redpanda, Bronze/Silver/Quarantine/Gold layers in PySpark, dbt analytics models tested on DuckDB, chronological t → t+1 fault prediction tracked in MLflow, FastAPI scoring API, and Evidently AI drift monitoring.',
     },
     role: {
-      fr: 'Conception, Architecture & Développement Full-Stack / LLMOps',
-      en: 'Design, Architecture & Full-Stack / LLMOps Engineering',
+      fr: 'Cadrage, architecture cible, validation locale Docker & audit critique (implémentation assistée par agents IA)',
+      en: 'Scoping, target architecture, local Docker verification & critical audit (AI-agent-assisted implementation)',
+    },
+    methodology: {
+      fr: "J'ai défini le cas d'usage métier (en écho à mon stage chez ENGIE Vianeo), le schéma Medallion, les règles de quarantaine et les critères de validation CI. L'implémentation a été accélérée à l'aide d'agents de développement IA (Antigravity), suivie d'une reprise critique : correction d'un biais initial de séparabilité ML (passage d'une classification instantanée à une prédiction chronologique `t → t+1` avec bruit), exécution réelle de la stack Docker (Redpanda, MinIO, MLflow, Prometheus) et vérification complète des tests.",
+      en: 'I defined the domain use case (echoing my ENGIE Vianeo internship), Medallion layout, quarantine rules, and CI quality gates. Implementation was accelerated using AI coding agents (Antigravity), followed by a critical review pass: fixing an initial ML separability bias (moving from instantaneous classification to noisy chronological `t → t+1` prediction), running the full local Docker stack (Redpanda, MinIO, MLflow, Prometheus), and verifying all automated tests.',
     },
     highlightMetrics: [
       {
-        label: { fr: 'Recall@5 (RRF)', en: 'Recall@5 (RRF)' },
-        value: '95.0%',
+        label: { fr: 'Ingestion Redpanda', en: 'Redpanda Ingestion' },
+        value: '31 504 evt/s',
+        detail: { fr: '100k msg · 3.17 s', en: '100k msgs · 3.17 s' },
       },
       {
-        label: { fr: 'Latence P95', en: 'P95 Latency' },
-        value: '4.68 ms',
+        label: { fr: 'LightGBM (t → t+1)', en: 'LightGBM (t → t+1)' },
+        value: 'F1 0.719',
+        detail: { fr: 'ROC-AUC 0.884', en: 'ROC-AUC 0.884' },
       },
       {
-        label: { fr: 'Couverture Pytest', en: 'Pytest Coverage' },
-        value: '95%',
-        detail: { fr: '47 tests backend', en: '47 backend tests' },
+        label: { fr: 'Tests dbt & qualité', en: 'dbt & Quality Tests' },
+        value: '31 / 31',
+        detail: { fr: '4 modèles · 27 tests', en: '4 models · 27 tests' },
       },
     ],
     allMetrics: [
       {
+        label: { fr: 'Streaming Redpanda (Docker)', en: 'Redpanda Streaming (Docker)' },
+        value: '31 504 evt/s',
+        detail: {
+          fr: '100 000 événements synthétiques en 3.17 s (9.28 MiB dans ev_telemetry)',
+          en: '100,000 synthetic events in 3.17 s (9.28 MiB in ev_telemetry)',
+        },
+      },
+      {
+        label: { fr: 'PySpark Medallion (local)', en: 'PySpark Medallion (local)' },
+        value: '39.66 s',
+        detail: {
+          fr: 'Bronze 100k → Silver 93 069 · Quarantine 4 887 (4.89%) · 2 044 doublons',
+          en: 'Bronze 100k → Silver 93,069 · Quarantine 4,887 (4.89%) · 2,044 duplicates',
+        },
+      },
+      {
+        label: { fr: 'dbt Core (DuckDB)', en: 'dbt Core (DuckDB)' },
+        value: '31 / 31 pass',
+        detail: {
+          fr: '4 modèles analytiques + 27 tests qualité en 1.60 s dbt (5.49 s total)',
+          en: '4 analytics models + 27 data tests in 1.60 s dbt (5.49 s wall)',
+        },
+      },
+      {
+        label: { fr: 'LightGBM + MLflow (t → t+1)', en: 'LightGBM + MLflow (t → t+1)' },
+        value: 'F1 0.7193',
+        detail: {
+          fr: 'Split chronologique 80/20 (70 931 / 17 733) · Prec 0.739 · Rec 0.700 · ROC-AUC 0.884 · PR-AUC 0.612',
+          en: 'Chronological 80/20 split (70,931 / 17,733) · Prec 0.739 · Rec 0.700 · ROC-AUC 0.884 · PR-AUC 0.612',
+        },
+      },
+      {
+        label: { fr: 'Drift contrôlé Evidently AI', en: 'Evidently AI Controlled Drift' },
+        value: '4 / 5 colonnes',
+        detail: {
+          fr: 'drift_share: 0.8 en 4.13 s (93 069 réf vs 5 000 batch dérivé)',
+          en: 'drift_share: 0.8 in 4.13 s (93,069 ref vs 5,000 drifted batch)',
+        },
+      },
+      {
+        label: { fr: 'Scoring FastAPI /predict', en: 'FastAPI /predict Scoring' },
+        value: '5.99 / 7.98 ms',
+        detail: {
+          fr: 'P50 / P95 sur 100 requêtes HTTP locales + Prometheus /metrics',
+          en: 'P50 / P95 over 100 local HTTP requests + Prometheus /metrics',
+        },
+      },
+    ],
+    media: [
+      {
+        src: '/media/pulselake-mlflow.webp',
+        alt: {
+          fr: 'Interface MLflow présentant le run lightgbm-fault-classifier et les métriques chronologiques t+1',
+          en: 'MLflow UI displaying the lightgbm-fault-classifier run and chronological t+1 metrics',
+        },
+        caption: {
+          fr: 'MLflow Tracking & Registry (Docker + MinIO) — Run LightGBM t→t+1 (F1 0.7193, ROC-AUC 0.8838, PR-AUC 0.6124)',
+          en: 'MLflow Tracking & Registry (Docker + MinIO) — LightGBM t→t+1 run (F1 0.7193, ROC-AUC 0.8838, PR-AUC 0.6124)',
+        },
+        type: 'image',
+      },
+      {
+        src: '/media/pulselake-console.webp',
+        alt: {
+          fr: 'Redpanda Console affichant le topic ev_telemetry avec 100 000 messages ingérés',
+          en: 'Redpanda Console showing topic ev_telemetry with 100,000 ingested messages',
+        },
+        caption: {
+          fr: 'Redpanda Console — Topic ev_telemetry (100 000 messages, 9.28 MiB ingérés en 3.17 s)',
+          en: 'Redpanda Console — ev_telemetry topic (100,000 messages, 9.28 MiB ingested in 3.17 s)',
+        },
+        type: 'image',
+      },
+      {
+        src: '/media/pulselake-evidently.webp',
+        alt: {
+          fr: 'Rapport HTML Evidently AI détectant une dérive contrôlée sur 4 colonnes sur 5',
+          en: 'Evidently AI HTML report detecting controlled drift across 4 out of 5 columns',
+        },
+        caption: {
+          fr: 'Rapport Evidently AI — Détection de dérive sur batch synthétique dérivé (drift_share: 0.8)',
+          en: 'Evidently AI Report — Drift detection on shifted synthetic batch (drift_share: 0.8)',
+        },
+        type: 'image',
+      },
+    ],
+    problem: {
+      fr: "Traiter de la télémétrie de bornes de recharge VE nécessite d'isoler les événements corrompus sans bloquer le pipeline, de produire des indicateurs SLA testés en SQL, d'évaluer un modèle de risque de panne sans fuite temporelle et de détecter les dérives de distribution avant dégradation du scoring.",
+      en: 'Processing EV charging telemetry requires isolating corrupted events without stalling the pipeline, producing tested SQL SLA metrics, evaluating fault-risk models without temporal leakage, and catching distribution shifts before scoring degrades.',
+    },
+    architectureSummary: {
+      fr: 'Producteur Python (100k événements synthétiques) → Redpanda/Kafka (`ev_telemetry`) → PySpark Medallion (Bronze, Silver, Quarantine, Gold Parquet avec règles natives miroir du contrat Pandera) → dbt Core (DuckDB local + cible BigQuery) → LightGBM (`t → t+1`, split chronologique 80/20) + MLflow/MinIO → FastAPI `/predict` + Prometheus + Evidently AI, avec packaging Terraform et Kubernetes validé statiquement en CI.',
+      en: 'Python producer (100k synthetic events) → Redpanda/Kafka (`ev_telemetry`) → PySpark Medallion (Bronze, Silver, Quarantine, Gold Parquet with native Spark rules mirroring the Pandera contract) → dbt Core (local DuckDB + BigQuery target) → LightGBM (`t → t+1`, chronological 80/20 split) + MLflow/MinIO → FastAPI `/predict` + Prometheus + Evidently AI, with Terraform and Kubernetes validated statically in CI.',
+    },
+    decisions: [
+      {
+        title: {
+          fr: 'Prédiction chronologique t → t+1 plutôt que classification instantanée',
+          en: 'Chronological t → t+1 prediction instead of instantaneous classification',
+        },
+        description: {
+          fr: "Lors de l'audit initial, prédire `connector_status == 'FAULT'` sur la même ligne produisait un F1 artificiel (~0.999). Le générateur simule désormais des transitions réalistes (`NORMAL → PRE_FAULT → FAULT`) avec bruit, et l'entraînement prédit `next_event_fault` sur un découpage chronologique 80/20 évalué avec `PR-AUC` (0.6124) et `ROC-AUC` (0.8838).",
+          en: 'During the initial audit, predicting `connector_status == "FAULT"` on the same row yielded an artificial ~0.999 F1. The generator now models noisy `NORMAL → PRE_FAULT → FAULT` transitions, and training predicts `next_event_fault` using a strict chronological 80/20 split evaluated with `PR-AUC` (0.6124) and `ROC-AUC` (0.8838).',
+        },
+      },
+      {
+        title: {
+          fr: 'Règles de quarantaine PySpark natives miroir du contrat Pandera',
+          en: 'Native PySpark quarantine rules mirroring the Pandera contract',
+        },
+        description: {
+          fr: 'Le contrat `SILVER_PANDERA_SCHEMA` est testé unitairement avec Pandera, tandis que le job Spark exécute ses règles en expressions natives `F.col(...)` pour router les 4 887 anomalies (4.89%) en quarantaine sans coût de sérialisation UDF Python ni collecte driver.',
+          en: 'The authoritative `SILVER_PANDERA_SCHEMA` is unit-tested via Pandera, while the Spark job executes an exact mirror as native `F.col(...)` expressions to quarantine all 4,887 anomalies (4.89%) without Python UDF overhead or driver collection.',
+        },
+      },
+      {
+        title: {
+          fr: 'Double cible dbt Core & validation statique Terraform / Kubernetes',
+          en: 'Dual dbt Core targets & static Terraform / Kubernetes CI gates',
+        },
+        description: {
+          fr: "DuckDB permet d'exécuter les 4 modèles et 27 tests dbt en ~1.6 s en CI gratuite, tandis que les modules Terraform BigQuery et les manifestes Kubernetes (incluant un `initContainer` `fetch-model` avant montage lecture seule) sont vérifiés par `terraform validate` et `kubeconform -strict`.",
+          en: 'DuckDB validates all 4 models and 27 dbt tests in ~1.6 s on free CI, while BigQuery Terraform modules and Kubernetes manifests (including a `fetch-model` `initContainer` populating the read-only model volume) are verified via `terraform validate` and `kubeconform -strict`.',
+        },
+      },
+    ],
+    limitations: [
+      {
+        fr: 'Données entièrement synthétiques : les scénarios d’anomalies (~5 %), de doublons (~2 %) et de dérive (4/5 colonnes) sont injectés volontairement pour valider la chaîne de bout en bout ; les métriques ML valident la méthodologie, pas un parc de bornes réelles.',
+        en: 'Fully synthetic dataset: anomalies (~5%), duplicates (~2%), and distribution shifts (4/5 columns) are injected intentionally to test the pipeline end to end; ML metrics validate methodology rather than real-world hardware performance.',
+      },
+      {
+        fr: "PySpark sous Windows : les 100 000 messages sont bien ingérés dans Redpanda Docker (`--sink kafka`), mais le job Spark local lit en `--source file` sur Windows natif (le connecteur Maven `spark-sql-kafka` requiert Hadoop/Linux).",
+        en: 'PySpark on native Windows: all 100,000 events are ingested into Docker Redpanda (`--sink kafka`), while local Windows Spark runs in `--source file` mode (the Maven `spark-sql-kafka` connector requires a Linux/Hadoop environment).',
+      },
+      {
+        fr: 'Infrastructure cloud non déployée (budget 0 €) : Terraform (GCP BigQuery) et Kubernetes sont validés statiquement en CI mais non provisionnés en production ; en production réelle, il faudrait ajouter Delta/Iceberg, un orchestrateur (Airflow/Dagster) et un Feature Store en ligne.',
+        en: 'Cloud infrastructure not deployed (€0 budget): Terraform (GCP BigQuery) and Kubernetes are validated statically in CI rather than provisioned live; production rollout would add Delta/Iceberg ACID tables, Airflow/Dagster orchestration, and an online Feature Store.',
+      },
+    ],
+    stack: [
+      'Python',
+      'Redpanda / Kafka',
+      'PySpark',
+      'Pandera',
+      'dbt Core',
+      'DuckDB',
+      'LightGBM',
+      'MLflow',
+      'MinIO',
+      'Evidently AI',
+      'FastAPI',
+      'Prometheus',
+      'Docker Compose',
+      'GitHub Actions',
+      'Terraform (CI)',
+      'Kubernetes (CI)',
+    ],
+  },
+  {
+    id: 'agentflow-studio',
+    slug: 'agentflow-studio',
+    index: '02',
+    name: 'AgentFlow Studio',
+    year: '2026',
+    repoUrl: 'https://github.com/Benawll/Agentflow-studio',
+    category: {
+      fr: 'Projet personnel · Full-Stack Python/React & IA Appliquée',
+      en: 'Personal project · Full-Stack Python/React & Applied AI',
+    },
+    tagline: {
+      fr: 'Application Full-Stack (FastAPI + React 19) en architecture hexagonale : agent LangGraph, RAG hybride PostgreSQL (pgvector + FTS RRF), cache sémantique Redis et observabilité Grafana.',
+      en: 'Full-Stack app (FastAPI + React 19) in Hexagonal Architecture: LangGraph agent, PostgreSQL Hybrid RAG (pgvector + FTS RRF), Redis semantic cache, and Grafana observability.',
+    },
+    summary: {
+      fr: "Projet personnel transposant en Python/React l'architecture hexagonale pratiquée en Java/Angular chez Sopra Steria et ENGIE Digital : graphe LangGraph à 3 nœuds, recherche hybride PostgreSQL (`pgvector` + `tsvector` fusionnés par RRF `k=60`), cache sémantique Redis mesuré face à un vrai LLM (Gemini Free Tier), webhooks idempotents avec DLQ et dashboard Prometheus/Grafana.",
+      en: 'Personal project applying the Hexagonal Architecture practiced in Java/Angular at Sopra Steria and ENGIE Digital to Python/React: 3-node LangGraph workflow, PostgreSQL Hybrid RAG (`pgvector` + `tsvector` fused via RRF `k=60`), Redis semantic cache benchmarked against a real LLM (Gemini Free Tier), idempotent webhooks with DLQ, and Prometheus/Grafana monitoring.',
+    },
+    role: {
+      fr: 'Cadrage, architecture hexagonale, exécution Docker live & analyse critique (implémentation assistée par agents IA)',
+      en: 'Scoping, hexagonal architecture, live Docker benchmarking & critical review (AI-agent-assisted implementation)',
+    },
+    methodology: {
+      fr: "J'ai défini le périmètre MVP, le découpage hexagonal (`domain/`, `application/`, `adapters/`), les 3 ADR et les critères de tests. L'implémentation a été accélérée par des agents IA (Antigravity), puis j'ai repris l'évaluation pour séparer strictement le smoke-test CI mocké d'un vrai benchmark Docker (PostgreSQL/`pgvector`, Redis 7 et Gemini Free Tier réel) et documenter honnêtement les limites du prototype.",
+      en: 'I defined the MVP scope, hexagonal layering (`domain/`, `application/`, `adapters/`), 3 ADRs, and test gates. Implementation was accelerated with AI coding agents (Antigravity), then I reworked evaluation to strictly separate the mocked CI smoke-test from a live Docker benchmark (PostgreSQL/`pgvector`, Redis 7, and real Gemini Free Tier) and document concrete prototype limitations.',
+    },
+    highlightMetrics: [
+      {
+        label: { fr: 'Cold vs Warm (Live)', en: 'Cold vs Warm (Live)' },
+        value: '1.6 s → 48 ms',
+        detail: { fr: 'Gemini vs cache Redis', en: 'Gemini vs Redis hit' },
+      },
+      {
+        label: { fr: 'Tests automatisés', en: 'Automated Tests' },
+        value: '54 + 12',
+        detail: { fr: '94% back · 80% front', en: '94% back · 80% front' },
+      },
+      {
+        label: { fr: 'Recall@5 (RRF)', en: 'Recall@5 (RRF)' },
+        value: '96.0%',
+        detail: { fr: '12 docs · 30 chunks', en: '12 docs · 30 chunks' },
+      },
+    ],
+    allMetrics: [
+      {
+        label: { fr: 'Latence Cold P50 / P95 (Live)', en: 'Live Cold Latency P50 / P95' },
+        value: '1.60 s / 9.35 s',
+        detail: {
+          fr: 'Stack Docker 6 conteneurs : PostgreSQL/pgvector + Gemini Free Tier réel (25 RAG)',
+          en: '6-container Docker stack: PostgreSQL/pgvector + real Gemini Free Tier (25 RAG)',
+        },
+      },
+      {
+        label: { fr: 'Latence Warm P50 / P95 (Redis)', en: 'Live Warm Latency P50 / P95' },
+        value: '47.7 / 48.3 ms',
+        detail: {
+          fr: 'Cache hit sémantique Redis (~33.6× plus rapide en P50 / ~193× en P95)',
+          en: 'Redis semantic cache hit (~33.6× faster P50 / ~193× faster P95)',
+        },
+      },
+      {
+        label: { fr: 'Cache sémantique Redis', en: 'Redis Semantic Cache' },
+        value: '16.0% hits',
+        detail: {
+          fr: '4/25 RAG (2/2 exacts + 2/2 paraphrases, 0 faux positif, ~1 921 tokens économisés)',
+          en: '4/25 RAG (2/2 exact + 2/2 paraphrases, 0 false positives, ~1,921 tokens saved)',
+        },
+      },
+      {
         label: { fr: 'Recall@5 (Hybrid RRF)', en: 'Recall@5 (Hybrid RRF)' },
-        value: '95.0%',
+        value: '96.0%',
         detail: {
-          fr: '24 requêtes CI déterministes (6 docs, 12 chunks)',
-          en: '24 deterministic CI queries (6 docs, 12 chunks)',
+          fr: '24/25 requêtes sur corpus de test de 12 docs / 30 chunks (pgvector + tsvector)',
+          en: '24/25 queries on 12-doc / 30-chunk test corpus (pgvector + tsvector)',
         },
       },
       {
-        label: { fr: 'Fidélité des citations', en: 'Citation Faithfulness' },
+        label: { fr: 'Garde-fou Citations', en: 'Citation Grounding Guardrail' },
         value: '100.0%',
         detail: {
-          fr: 'Citations obligatoires vérifiées',
-          en: 'Mandatory verified citations',
+          fr: 'Validation structurelle : 25/25 réponses rattachées à des chunks indexés',
+          en: 'Structural guardrail: 25/25 answers grounded in indexed source chunks',
         },
       },
       {
-        label: { fr: 'Précision routage agent', en: 'Agent Routing Accuracy' },
-        value: '100.0%',
+        label: { fr: 'Qualité & Tests CI', en: 'CI Tests & Static Checks' },
+        value: '54 Pytest · 12 Vitest',
         detail: {
-          fr: '20 RAG + 4 Webhook',
-          en: '20 RAG + 4 Webhook',
-        },
-      },
-      {
-        label: { fr: 'Réduction appels LLM', en: 'LLM Call Reduction' },
-        value: '-20.0%',
-        detail: {
-          fr: 'Cache sémantique Redis (cosinus >= 0.92)',
-          en: 'Redis semantic cache (cosine >= 0.92)',
-        },
-      },
-      {
-        label: { fr: 'Latence globale P50 / P95', en: 'Overall P50 / P95 Latency' },
-        value: '3.52 / 4.68 ms',
-        detail: {
-          fr: 'Cold 3.52/5.33 ms · Warm 3.79/4.27 ms',
-          en: 'Cold 3.52/5.33 ms · Warm 3.79/4.27 ms',
-        },
-      },
-      {
-        label: { fr: 'Tests Backend Pytest', en: 'Backend Pytest Suite' },
-        value: '47 · 95%',
-        detail: {
-          fr: 'ruff & mypy strict à 0 erreur',
-          en: 'ruff & strict mypy with 0 errors',
-        },
-      },
-      {
-        label: { fr: 'Tests Frontend Vitest', en: 'Frontend Vitest Suite' },
-        value: '11 · 81.86%',
-        detail: {
-          fr: '4 fichiers de tests React 19',
-          en: '4 React 19 test files',
+          fr: '94% couverture back · 79.85% front · ruff & mypy strict à 0 erreur',
+          en: '94% backend coverage · 79.85% frontend · 0 ruff & strict mypy errors',
         },
       },
     ],
@@ -139,35 +344,35 @@ export const PROJECTS: Project[] = [
       {
         src: '/media/agentflow-ui.webp',
         alt: {
-          fr: "Interface React 19 d'AgentFlow Studio avec chat SSE, citations cliquables et inspecteur de trace",
-          en: 'AgentFlow Studio React 19 UI with SSE chat, clickable citations, and trace inspector',
+          fr: "Interface React 19 d'AgentFlow Studio avec réponse RAG, citations cliquables, Trace Inspector rempli et métriques Prometheus",
+          en: 'AgentFlow Studio React 19 UI with grounded RAG answer, clickable citations, populated Trace Inspector, and Prometheus metrics',
         },
         caption: {
-          fr: 'Interface React 19 — Streaming SSE, citations vérifiées et Trace Inspector',
-          en: 'React 19 UI — SSE streaming, verified citations, and Trace Inspector',
+          fr: 'Interface React 19 — Streaming SSE, citations cliquables, Trace Inspector (router → hybrid_rag) et métriques live',
+          en: 'React 19 UI — SSE streaming, clickable citations, Trace Inspector (router → hybrid_rag), and live metrics',
         },
         type: 'image',
       },
       {
         src: '/media/agentflow-grafana.webp',
         alt: {
-          fr: 'Dashboard Grafana agentflow-overview alimenté par Prometheus',
-          en: 'Grafana agentflow-overview dashboard powered by Prometheus',
+          fr: 'Dashboard Grafana AgentFlow Studio alimenté par Prometheus lors du benchmark Docker live',
+          en: 'Grafana AgentFlow Studio dashboard fed by Prometheus during the live Docker benchmark',
         },
         caption: {
-          fr: 'Observabilité Prometheus & Grafana — latence, cache hit rate et tokens',
-          en: 'Prometheus & Grafana observability — latency, cache hit rate, and tokens',
+          fr: 'Observabilité Prometheus & Grafana — Latence P50/P95, Semantic Cache Hit Rate (23.8%), tokens et webhooks',
+          en: 'Prometheus & Grafana observability — P50/P95 latency, Semantic Cache Hit Rate (23.8%), tokens, and webhooks',
         },
         type: 'image',
       },
     ],
     problem: {
-      fr: "Les prototypes RAG classiques souffrent d'un couplage fort aux SDK LLM, d'hallucinations sans traçabilité et d'une absence de métriques reproductibles. AgentFlow Studio résout ce problème en isolant le domaine métier derrière des ports stricts et en intégrant évaluation LLMOps, cache sémantique et observabilité dès le premier commit.",
-      en: 'Typical RAG prototypes suffer from tight coupling to LLM SDKs, untraceable hallucinations, and a lack of reproducible metrics. AgentFlow Studio addresses this by isolating business logic behind strict ports and embedding LLMOps evaluation, semantic caching, and observability from day one.',
+      fr: "Beaucoup de prototypes RAG couplent directement la logique métier aux SDK LLM, manquent de traçabilité sur les sources et mélangent tests unitaires mockés et mesures de latence réelles. AgentFlow Studio isole le domaine derrière des ports stricts pour tester en CI à 0 € tout en permettant un benchmark réel sous Docker.",
+      en: 'Many RAG prototypes tightly couple business logic to LLM SDKs, lack source traceability, and conflate mocked unit tests with real latency numbers. AgentFlow Studio isolates domain logic behind strict ports for €0 CI testing while supporting real Docker benchmarking.',
     },
     architectureSummary: {
-      fr: 'Architecture hexagonale stricte (`domain/`, `application/`, `adapters/`) exposée via FastAPI REST/SSE, orchestrant un graphe LangGraph à 3 nœuds (`router -> hybrid_rag | webhook_tool`), PostgreSQL 16 + `pgvector`, Redis 7 (cache sémantique & DLQ) et Prometheus/Grafana.',
-      en: 'Strict Hexagonal Architecture (`domain/`, `application/`, `adapters/`) exposed via FastAPI REST/SSE, orchestrating a 3-node LangGraph graph (`router -> hybrid_rag | webhook_tool`), PostgreSQL 16 + `pgvector`, Redis 7 (semantic cache & DLQ), and Prometheus/Grafana.',
+      fr: 'Architecture hexagonale (`domain/`, `application/`, `adapters/`) exposée via FastAPI REST/SSE et interface React 19 / TypeScript, orchestrant un graphe LangGraph à 3 nœuds (`router → hybrid_rag | webhook_tool`), PostgreSQL 16 + `pgvector` + `tsvector` (RRF `k=60`), Redis 7 (cache sémantique & DLQ) et Prometheus/Grafana.',
+      en: 'Hexagonal Architecture (`domain/`, `application/`, `adapters/`) exposed via FastAPI REST/SSE and React 19 / TypeScript UI, orchestrating a 3-node LangGraph graph (`router → hybrid_rag | webhook_tool`), PostgreSQL 16 + `pgvector` + `tsvector` (RRF `k=60`), Redis 7 (semantic cache & DLQ), and Prometheus/Grafana.',
     },
     decisions: [
       {
@@ -176,18 +381,18 @@ export const PROJECTS: Project[] = [
           en: 'ADR-001 — PostgreSQL + pgvector over a dedicated vector database',
         },
         description: {
-          fr: 'Unification de la recherche dense (`pgvector` cosinus) et lexicale (`tsvector` FTS) fusionnées par Reciprocal Rank Fusion (k=60) dans une seule base transactionnelle à 0 €.',
-          en: 'Unified dense (`pgvector` cosine) and lexical (`tsvector` FTS) retrieval fused via Reciprocal Rank Fusion (k=60) inside a single transactional database at €0 cost.',
+          fr: 'Unification de la recherche dense (`pgvector` cosinus) et lexicale (`tsvector` FTS) fusionnées par Reciprocal Rank Fusion (`k=60`) dans une seule base relationnelle transactionnelle à 0 €.',
+          en: 'Unified dense (`pgvector` cosine) and lexical (`tsvector` FTS) retrieval fused via Reciprocal Rank Fusion (`k=60`) inside a single transactional database at €0 cost.',
         },
       },
       {
         title: {
-          fr: 'ADR-002 — Graphe LangGraph à citations obligatoires',
-          en: 'ADR-002 — LangGraph workflow with mandatory citations',
+          fr: 'ADR-002 — Séparation stricte CI mockée vs benchmark Docker live',
+          en: 'ADR-002 — Strict separation between mocked CI smoke-test and live Docker benchmark',
         },
         description: {
-          fr: "Chaque réponse RAG est rattachée à des fragments vérifiables (`Citation` value object), permettant d'atteindre 100.0% de fidélité sur le jeu d'évaluation.",
-          en: 'Every RAG response is grounded in verifiable source chunks (`Citation` value object), achieving 100.0% citation faithfulness on the evaluation suite.',
+          fr: "Grâce aux ports hexagonaux (`LLMPort`, `DocumentStorePort`, `SemanticCachePort`), la CI exécute un smoke-test fonctionnel rapide à 0 € sans jamais rapporter la latence mockée comme latence LLM ; les latences P50/P95 sont mesurées sur la vraie stack Docker avec Gemini.",
+          en: 'Thanks to hexagonal ports (`LLMPort`, `DocumentStorePort`, `SemanticCachePort`), CI runs a fast €0 functional smoke-test without ever reporting mock latency as LLM latency; P50/P95 latencies are measured on the live Docker stack with Gemini.',
         },
       },
       {
@@ -196,9 +401,23 @@ export const PROJECTS: Project[] = [
           en: 'ADR-003 — Redis semantic cache & idempotent webhooks with DLQ',
         },
         description: {
-          fr: 'Seuil cosinus >= 0.92 réduisant de 20.0% les appels LLM sur requêtes similaires, couplé à un dispatcher webhook avec backoff exponentiel et file de lettres mortes.',
-          en: 'Cosine threshold >= 0.92 cutting LLM calls by 20.0% on similar queries, paired with a webhook dispatcher featuring exponential backoff and a dead-letter queue.',
+          fr: 'Le cache Redis (seuil cosinus `0.70` sur embeddings 384-d) ramène la latence P50 de `1.60 s` à `47.7 ms` sur requêtes répétées ou paraphrasées, couplé à un dispatcher webhook avec clé d’idempotence, backoff exponentiel et file de lettres mortes (DLQ).',
+          en: 'The Redis cache (cosine threshold `0.70` on 384-d embeddings) cuts P50 latency from `1.60 s` to `47.7 ms` on repeated or paraphrased queries, paired with an idempotent webhook dispatcher featuring exponential backoff and a dead-letter queue (DLQ).',
         },
+      },
+    ],
+    limitations: [
+      {
+        fr: 'Garde-fou citations structurel (non sémantique) : le domaine impose la présence de citations indexées (`CitationRequiredError` sinon), mais n’intègre pas encore une évaluation sémantique automatisée de type RAGAS ou LLM-as-a-judge.',
+        en: 'Structural (not semantic) citation guardrail: the domain enforces indexed citations (`CitationRequiredError` otherwise), but does not yet run automated claim-level RAGAS or LLM-as-a-judge faithfulness scoring.',
+      },
+      {
+        fr: 'Routeur déterministe par mots-clés : le nœud `router` classe vers `webhook_tool` sur mots-clés (`ticket`, `alert`, `webhook`, `crm`, `escalate`) — rapide et à 0 token, mais une question documentaire contenant un de ces mots peut être mal routée ; en production, il faudrait un classifieur dédié ou du tool-calling structuré.',
+        en: 'Deterministic keyword router: the `router` node routes to `webhook_tool` via keyword matching (`ticket`, `alert`, `webhook`, `crm`, `escalate`) — fast at 0 tokens, though documentary queries containing those words could misroute; production would use a dedicated classifier or structured tool-calling.',
+      },
+      {
+        fr: 'Scan séquentiel du cache Redis (`O(N)`) et embeddings de hachage par défaut : l’adaptateur parcourt jusqu’à 200 clés récentes en Python ; pour passer à l’échelle, il faudrait migrer vers Redis Stack (`FT.SEARCH` HNSW) ou `pgvector` HNSW avec embeddings neuronaux (`nomic-embed-text` / `bge-small`).',
+        en: 'Sequential `O(N)` Redis cache scan and default hashing embeddings: the adapter scans up to 200 recent keys in Python; scaling up requires Redis Stack (`FT.SEARCH` HNSW) or a `pgvector` HNSW index with dense neural embeddings (`nomic-embed-text` / `bge-small`).',
       },
     ],
     stack: [
@@ -218,346 +437,6 @@ export const PROJECTS: Project[] = [
       'Vitest',
       'Mypy',
       'Ruff',
-    ],
-  },
-  {
-    id: 'pulselake-mlops',
-    slug: 'pulselake-mlops',
-    index: '02',
-    name: 'PulseLake MLOps',
-    year: '2026',
-    repoUrl: 'https://github.com/Benawll/PulseLake-MLOps',
-    category: {
-      fr: 'Plateforme Data Engineering & MLOps End-to-End',
-      en: 'End-to-End Data Engineering & MLOps Platform',
-    },
-    tagline: {
-      fr: 'Lakehouse streaming Redpanda/Kafka, PySpark Medallion + Pandera, dbt Core (DuckDB / BigQuery), LightGBM + MLflow et drift Evidently AI.',
-      en: 'Redpanda/Kafka streaming Lakehouse, PySpark Medallion + Pandera, dbt Core (DuckDB / BigQuery), LightGBM + MLflow, and Evidently AI drift detection.',
-    },
-    summary: {
-      fr: "Pipeline Data Engineering & MLOps complet pour la télémétrie de bornes de recharge de véhicules électriques (budget 0 €) : ingestion streaming à ~16 892 events/s, traitement distribué Bronze/Silver/Quarantine/Gold, modèles analytiques dbt, scoring temps réel FastAPI et packaging Terraform + Kubernetes.",
-      en: 'End-to-end Data Engineering & MLOps platform for EV charging station telemetry (€0 budget): streaming ingestion at ~16,892 events/s, distributed Bronze/Silver/Quarantine/Gold processing, dbt analytics marts, real-time FastAPI scoring, and Terraform + Kubernetes packaging.',
-    },
-    role: {
-      fr: 'Data Engineering, MLOps & Infrastructure as Code',
-      en: 'Data Engineering, MLOps & Infrastructure as Code',
-    },
-    highlightMetrics: [
-      {
-        label: { fr: 'Débit ingestion', en: 'Ingestion Throughput' },
-        value: '16 892 evt/s',
-      },
-      {
-        label: { fr: 'LightGBM F1', en: 'LightGBM F1' },
-        value: '0.9995',
-      },
-      {
-        label: { fr: 'Drift détecté', en: 'Detected Drift' },
-        value: '0.8 share',
-        detail: { fr: '4/5 colonnes (Evidently)', en: '4/5 columns (Evidently)' },
-      },
-    ],
-    allMetrics: [
-      {
-        label: { fr: 'Ingestion Streaming (100k)', en: 'Streaming Ingestion (100k)' },
-        value: '16 892 evt/s',
-        detail: {
-          fr: '100 000 événements en 5.92 s (Redpanda/JSONL)',
-          en: '100,000 events in 5.92 s (Redpanda/JSONL)',
-        },
-      },
-      {
-        label: { fr: 'PySpark Medallion + Pandera', en: 'PySpark Medallion + Pandera' },
-        value: '54.47 s',
-        detail: {
-          fr: 'Bronze 100 000 -> Silver 92 993 · Quarantine 4 952 (4.95%)',
-          en: 'Bronze 100,000 -> Silver 92,993 · Quarantine 4,952 (4.95%)',
-        },
-      },
-      {
-        label: { fr: 'dbt Core (DuckDB)', en: 'dbt Core (DuckDB)' },
-        value: '6.35 s',
-        detail: {
-          fr: '4 modèles analytiques + tests qualité',
-          en: '4 analytics models + data quality tests',
-        },
-      },
-      {
-        label: { fr: 'LightGBM + MLflow', en: 'LightGBM + MLflow' },
-        value: 'F1 0.9995',
-        detail: {
-          fr: 'Accuracy 0.9999 · ROC-AUC 1.0 (Train 74 394 / Test 18 599)',
-          en: 'Accuracy 0.9999 · ROC-AUC 1.0 (Train 74,394 / Test 18,599)',
-        },
-      },
-      {
-        label: { fr: 'Détection Drift Evidently AI', en: 'Evidently AI Drift Check' },
-        value: '0.8 (4/5)',
-        detail: {
-          fr: '14.51 s sur 92 993 réf vs 5 000 batch dérivé',
-          en: '14.51 s on 92,993 ref vs 5,000 drifted batch',
-        },
-      },
-      {
-        label: { fr: 'Scoring FastAPI /predict', en: 'FastAPI /predict Scoring' },
-        value: '6.10 / 7.14 ms',
-        detail: {
-          fr: 'P50 / P95 sur 100 requêtes + Prometheus /metrics',
-          en: 'P50 / P95 over 100 requests + Prometheus /metrics',
-        },
-      },
-    ],
-    media: [
-      {
-        src: '/media/pulselake-evidently.webp',
-        alt: {
-          fr: 'Rapport HTML Evidently AI montrant un drift_share de 0.8 sur 4 colonnes sur 5',
-          en: 'Evidently AI HTML report showing 0.8 drift_share across 4 out of 5 columns',
-        },
-        caption: {
-          fr: 'Rapport Evidently AI — Détection automatique de dérive (drift_share: 0.8)',
-          en: 'Evidently AI Report — Automated data drift detection (drift_share: 0.8)',
-        },
-        type: 'image',
-      },
-      {
-        src: '/media/pulselake-mlflow.webp',
-        alt: {
-          fr: 'Interface MLflow présentant les runs LightGBM et les métriques enregistrées',
-          en: 'MLflow UI displaying LightGBM runs and logged metrics',
-        },
-        caption: {
-          fr: 'MLflow Model Registry — Suivi des runs LightGBM (Accuracy 0.9999, F1 0.9995)',
-          en: 'MLflow Model Registry — LightGBM run tracking (Accuracy 0.9999, F1 0.9995)',
-        },
-        type: 'image',
-      },
-      {
-        src: '/media/pulselake-console.webp',
-        alt: {
-          fr: 'Console Redpanda et API FastAPI /predict pour la télémétrie VE',
-          en: 'Redpanda Console and FastAPI /predict scoring service for EV telemetry',
-        },
-        caption: {
-          fr: 'Streaming Redpanda & API de scoring temps réel FastAPI',
-          en: 'Redpanda streaming & FastAPI real-time scoring API',
-        },
-        type: 'image',
-      },
-    ],
-    problem: {
-      fr: "Exploiter en continu la télémétrie de bornes de recharge VE exige d'isoler les anomalies sans bloquer le flux, de fournir des KPI fiables pour le pilotage SLA et de détecter automatiquement la dérive des données en production pour anticiper les pannes.",
-      en: 'Continuously processing EV charging station telemetry requires isolating anomalies without stalling the pipeline, delivering reliable SLA analytics, and automatically detecting production data drift to anticipate equipment faults.',
-    },
-    architectureSummary: {
-      fr: 'Producteur Python (100k+ événements) → Redpanda/Kafka → PySpark Medallion (Bronze, Silver, Quarantine, Gold en Parquet) avec validation Pandera → dbt Core (DuckDB local CI + GCP BigQuery Sandbox) → LightGBM + MLflow → FastAPI `/predict` + Prometheus + CronJob Evidently AI, packagé en Terraform et Kubernetes.',
-      en: 'Python producer (100k+ events) → Redpanda/Kafka → PySpark Medallion (Bronze, Silver, Quarantine, Gold Parquet) with Pandera validation → dbt Core (local DuckDB CI + GCP BigQuery Sandbox) → LightGBM + MLflow → FastAPI `/predict` + Prometheus + Evidently AI CronJob, packaged with Terraform and Kubernetes.',
-    },
-    decisions: [
-      {
-        title: {
-          fr: 'Quarantaine explicite via PySpark + Pandera',
-          en: 'Explicit Quarantine layer via PySpark + Pandera',
-        },
-        description: {
-          fr: 'Plutôt que de rejeter silencieusement les lignes invalides, les 4 952 anomalies (4.95%) sont routées vers une table Quarantine auditable pendant que les 92 993 lignes valides alimentent Silver et Gold.',
-          en: 'Rather than silently dropping invalid rows, all 4,952 anomalies (4.95%) are routed to an auditable Quarantine layer while the 92,993 valid rows flow into Silver and Gold.',
-        },
-      },
-      {
-        title: {
-          fr: 'Double cible dbt Core : DuckDB local + GCP BigQuery Sandbox',
-          en: 'Dual dbt Core targets: local DuckDB + GCP BigQuery Sandbox',
-        },
-        description: {
-          fr: 'Permet de valider les 4 modèles analytiques et tests de données en 6.35 s en CI gratuite tout en gardant un déploiement cloud partitionné/clusterisé déclaratif via Terraform.',
-          en: 'Validates all 4 analytics models and data tests in 6.35 s on free CI while keeping a declarative partitioned/clustered cloud target provisioned via Terraform.',
-        },
-      },
-      {
-        title: {
-          fr: 'Observabilité ML & Infrastructure validée en CI',
-          en: 'ML Observability & CI-validated Infrastructure',
-        },
-        description: {
-          fr: 'CronJob Kubernetes dédié au contrôle de drift Evidently AI (`connector_status`, `power_kw`, `temperature_c`, `voltage_v`), manifestes vérifiés par `kubeconform -strict` et Terraform validé dans GitHub Actions.',
-          en: 'Dedicated Kubernetes CronJob for Evidently AI drift checks (`connector_status`, `power_kw`, `temperature_c`, `voltage_v`), manifests validated via `kubeconform -strict` and Terraform checked in GitHub Actions.',
-        },
-      },
-    ],
-    stack: [
-      'Python',
-      'Redpanda / Kafka',
-      'PySpark',
-      'Pandera',
-      'dbt Core',
-      'DuckDB',
-      'GCP BigQuery',
-      'LightGBM',
-      'MLflow',
-      'Evidently AI',
-      'FastAPI',
-      'Prometheus',
-      'Terraform',
-      'Kubernetes',
-      'Docker Compose',
-      'GitHub Actions',
-    ],
-  },
-  {
-    id: 'awll-disk-utility',
-    slug: 'awll-disk-utility',
-    index: '03',
-    name: 'Awll Disk Utility',
-    year: '2026',
-    repoUrl: 'https://github.com/Benawll/Awll-Disk-Utility',
-    category: {
-      fr: 'Logiciel Windows Desktop & Ingénierie Système',
-      en: 'Windows Desktop Software & Systems Engineering',
-    },
-    tagline: {
-      fr: 'Utilitaire Windows 10/11 en C# / .NET 6 / WPF / WebView2 : Space Lens 0 ms via FileSystemEnumerator, doublons SHA-256 parallèles et 23/23 tests xUnit.',
-      en: 'Windows 10/11 desktop utility in C# / .NET 6 / WPF / WebView2: 0 ms Space Lens via FileSystemEnumerator, parallel SHA-256 duplicate detection, and 23/23 xUnit tests.',
-    },
-    summary: {
-      fr: "Application desktop Windows complète (v1.1.0) combinant un moteur système bas niveau en C# et une interface Clair/Sombre WebView2 : audit multi-disques dynamique, explorateur Space Lens à navigation instantanée (0 ms), détecteur de doublons SHA-256 en 3 étapes, enquête forensique hors-ligne + mode IA Gemini optionnel et installeur autonome.",
-      en: 'Complete Windows desktop application (v1.1.0) pairing a low-level C# systems engine with a Light/Dark WebView2 UI: dynamic multi-drive audit, instant-navigation (0 ms) Space Lens explorer, 3-stage parallel SHA-256 duplicate finder, offline forensic inspection + optional Gemini AI mode, and a standalone installer.',
-    },
-    role: {
-      fr: 'Ingénierie Système Windows, Architecture MVVM & Release',
-      en: 'Windows Systems Engineering, MVVM Architecture & Release',
-    },
-    highlightMetrics: [
-      {
-        label: { fr: 'Tests xUnit', en: 'xUnit Tests' },
-        value: '23 / 23',
-      },
-      {
-        label: { fr: 'Navigation Space Lens', en: 'Space Lens Nav' },
-        value: '0 ms',
-      },
-      {
-        label: { fr: 'Doublons', en: 'Duplicates' },
-        value: 'SHA-256 //',
-        detail: { fr: 'Pipeline 3 étapes', en: '3-stage pipeline' },
-      },
-    ],
-    allMetrics: [
-      {
-        label: { fr: 'Suite de tests unitaires', en: 'Unit Test Suite' },
-        value: '23 / 23 xUnit',
-        detail: {
-          fr: 'Exécutés automatiquement dans build-release.ps1',
-          en: 'Executed automatically in build-release.ps1',
-        },
-      },
-      {
-        label: { fr: 'Navigation Space Lens', en: 'Space Lens Navigation' },
-        value: '0 ms',
-        detail: {
-          fr: 'Indexation bottom-up via FileSystemEnumerator sans allocation FileInfo',
-          en: 'Bottom-up indexing via FileSystemEnumerator with zero FileInfo allocations',
-        },
-      },
-      {
-        label: { fr: 'Pipeline Doublons SHA-256', en: 'SHA-256 Duplicate Pipeline' },
-        value: '3 étapes',
-        detail: {
-          fr: 'Filtre taille -> pré-hash parallèle -> SHA-256 complet parallèle',
-          en: 'Size filter -> parallel partial hash -> parallel full SHA-256',
-        },
-      },
-      {
-        label: { fr: 'Installeur Windows (.NET 4.8)', en: 'Windows Setup (.NET 4.8)' },
-        value: '~62.8 Mo',
-        detail: {
-          fr: 'Autonome avec mise à jour en place et désinstalleur intégré',
-          en: 'Standalone with in-place upgrade and built-in uninstaller',
-        },
-      },
-      {
-        label: { fr: 'Version Portable (.NET 6)', en: 'Portable Build (.NET 6)' },
-        value: '~68.0 Mo',
-        detail: {
-          fr: 'Binaire single-file sans installation',
-          en: 'Single-file binary requiring no installation',
-        },
-      },
-      {
-        label: { fr: 'Sécurité nettoyage', en: 'Cleanup Safety' },
-        value: 'Dry-Run + Win32',
-        detail: {
-          fr: 'Modale Dry-Run obligatoire, Corbeille Win32 par défaut, Liste Protégée',
-          en: 'Mandatory Dry-Run modal, Win32 Recycle Bin default, Protected List',
-        },
-      },
-    ],
-    media: [
-      {
-        src: '/media/awll-disk-utility.webp',
-        alt: {
-          fr: "Capture de l'application Windows Awll Disk Utility (Audit / Space Lens)",
-          en: 'Screenshot of Awll Disk Utility Windows desktop app (Audit / Space Lens)',
-        },
-        caption: {
-          fr: 'Awll Disk Utility v1.1.0 — Interface Clair/Sombre WPF + WebView2',
-          en: 'Awll Disk Utility v1.1.0 — Light/Dark WPF + WebView2 interface',
-        },
-        type: 'image',
-      },
-    ],
-    problem: {
-      fr: "Les utilitaires de nettoyage Windows grand public sont souvent opaques, lents sur les disques volumineux ou risqués pour les fichiers système. Awll Disk Utility apporte transparence forensique, haute performance d'indexation et garde-fous stricts (Dry-Run + Corbeille Win32).",
-      en: 'Consumer Windows disk cleaners are often opaque, slow on large drives, or risky for critical system files. Awll Disk Utility delivers forensic transparency, high-speed indexing, and strict safety guardrails (Dry-Run + Win32 Recycle Bin).',
-    },
-    architectureSummary: {
-      fr: 'Application WPF (.NET 6) communicant via bridge bidirectionnel avec WebView2 (`MainWindow.xaml.cs`), backend découpé par responsabilités (`Scanners/`, `Services/`, `Models/`), suite de tests `Awll.Tests` (23 tests xUnit) et installeur natif `AwllInstaller` (.NET Framework 4.8).',
-      en: 'WPF (.NET 6) application communicating over a bidirectional WebView2 bridge (`MainWindow.xaml.cs`), modular backend (`Scanners/`, `Services/`, `Models/`), `Awll.Tests` suite (23 xUnit tests), and native `AwllInstaller` (.NET Framework 4.8).',
-    },
-    decisions: [
-      {
-        title: {
-          fr: 'Indexation bottom-up sans allocation via FileSystemEnumerator',
-          en: 'Zero-allocation bottom-up indexing via FileSystemEnumerator',
-        },
-        description: {
-          fr: 'Évite la création de millions d’objets `FileInfo` pour permettre une navigation instantanée (0 ms) dans Space Lens avec treemap proportionnelle interactive.',
-          en: 'Avoids allocating millions of `FileInfo` objects to deliver instant (0 ms) Space Lens folder navigation with an interactive proportional treemap.',
-        },
-      },
-      {
-        title: {
-          fr: 'Détection de doublons SHA-256 en 3 passes parallèles',
-          en: '3-stage parallel SHA-256 duplicate detection',
-        },
-        description: {
-          fr: 'Filtre par seuil de taille (50/100/500 Mo), puis pré-empreinte rapide (début + milieu + fin) avant de lancer le SHA-256 complet uniquement sur les collisions réelles.',
-          en: 'Filters by size threshold (50/100/500 MB), computes a fast parallel partial hash (head + middle + tail), and runs full SHA-256 only on surviving candidates.',
-        },
-      },
-      {
-        title: {
-          fr: 'Sécurité par conception : Dry-Run, Corbeille Win32 & sanctuarisation',
-          en: 'Safety by design: Dry-Run, Win32 Recycle Bin & protected components',
-        },
-        description: {
-          fr: 'Modale Dry-Run obligatoire avant toute action, interrogation `SHQueryRecycleBin` pour les résidus `$R*`, et protection permanente de `System32`, `Java` et `NVIDIA NGX`.',
-          en: 'Mandatory Dry-Run preview before every action, `SHQueryRecycleBin` inspection for orphaned `$R*` items, and permanent protection for `System32`, `Java`, and `NVIDIA NGX`.',
-        },
-      },
-    ],
-    stack: [
-      'C#',
-      '.NET 6',
-      'WPF',
-      'WebView2',
-      'Win32 API',
-      'SHA-256',
-      'xUnit',
-      '.NET 4.8 Setup',
-      'MVVM',
-      'HTML / CSS / JS',
     ],
   },
 ];

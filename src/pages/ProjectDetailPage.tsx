@@ -146,7 +146,7 @@ export function ProjectDetailPage() {
                 </p>
                 <h1 className="display-hero mt-4 text-fg">{project.name}</h1>
                 <p className="mt-6 max-w-3xl text-base leading-relaxed text-fg-muted sm:text-lg">
-                  {pick(project.summary)}
+                  {renderInlineCode(pick(project.summary))}
                 </p>
               </div>
 
@@ -202,7 +202,7 @@ export function ProjectDetailPage() {
           </div>
         </motion.header>
 
-        {/* 2. Measured Benchmarks Band (4-column Swiss grid) */}
+        {/* 2. Measured Indicators Band (3-column Swiss grid) */}
         <section
           aria-labelledby="metrics-heading"
           className="border-b border-border bg-surface/40"
@@ -217,13 +217,11 @@ export function ProjectDetailPage() {
                 {t.projects.sections.metrics}
               </h2>
               <span className="font-mono-metric text-[11px] text-accent-tech">
-                {lang === 'fr'
-                  ? '100 % benchmarks réels & reproductibles'
-                  : '100% real & reproducible benchmarks'}
+                {t.projects.metricsBadge}
               </span>
             </div>
 
-            <dl className="grid grid-cols-1 border-t border-l border-border sm:grid-cols-2 lg:grid-cols-4">
+            <dl className="grid grid-cols-1 border-t border-l border-border sm:grid-cols-2 lg:grid-cols-3">
               {project.allMetrics.map((metric) => (
                 <div
                   key={metric.label.fr + metric.value}
@@ -298,9 +296,9 @@ export function ProjectDetailPage() {
           </div>
         </section>
 
-        {/* 4. Bilingual Narrative Sections: Problem -> Architecture -> Engineering Decisions */}
+        {/* 4. Narrative Sections: Problem -> Role & Methodology -> Architecture -> Decisions -> Limitations */}
         <div className="divide-y divide-border border-b border-border">
-          {/* Problem & Context */}
+          {/* 03 — Problem & Context */}
           <section
             aria-labelledby="problem-heading"
             className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 py-14 lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-20"
@@ -325,7 +323,36 @@ export function ProjectDetailPage() {
             </div>
           </section>
 
-          {/* Architecture & SVG Diagram */}
+          {/* 04 — Role & AI-Assisted Methodology */}
+          <section
+            aria-labelledby="methodology-heading"
+            className="bg-surface/35"
+          >
+            <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 py-14 lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-20">
+              <div className="lg:col-span-4">
+                <p className="font-mono-metric text-xs tracking-[0.14em] text-fg-muted uppercase">
+                  <span className="text-accent">04</span> —{' '}
+                  {t.projects.sections.methodology}
+                </p>
+                <h2
+                  id="methodology-heading"
+                  className="display-section mt-3 text-fg"
+                >
+                  {t.projects.sections.methodology}
+                </h2>
+              </div>
+
+              <div className="lg:col-span-8">
+                <div className="border-l-2 border-accent pl-5 sm:pl-6">
+                  <p className="text-base leading-relaxed text-fg sm:text-lg sm:leading-relaxed">
+                    {renderInlineCode(pick(project.methodology))}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 05 — Architecture & SVG Diagram */}
           <section
             aria-labelledby="architecture-heading"
             className="mx-auto max-w-7xl px-6 py-14 lg:px-10 lg:py-20"
@@ -333,7 +360,7 @@ export function ProjectDetailPage() {
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-4">
                 <p className="font-mono-metric text-xs tracking-[0.14em] text-fg-muted uppercase">
-                  <span className="text-accent">04</span> —{' '}
+                  <span className="text-accent">05</span> —{' '}
                   {t.projects.sections.architecture}
                 </p>
                 <h2
@@ -356,7 +383,7 @@ export function ProjectDetailPage() {
             </div>
           </section>
 
-          {/* Key Engineering Decisions */}
+          {/* 06 — Key Engineering Decisions */}
           <section
             aria-labelledby="decisions-heading"
             className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 py-14 lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-20"
@@ -364,7 +391,7 @@ export function ProjectDetailPage() {
             <div className="lg:col-span-4">
               <div className="lg:sticky lg:top-24">
                 <p className="font-mono-metric text-xs tracking-[0.14em] text-fg-muted uppercase">
-                  <span className="text-accent">05</span> —{' '}
+                  <span className="text-accent">06</span> —{' '}
                   {t.projects.sections.decisions}
                 </p>
                 <h2
@@ -397,9 +424,43 @@ export function ProjectDetailPage() {
               ))}
             </ol>
           </section>
+
+          {/* 07 — Known Limitations & Validation */}
+          <section
+            aria-labelledby="limitations-heading"
+            className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 py-14 lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-20"
+          >
+            <div className="lg:col-span-4">
+              <p className="font-mono-metric text-xs tracking-[0.14em] text-fg-muted uppercase">
+                <span className="text-accent">07</span> —{' '}
+                {t.projects.sections.limitations}
+              </p>
+              <h2
+                id="limitations-heading"
+                className="display-section mt-3 text-fg"
+              >
+                {t.projects.sections.limitations}
+              </h2>
+            </div>
+
+            <ul className="space-y-5 lg:col-span-8">
+              {project.limitations.map((item) => (
+                <li
+                  key={item.fr}
+                  className="flex gap-3.5 border border-border bg-surface/40 p-5 text-sm leading-relaxed text-fg-muted sm:text-base"
+                >
+                  <span
+                    className="mt-2.5 h-px w-3.5 shrink-0 bg-accent"
+                    aria-hidden="true"
+                  />
+                  <span>{renderInlineCode(pick(item))}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
 
-        {/* 5. Sequential Next Project Navigation */}
+        {/* 5. Next Project Navigation */}
         <section
           aria-label={t.projects.nextProject}
           className="bg-surface/50"

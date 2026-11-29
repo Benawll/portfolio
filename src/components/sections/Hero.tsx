@@ -10,8 +10,8 @@ export function Hero() {
 
   const proofs = [
     {
-      label: t.hero.proofs.reposLabel,
-      value: t.hero.proofs.reposValue,
+      label: t.hero.proofs.degreeLabel,
+      value: t.hero.proofs.degreeValue,
       highlight: false,
     },
     {
@@ -47,7 +47,7 @@ export function Hero() {
             <span>{t.hero.eyebrow}</span>
           </p>
           <span className="font-mono-metric hidden text-[11px] tracking-[0.14em] text-fg-muted uppercase md:inline">
-            01 / 06 — POLYTECH NANTES · UMEÅ UNIVERSITY
+            {t.hero.sectionCounter}
           </span>
         </div>
 
@@ -102,14 +102,14 @@ export function Hero() {
 
             <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
               <a
-                href="#projects"
+                href="#experience"
                 onClick={(e) => {
                   e.preventDefault();
-                  scrollTo('#projects');
+                  scrollTo('#experience');
                 }}
                 className="font-mono-metric inline-flex items-center gap-2 border border-fg bg-fg px-5 py-3 text-xs tracking-[0.12em] text-bg uppercase transition-colors hover:border-accent hover:bg-accent"
               >
-                <span>{t.hero.ctaProjects}</span>
+                <span>{t.hero.ctaExperience}</span>
                 <ArrowDownRight className="h-4 w-4" strokeWidth={1.5} />
               </a>
 
@@ -126,7 +126,7 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Bottom real proofs bar (Swiss hairline grid) */}
+        {/* Bottom factual proofs bar (Swiss hairline grid) */}
         <dl className="grid grid-cols-2 gap-y-6 border-t border-border pt-6 lg:grid-cols-4 lg:gap-x-8">
           {proofs.map((item) => (
             <div

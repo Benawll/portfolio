@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 
 /**
- * Generates D:\Portfolio\public\cv\Benjamin-Pequin-CV.pdf
- * from D:\Career-ops\cv.md using Playwright Chromium.
+ * Generates D:\Portfolio\public\cv\Benjamin-Pequin-CV.pdf (strict 1-page A4)
+ * from D:\Portfolio\src\data\cv-1page.md using Playwright Chromium.
  */
 
 import { chromium } from 'playwright';
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
-const CV_MD_PATH = 'D:/Career-ops/cv.md';
+const CV_MD_PATH = resolve(ROOT, 'src', 'data', 'cv-1page.md');
 const OUT_PDF_PATH = resolve(ROOT, 'public', 'cv', 'Benjamin-Pequin-CV.pdf');
 
 function escapeHtml(str) {
@@ -24,16 +24,19 @@ function escapeHtml(str) {
 
 function inlineFormat(str) {
   return escapeHtml(str)
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2">$1</a>')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
     .replace(/\*(.+?)\*/g, '<em>$1</em>')
     .replace(/`(.+?)`/g, '<code>$1</code>')
-    .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1">$1</a>');
+    .replace(/(^|\s)(https?:\/\/[^\s<]+)/g, '$1<a href="$2">$2</a>');
 }
 
 function markdownToHtml(md) {
   const lines = md.split(/\r?\n/);
   const out = [];
   let inList = false;
+  let headerLines = [];
+  let inHeader = false;
 
   const closeList = () => {
     if (inList) {
@@ -42,37 +45,51 @@ function markdownToHtml(md) {
     }
   };
 
+  const flushHeader = () => {
+    if (inHeader) {
+      out.push(`<header class="cv-header">${headerLines.join('\n')}</header>`);
+      headerLines = [];
+      inHeader = false;
+    }
+  };
+
   for (const raw of lines) {
-    const line = raw.trim();
-    if (!line) {
+    const trimmed = raw.trim();
+    if (!trimmed) {
       closeList();
       continue;
     }
-    if (line === '---') {
+    if (trimmed.startsWith('# ')) {
       closeList();
-      out.push('<hr />');
+      inHeader = true;
+      headerLines.push(`<h1>${inlineFormat(trimmed.slice(2))}</h1>`);
       continue;
     }
-    if (line.startsWith('# ')) {
+    if (trimmed.startsWith('## ')) {
+      flushHeader();
       closeList();
-      out.push(`<h1>${inlineFormat(line.slice(2))}</h1>`);
-    } else if (line.startsWith('## ')) {
+      out.push(`<h2>${inlineFormat(trimmed.slice(3))}</h2>`);
+      continue;
+    }
+    if (inHeader) {
+      headerLines.push(`<p class="meta">${inlineFormat(trimmed)}</p>`);
+      continue;
+    }
+    if (trimmed.startsWith('### ')) {
       closeList();
-      out.push(`<h2>${inlineFormat(line.slice(3))}</h2>`);
-    } else if (line.startsWith('### ')) {
-      closeList();
-      out.push(`<h3>${inlineFormat(line.slice(4))}</h3>`);
-    } else if (line.startsWith('- ')) {
+      out.push(`<h3>${inlineFormat(trimmed.slice(4))}</h3>`);
+    } else if (trimmed.startsWith('- ')) {
       if (!inList) {
         out.push('<ul>');
         inList = true;
       }
-      out.push(`<li>${inlineFormat(line.slice(2))}</li>`);
+      out.push(`<li>${inlineFormat(trimmed.slice(2))}</li>`);
     } else {
       closeList();
-      out.push(`<p>${inlineFormat(line)}</p>`);
+      out.push(`<p>${inlineFormat(trimmed)}</p>`);
     }
   }
+  flushHeader();
   closeList();
   return out.join('\n');
 }
@@ -87,49 +104,67 @@ async function main() {
 <meta charset="utf-8" />
 <title>Benjamin PEQUIN — CV</title>
 <style>
-  @page { size: A4; margin: 13mm 15mm; }
+  @page { size: A4; margin: 9mm 12mm; }
   * { box-sizing: border-box; }
   body {
     font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-    font-size: 9.2pt;
-    line-height: 1.38;
+    font-size: 8.15pt;
+    line-height: 1.3;
     color: #18181b;
     margin: 0;
   }
+  .cv-header {
+    border-bottom: 1.5px solid #141413;
+    padding-bottom: 5pt;
+    margin-bottom: 6pt;
+  }
   h1 {
-    font-size: 20pt;
+    font-size: 17pt;
     font-weight: 700;
     letter-spacing: -0.02em;
-    margin: 0 0 4pt 0;
-    color: #111110;
+    margin: 0 0 2pt 0;
+    color: #141413;
+  }
+  .meta {
+    margin: 1.2pt 0;
+    font-size: 8pt;
+    color: #3f3f46;
+  }
+  .meta strong {
+    color: #9a3412;
+    font-size: 8.8pt;
   }
   h2 {
-    font-size: 10.5pt;
+    font-size: 9pt;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.06em;
     color: #9a3412;
-    border-bottom: 1px solid #e4e4e7;
-    padding-bottom: 2pt;
-    margin: 10pt 0 5pt 0;
+    border-bottom: 0.75px solid #d4d4d8;
+    padding-bottom: 1.5pt;
+    margin: 7pt 0 3.5pt 0;
     page-break-after: avoid;
   }
   h3 {
-    font-size: 9.8pt;
+    font-size: 8.4pt;
     font-weight: 700;
-    margin: 6pt 0 2pt 0;
-    color: #111110;
+    margin: 4.5pt 0 1.5pt 0;
+    color: #141413;
     page-break-after: avoid;
   }
-  p { margin: 2pt 0 4pt 0; }
-  ul { margin: 2pt 0 5pt 0; padding-left: 14pt; }
-  li { margin: 1.5pt 0; }
-  hr { border: none; border-top: 1px solid #e4e4e7; margin: 6pt 0; }
+  h3 em {
+    font-weight: 400;
+    color: #52525b;
+    font-style: normal;
+  }
+  p { margin: 1.5pt 0 3pt 0; }
+  ul { margin: 1pt 0 3.5pt 0; padding-left: 12pt; }
+  li { margin: 1pt 0; }
   code {
     font-family: Consolas, 'Courier New', monospace;
-    font-size: 8.5pt;
+    font-size: 7.6pt;
     background: #f4f4f5;
-    padding: 0.5pt 3pt;
+    padding: 0.3pt 2.5pt;
     border-radius: 2pt;
   }
   a { color: #1d4ed8; text-decoration: none; }
@@ -149,7 +184,7 @@ ${bodyHtml}
       path: OUT_PDF_PATH,
       format: 'A4',
       printBackground: true,
-      margin: { top: '13mm', right: '15mm', bottom: '13mm', left: '15mm' },
+      margin: { top: '9mm', right: '12mm', bottom: '9mm', left: '12mm' },
     });
     console.log(`Generated ${OUT_PDF_PATH}`);
   } finally {

@@ -1,13 +1,13 @@
 export const fr = {
   meta: {
-    title: 'Benjamin PEQUIN — Ingénieur Data, IA & Full-Stack',
+    title: 'Benjamin PEQUIN — Ingénieur Informatique Junior · Data, Full-Stack & IA',
     description:
-      'Portfolio personnel de Benjamin PEQUIN — Ingénieur Data, IA & Full-Stack (Polytech Nantes · Umeå University).',
+      'Portfolio de Benjamin PEQUIN — Ingénieur informatique junior diplômé de Polytech Nantes (Erasmus IA à Umeå) : Data Engineering, Full-Stack (Java/Angular, Python) & IA appliquée.',
   },
   nav: {
-    projects: 'Projets',
     experience: 'Parcours',
-    skills: 'Stack',
+    projects: 'Projets',
+    skills: 'Compétences',
     contact: 'Contact',
     cvPdf: 'CV PDF',
     skipToContent: 'Aller au contenu principal',
@@ -16,105 +16,96 @@ export const fr = {
   },
   hero: {
     eyebrow:
-      'INGÉNIEUR DATA · IA · FULL-STACK — DISPONIBLE IMMÉDIATEMENT (NANTES / PARIS / REMOTE)',
-    titleLine1: 'Ingénierie logicielle,',
-    titleLine2: 'données & IA',
-    titleLine3: 'en production.',
+      'INGÉNIEUR INFORMATIQUE JUNIOR · DATA, FULL-STACK & IA — DISPONIBLE IMMÉDIATEMENT (NANTES / PARIS)',
+    sectionCounter: '01 / 05 — POLYTECH NANTES · UMEÅ UNIVERSITY',
+    titleLine1: 'Ingénierie Data,',
+    titleLine2: 'Full-Stack &',
+    titleLine3: 'IA appliquée.',
     subtitle:
-      "Diplômé de Polytech Nantes avec un semestre Erasmus en IA à l'Université d'Umeå (Suède). Je conçois des architectures hexagonales, des pipelines Data/Cloud et des systèmes IA évalués sur des métriques mesurées.",
+      "Diplômé ingénieur informatique de Polytech Nantes (semestre Erasmus IA à l'Université d'Umeå, Suède), avec 4 stages en entreprise : Full-Stack Java/Angular chez Sopra Steria et ENGIE Digital, Python/AWS/Data chez ENGIE Vianeo et PHP MVC chez Albearson. Je recherche un premier poste (CDI / CDD) en Data Engineering, développement Full-Stack / Python ou IA appliquée à Nantes ou Paris.",
+    ctaExperience: 'Voir le parcours',
     ctaProjects: 'Explorer les projets',
-    ctaCv: 'Télécharger le CV',
+    ctaCv: 'Télécharger le CV (1 page)',
     proofs: {
-      reposLabel: 'Projets open-source',
-      reposValue: '04',
+      degreeLabel: 'Diplôme CTI (Bac+5)',
+      degreeValue: 'Polytech Nantes',
       experienceLabel: 'Expériences en entreprise',
-      experienceValue: '04',
-      toeicLabel: 'Anglais professionnel',
+      experienceValue: '04 stages',
+      toeicLabel: 'Erasmus Suède · Anglais',
       toeicValue: 'TOEIC 845',
-      availabilityLabel: 'Disponibilité',
+      availabilityLabel: 'CDI / CDD · Nantes / Paris',
       availabilityValue: 'Immédiate',
     },
   },
-  pillars: {
-    index: '02',
-    eyebrow: 'Positionnement hybride',
-    title: 'Double culture Logiciel & Données',
-    subtitle:
-      "Trois axes d'ingénierie complémentaires, éprouvés en entreprise chez Sopra Steria, Engie Vianeo et Engie Digital, et prolongés par des projets open-source mesurés.",
-    items: [
-      {
-        index: '01',
-        title: 'Data Engineering & Cloud',
-        description:
-          'Pipelines ETL automatisés sur AWS (Lambda, S3, EventBridge, Athena, Databricks), ingestion streaming Redpanda/Kafka, traitement distribué PySpark Medallion, contrôle qualité Pandera et modélisation dbt Core.',
-        proof: 'Engie Vianeo · PulseLake MLOps',
-      },
-      {
-        index: '02',
-        title: 'Full-Stack & Architecture Hexagonale',
-        description:
-          'Conception de systèmes durables en architecture hexagonale, DDD et TDD : API REST/SSE sécurisées (Java/Quarkus, FastAPI), interfaces réactives (React 19, Angular, TypeScript) et CI/CD industrielle.',
-        proof: 'Sopra Steria · Engie Digital · AgentFlow Studio',
-      },
-      {
-        index: '03',
-        title: 'IA Appliquée, LLMOps & MLOps',
-        description:
-          "Agents LangGraph, RAG hybride (pgvector + FTS RRF), cache sémantique Redis, modèles ML/NLP (LightGBM, DistilBERT, Flan-T5, Transformers), tracking MLflow et détection de dérive Evidently AI.",
-        proof: 'Umeå University · AgentFlow Studio · PulseLake MLOps',
-      },
-    ],
-  },
-  projects: {
-    index: '03',
-    eyebrow: 'Projets phares',
-    title: 'Systèmes construits & mesurés',
-    subtitle:
-      'Quatre réalisations open-source avec benchmarks reproductibles, tests automatisés et architectures documentées.',
-    viewCaseStudy: "Voir l'étude de cas",
-    viewGithub: 'GitHub',
-    scrollHint: 'Défiler pour explorer',
-    nextProject: 'Projet suivant',
-    backToProjects: 'Retour aux projets',
-    sections: {
-      metrics: 'Métriques mesurées',
-      gallery: 'Captures réelles',
-      problem: 'Problème & Enjeux',
-      architecture: 'Architecture',
-      decisions: "Décisions d'ingénierie",
-      stack: 'Stack technique',
-    },
-  },
   experience: {
-    index: '04',
-    eyebrow: 'Parcours',
+    index: '02',
+    eyebrow: 'Parcours vérifié',
     title: 'Expériences & Formation',
-    workHeading: 'Expériences professionnelles',
+    subtitle:
+      "Quatre stages réalisés en entreprise en environnement Agile Scrum/SAFe, complétés par un diplôme d'ingénieur CTI et un semestre spécialisé en IA en anglais.",
+    workHeading: 'Expériences professionnelles (stages)',
     educationHeading: 'Formation académique',
     academicProjectsHeading: 'Projets académiques — Umeå University',
   },
+  projects: {
+    index: '03',
+    eyebrow: 'Projets personnels',
+    title: 'Études de cas Data & IA',
+    subtitle:
+      "Deux projets personnels exploratoires prolongeant mes stages (télémétrie VE / architecture hexagonale), développés avec assistance d'agents IA puis exécutés sur Docker, mesurés et documentés avec leurs limites.",
+    viewCaseStudy: "Lire l'étude de cas",
+    viewGithub: 'GitHub',
+    moreReposHint: 'Autres dépôts personnels (dont outils CLI / desktop) disponibles sur',
+    nextProject: 'Autre projet',
+    backToProjects: 'Retour aux projets',
+    metricsBadge: 'Exécution locale Docker & CI · contexte détaillé ci-dessous',
+    sections: {
+      metrics: 'Indicateurs mesurés',
+      gallery: 'Captures en exécution locale',
+      problem: 'Problème & Enjeux',
+      methodology: 'Mon rôle & méthodologie',
+      architecture: 'Architecture',
+      decisions: "Décisions d'ingénierie",
+      limitations: 'Limites connues & validation',
+      stack: 'Stack technique',
+    },
+  },
   skills: {
-    index: '05',
-    eyebrow: 'Ingénierie & Outillage',
+    index: '04',
+    eyebrow: 'Compétences & Niveau de pratique',
     title: 'Matrice technique',
     subtitle:
-      'Chaque compétence est reliée aux expériences professionnelles ou projets open-source où elle a été mise en œuvre.',
+      'Distinction explicite entre le socle pratiqué en entreprise et en formation, et les technologies explorées sur projets personnels assistés par IA.',
     allFilter: 'Tous',
-    proofLabel: 'Prouvé sur',
+    proofLabel: 'Appliqué sur',
+    tiers: {
+      core: {
+        badge: 'Entreprise & Formation',
+        title: 'Socle pratiqué en entreprise & formation',
+        description:
+          'Technologies utilisées concrètement en stage (Sopra Steria, ENGIE Vianeo, ENGIE Digital, Albearson) ou en cursus ingénieur / Erasmus IA.',
+      },
+      project: {
+        badge: 'Projets personnels (IA)',
+        title: 'Exploré sur projets personnels (assistés par IA)',
+        description:
+          "Stacks mises en œuvre sur PulseLake MLOps et AgentFlow Studio, exécutées localement sous Docker et en cours d'approfondissement continu.",
+      },
+    },
   },
   contact: {
-    index: '06',
+    index: '05',
     eyebrow: 'Contact & Disponibilité',
     title: 'Disponible immédiatement',
     subtitle:
-      'Ouvert aux opportunités CDI, CDD ou Intérim en Data Engineering, Développement Full-Stack ou IA Appliquée — Nantes, Paris ou Remote France.',
+      'Ouvert aux opportunités CDI ou CDD en Data Engineering, Développement Full-Stack (Java/Angular, Python) ou IA Appliquée — Nantes, Paris ou hybride.',
     copyEmail: "Copier l'email",
     emailCopied: 'Email copié',
     sendEmail: 'Envoyer un email',
     downloadCv: 'Télécharger le CV (PDF)',
-    location: 'La Chapelle-sur-Erdre (Nantes) · Mobilité Paris & Remote France',
+    location: 'La Chapelle-sur-Erdre (Nantes) · Mobilité Nantes & Paris',
     contracts: 'CDI · CDD · Intérim',
-    footerRights: 'Benjamin PEQUIN — Construit avec données 100 % réelles.',
+    footerRights: 'Benjamin PEQUIN — Ingénieur Informatique Junior · Nantes / Paris.',
   },
   notFound: {
     code: '404',

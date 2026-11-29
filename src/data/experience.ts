@@ -5,6 +5,7 @@ export interface WorkExperience {
   company: string;
   location: LocalizedText;
   role: LocalizedText;
+  contractType: LocalizedText;
   period: string;
   context?: LocalizedText;
   highlights: LocalizedText[];
@@ -35,13 +36,17 @@ export const WORK_EXPERIENCES: WorkExperience[] = [
     company: 'Sopra Steria',
     location: { fr: 'Saint-Herblain, France', en: 'Saint-Herblain, France' },
     role: {
-      fr: 'Développeur Java / Angular',
-      en: 'Java / Angular Developer',
+      fr: 'Développeur Full-Stack Java / Angular',
+      en: 'Full-Stack Java / Angular Developer',
+    },
+    contractType: {
+      fr: "Stage de fin d'études · 6 mois",
+      en: 'Final-year internship · 6 months',
     },
     period: '02/2025 – 07/2025',
     context: {
-      fr: 'Client France Travail — Équipe Scrum (~15 personnes)',
-      en: 'Client France Travail — Scrum Team (~15 people)',
+      fr: 'Client France Travail — Équipe Agile Scrum (~15 personnes)',
+      en: 'Client France Travail — Agile Scrum Team (~15 people)',
     },
     highlights: [
       {
@@ -49,16 +54,16 @@ export const WORK_EXPERIENCES: WorkExperience[] = [
         en: 'Designed and developed full-stack features to modernize business grant management (France Travail) using Hexagonal Architecture.',
       },
       {
-        fr: "Modélisation d'une base Oracle de 8 tables avec Oracle Data Modeler, API REST avec JPA et MapStruct, composants Angular (affichage conditionnel, gestion des IBAN) et tests automatisés (Cypress/Gherkin, TU).",
-        en: 'Modeled an 8-table Oracle database with Oracle Data Modeler, built REST APIs with JPA and MapStruct, implemented Angular components (conditional views, IBAN handling), and automated tests (Cypress/Gherkin, unit tests).',
+        fr: "Modélisation d'une base Oracle de 8 tables avec Oracle Data Modeler, API REST Java 17 / Quarkus (JPA, MapStruct), composants Angular (affichage conditionnel, gestion des IBAN) et tests automatisés (Cypress/Gherkin, TU).",
+        en: 'Modeled an 8-table Oracle database with Oracle Data Modeler, built Java 17 / Quarkus REST APIs (JPA, MapStruct), implemented Angular components (conditional views, IBAN handling), and automated tests (Cypress/Gherkin, unit tests).',
       },
       {
-        fr: 'Intégration CI/CD via Concourse et SonarQube en Java (Quarkus) / Angular, documentation API avec Swagger et gestion projet/support sur Confluence.',
-        en: 'Integrated CI/CD pipelines with Concourse and SonarQube using Java (Quarkus) and Angular, documented APIs with Swagger, and managed documentation in Confluence.',
+        fr: 'Intégration CI/CD via GitLab CI, Concourse et SonarQube, documentation des API avec Swagger et suivi sur Confluence.',
+        en: 'Integrated CI/CD pipelines with GitLab CI, Concourse, and SonarQube, documented APIs with Swagger, and managed documentation in Confluence.',
       },
     ],
     stack: [
-      'Java',
+      'Java 17',
       'Quarkus',
       'Angular',
       'TypeScript',
@@ -66,27 +71,31 @@ export const WORK_EXPERIENCES: WorkExperience[] = [
       'JPA / MapStruct',
       'Hexagonal Architecture',
       'Cypress (Gherkin)',
-      'Concourse',
+      'GitLab CI / Concourse',
       'SonarQube',
       'Swagger',
     ],
   },
   {
     id: 'engie-vianeo',
-    company: 'Engie Vianeo',
+    company: 'ENGIE Vianeo',
     location: { fr: 'Nantes, France', en: 'Nantes, France' },
     role: {
       fr: 'Développeur Python Cloud & Data',
       en: 'Python Cloud & Data Developer',
     },
+    contractType: {
+      fr: 'Stage ingénieur · 4 mois',
+      en: 'Engineering internship · 4 months',
+    },
     period: '05/2024 – 08/2024',
     highlights: [
       {
-        fr: 'Conception et développement de pipelines ETL automatisés sur AWS (Lambda, S3, EventBridge, Databricks) en Python pour le traitement des données.',
-        en: 'Designed and built automated Python ETL pipelines on AWS (Lambda, S3, EventBridge, Databricks) for cloud data processing.',
+        fr: 'Conception et développement de pipelines ETL automatisés en Python sur AWS (Lambda, S3, EventBridge, Secrets Manager) et Databricks pour le traitement des données.',
+        en: 'Designed and built automated Python ETL pipelines on AWS (Lambda, S3, EventBridge, Secrets Manager) and Databricks for cloud data processing.',
       },
       {
-        fr: 'Extraction depuis Salesforce via requêtes SOQL, transformation de formats (JSON vers Avro et Parquet) et consolidation multi-sources.',
+        fr: 'Extraction de données depuis Salesforce via requêtes SOQL, transformation de formats (JSON vers Avro et Parquet) et consolidation multi-sources.',
         en: 'Extracted data from Salesforce via SOQL queries, converted formats (JSON to Avro and Parquet), and consolidated multi-source datasets.',
       },
       {
@@ -99,6 +108,7 @@ export const WORK_EXPERIENCES: WorkExperience[] = [
       'AWS Lambda',
       'AWS S3',
       'EventBridge',
+      'Secrets Manager',
       'Databricks',
       'Amazon Athena',
       'Salesforce SOQL',
@@ -111,47 +121,55 @@ export const WORK_EXPERIENCES: WorkExperience[] = [
     company: 'Albearson',
     location: { fr: 'Sucé-sur-Erdre, France', en: 'Sucé-sur-Erdre, France' },
     role: {
-      fr: 'Développeur PHP',
-      en: 'PHP Developer',
+      fr: 'Développeur PHP Full-Stack',
+      en: 'PHP Full-Stack Developer',
+    },
+    contractType: {
+      fr: 'Stage · 2 mois',
+      en: 'Internship · 2 months',
     },
     period: '06/2023 – 07/2023',
     highlights: [
       {
-        fr: "Prototypage d'un site vitrine administrable en PHP suivant une architecture MVC.",
-        en: 'Prototyped a manageable showcase website in PHP following MVC architecture.',
+        fr: "Développement d'une application web administrable en PHP suivant une architecture MVC.",
+        en: 'Built a manageable web application in PHP following MVC architecture.',
       },
       {
-        fr: "Développement d'un back-office comprenant 6 modules CRUD et un système de gestion des rôles utilisateurs.",
-        en: 'Built a back-office featuring 6 CRUD modules and a role-based user management system.',
+        fr: "Réalisation d'un back-office comprenant 6 modules CRUD et une gestion des rôles utilisateurs.",
+        en: 'Developed an administration back-office featuring 6 CRUD modules and role-based access management.',
       },
       {
-        fr: 'Supervision du déploiement en environnement de production.',
-        en: 'Supervised deployment to the production environment.',
+        fr: 'Participation à la mise en ligne et à la validation du déploiement.',
+        en: 'Contributed to production deployment and post-release verification.',
       },
     ],
-    stack: ['PHP', 'MVC', 'MySQL', 'HTML / CSS', 'Production Deployment'],
+    stack: ['PHP', 'MVC', 'MySQL', 'HTML / CSS', 'CRUD & Back-office'],
   },
   {
     id: 'engie-digital',
-    company: 'Engie Digital',
+    company: 'ENGIE Digital',
     location: { fr: 'Paris, France', en: 'Paris, France' },
     role: {
-      fr: 'Développeur Java - Angular',
-      en: 'Java - Angular Developer',
+      fr: 'Développeur Full-Stack Java / Angular',
+      en: 'Full-Stack Java / Angular Developer',
+    },
+    contractType: {
+      fr: 'Stage DUT · 3 mois',
+      en: 'Undergraduate internship · 3 months',
     },
     period: '05/2022 – 07/2022',
     context: {
-      fr: "Plateforme Livin' (hyperviseur urbain) — Agile Scrum / SAFe",
-      en: "Livin' platform (urban hypervisor) — Agile Scrum / SAFe",
+      fr: "Plateforme Livin' (supervision urbaine) — Agile Scrum / SAFe",
+      en: "Livin' platform (urban supervision) — Agile Scrum / SAFe",
     },
     highlights: [
       {
-        fr: "Développement front-end Angular et back-end Java en appliquant une architecture propre et hexagonale pour la plateforme Livin'.",
-        en: "Developed Angular front-end and Java back-end features applying Clean and Hexagonal Architecture for the Livin' urban hypervisor.",
+        fr: "Développement front-end Angular et back-end Java en architecture propre et hexagonale sur la plateforme de supervision urbaine Livin'.",
+        en: "Developed Angular front-end and Java back-end features applying Clean and Hexagonal Architecture for the Livin' urban supervision platform.",
       },
       {
-        fr: "Implémentation d'un système de notifications complet et sécurisation des API avec SecuredQuery.",
-        en: 'Implemented an end-to-end notification system and secured REST APIs using SecuredQuery.',
+        fr: "Implémentation d'un système de notifications et sécurisation des API avec SecuredQuery.",
+        en: 'Implemented a notification workflow and secured REST APIs using SecuredQuery.',
       },
       {
         fr: "Collaboration au sein d'une équipe Agile Scrum/SAFe en TypeScript et Java.",
@@ -175,8 +193,8 @@ export const EDUCATION: EducationItem[] = [
     institution: 'Polytech Nantes',
     location: { fr: 'Nantes, France', en: 'Nantes, France' },
     degree: {
-      fr: "Ingénieur Informatique (Diplôme d'ingénieur BAC+5)",
-      en: 'M.Eng. in Computer Science (French Engineering Degree)',
+      fr: "Ingénieur Informatique (Diplôme d'ingénieur CTI · BAC+5)",
+      en: 'M.Eng. in Computer Science (CTI-accredited French Engineering Degree)',
     },
     period: '09/2022 – 07/2025',
   },

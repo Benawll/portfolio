@@ -4,6 +4,8 @@ import {
   SKILL_CATEGORIES,
   SKILLS,
   type SkillCategoryId,
+  type SkillItem,
+  type SkillTier,
 } from '../../data/skills';
 import { useLanguage } from '../../i18n/LanguageContext';
 
@@ -27,6 +29,20 @@ export function SkillsMatrix() {
     }
     return SKILLS.filter((skill) => skill.category === activeFilter);
   }, [activeFilter]);
+
+  const tieredGroups = useMemo(() => {
+    const groups: Array<{ tier: SkillTier; items: SkillItem[] }> = [
+      {
+        tier: 'core',
+        items: filteredSkills.filter((skill) => skill.tier === 'core'),
+      },
+      {
+        tier: 'project',
+        items: filteredSkills.filter((skill) => skill.tier === 'project'),
+      },
+    ];
+    return groups.filter((group) => group.items.length > 0);
+  }, [filteredSkills]);
 
   const filters: { id: FilterId; label: string; count: number }[] = [
     { id: 'all', label: t.skills.allFilter, count: SKILLS.length },
@@ -60,11 +76,11 @@ export function SkillsMatrix() {
           </p>
         </div>
 
-        {/* Filter bar */}
+        {/* Category filter bar */}
         <div
           role="tablist"
           aria-label={t.skills.title}
-          className="mb-10 flex flex-wrap gap-2 border-b border-border pb-5"
+          className="mb-12 flex flex-wrap gap-2 border-b border-border pb-5"
         >
           {filters.map((filter) => {
             const isSelected = activeFilter === filter.id;
@@ -100,55 +116,91 @@ export function SkillsMatrix() {
           })}
         </div>
 
-        {/* Evidence-based matrix (zero fake percentage bars) */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 border-t border-l border-border md:grid-cols-2 lg:grid-cols-3"
-        >
-          <AnimatePresence mode="popLayout">
-            {filteredSkills.map((skill) => (
-              <motion.article
-                key={skill.name}
-                layout
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.22, ease: 'easeOut' }}
-                className="flex flex-col justify-between border-r border-b border-border bg-bg p-6 transition-colors hover:bg-surface"
-              >
-                <div>
-                  <span className="font-mono-metric text-[10px] tracking-[0.14em] text-accent uppercase">
-                    {categoryLabelMap.get(skill.category)}
-                  </span>
-                  <h3 className="mt-2 text-base font-medium leading-snug text-fg">
-                    {skill.name}
-                  </h3>
+        {/* Two-tier honest skill matrix (Industry/Education vs AI-assisted Personal Projects) */}
+        <div className="space-y-14">
+          {tieredGroups.map(({ tier, items }) => {
+            const tierMeta = t.skills.tiers[tier];
+            return (
+              <div key={tier}>
+                <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+                  <div>
+                    <span
+                      className={`font-mono-metric inline-block border px-2.5 py-0.5 text-[10px] tracking-[0.12em] uppercase ${
+                        tier === 'core'
+                          ? 'border-accent-tech/40 bg-surface text-accent-tech'
+                          : 'border-border bg-surface text-fg-muted'
+                      }`}
+                    >
+                      {tierMeta.badge}
+                    </span>
+                    <h3 className="font-display-editorial mt-2 text-2xl text-fg md:text-3xl">
+                      {tierMeta.title}
+                    </h3>
+                  </div>
+                  <p className="max-w-xl text-xs leading-relaxed text-fg-muted sm:text-right">
+                    {tierMeta.description}
+                  </p>
                 </div>
 
-                <div className="mt-5 border-t border-border pt-3">
-                  <span className="font-mono-metric block text-[10px] tracking-[0.12em] text-fg-muted uppercase">
-                    {t.skills.proofLabel}
-                  </span>
-                  <ul className="mt-1.5 flex flex-wrap gap-x-2 gap-y-1">
-                    {skill.proofs.map((proof, index) => (
-                      <li
-                        key={proof}
-                        className="font-mono-metric inline-flex items-center gap-2 text-xs text-accent-tech"
+                <motion.div
+                  layout
+                  className="grid grid-cols-1 border-t border-l border-border md:grid-cols-2 lg:grid-cols-3"
+                >
+                  <AnimatePresence mode="popLayout">
+                    {items.map((skill) => (
+                      <motion.article
+                        key={skill.name}
+                        layout
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.98 }}
+                        transition={{ duration: 0.22, ease: 'easeOut' }}
+                        className="flex flex-col justify-between border-r border-b border-border bg-bg p-6 transition-colors hover:bg-surface"
                       >
-                        <span>{proof}</span>
-                        {index < skill.proofs.length - 1 && (
-                          <span className="text-border" aria-hidden="true">
-                            /
+                        <div>
+                          <span className="font-mono-metric text-[10px] tracking-[0.14em] text-accent uppercase">
+                            {categoryLabelMap.get(skill.category)}
                           </span>
-                        )}
-                      </li>
+                          <h4 className="mt-2 text-base font-medium leading-snug text-fg">
+                            {skill.name}
+                          </h4>
+                        </div>
+
+                        <div className="mt-5 border-t border-border pt-3">
+                          <span className="font-mono-metric block text-[10px] tracking-[0.12em] text-fg-muted uppercase">
+                            {t.skills.proofLabel}
+                          </span>
+                          <ul className="mt-1.5 flex flex-wrap gap-x-2 gap-y-1">
+                            {skill.proofs.map((proof, index) => (
+                              <li
+                                key={proof}
+                                className={`font-mono-metric inline-flex items-center gap-2 text-xs ${
+                                  tier === 'core'
+                                    ? 'text-accent-tech'
+                                    : 'text-fg-muted'
+                                }`}
+                              >
+                                <span>{proof}</span>
+                                {index < skill.proofs.length - 1 && (
+                                  <span
+                                    className="text-border"
+                                    aria-hidden="true"
+                                  >
+                                    /
+                                  </span>
+                                )}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </motion.article>
                     ))}
-                  </ul>
-                </div>
-              </motion.article>
-            ))}
-          </AnimatePresence>
-        </motion.div>
+                  </AnimatePresence>
+                </motion.div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

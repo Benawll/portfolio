@@ -1,11 +1,7 @@
 import { chromium, type Page } from 'playwright';
 
 const BASE_URL = 'http://127.0.0.1:4173';
-const PROJECT_SLUGS = [
-  'agentflow-studio',
-  'pulselake-mlops',
-  'awll-disk-utility',
-] as const;
+const PROJECT_SLUGS = ['pulselake-mlops', 'agentflow-studio'] as const;
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) {
@@ -53,7 +49,11 @@ async function assertAllImagesLoaded(page: Page, contextLabel: string) {
 
     await Promise.all(
       imgs.map((img) => {
-        img.scrollIntoView({ behavior: 'instant', block: 'center', inline: 'center' });
+        img.scrollIntoView({
+          behavior: 'instant',
+          block: 'center',
+          inline: 'center',
+        });
         if (img.complete && img.naturalWidth > 0) return Promise.resolve();
         return new Promise<void>((resolve) => {
           img.addEventListener('load', () => resolve(), { once: true });
@@ -94,7 +94,16 @@ async function runDesktopCheck() {
       `Expected initial desktop theme to be 'light', got '${initialTheme}'`,
     );
 
-    // Scroll to #projects to trigger GSAP ScrollTrigger dark theme switch
+    // Verify Experience section appears BEFORE Projects section
+    const sectionOrderOk = await page.evaluate(() => {
+      const exp = document.getElementById('experience');
+      const proj = document.getElementById('projects');
+      if (!exp || !proj) return false;
+      return exp.getBoundingClientRect().top < proj.getBoundingClientRect().top;
+    });
+    assert(sectionOrderOk, 'Expected #experience to appear before #projects');
+
+    // Scroll to #projects to trigger dark theme switch
     await page.evaluate(() => {
       const el = document.getElementById('projects');
       if (el) {
@@ -114,57 +123,45 @@ async function runDesktopCheck() {
       `Expected theme at #projects to switch to 'dark', got '${projectsTheme}'`,
     );
 
-    // Verify theme stays 'dark' across projects 2, 3, and 4 of the pinned horizontal scroll
-    const projectScrollPositions = await page.evaluate(() => {
-      const el = document.getElementById('projects');
-      if (!el) return null;
-      const top = el.getBoundingClientRect().top + window.scrollY;
-      const travel = Math.max(0, el.getBoundingClientRect().height - window.innerHeight);
-      return [
-        { label: 'project 2 (~33%)', y: Math.round(top + travel * 0.33) },
-        { label: 'project 3 (~66%)', y: Math.round(top + travel * 0.66) },
-        { label: 'project 4 (~95%)', y: Math.round(top + travel * 0.95) },
-      ];
+    // Verify 2 vertical project panels on desktop
+    const projectTops = await page.evaluate(() => {
+      const panels = Array.from(
+        document.querySelectorAll('#projects [data-project-panel]'),
+      );
+      return panels.map((el) => el.getBoundingClientRect().top);
     });
+    assert(
+      projectTops.length === 2,
+      `Expected 2 project panels on desktop, found ${projectTops.length}`,
+    );
+    assert(
+      projectTops[1] > projectTops[0],
+      'Expected project panels to stack vertically on desktop',
+    );
 
-    assert(projectScrollPositions !== null, '#projects section not found');
-    for (const pos of projectScrollPositions) {
-      await page.evaluate((y) => {
-        window.scrollTo({ top: y, behavior: 'instant' });
-      }, pos.y);
-      await page.waitForTimeout(300);
-      const themeAtPos = await page.evaluate(
-        () => document.documentElement.dataset.theme,
-      );
-      assert(
-        themeAtPos === 'dark',
-        `Expected theme at ${pos.label} (y=${pos.y}) to remain 'dark', got '${themeAtPos}'`,
-      );
-    }
-
-    // Scroll to #experience (Parcours) and verify theme switches back to 'light'
+    // Scroll to #skills and verify theme switches back to 'light'
     await page.evaluate(() => {
-      const exp = document.getElementById('experience');
-      if (exp) {
+      const skills = document.getElementById('skills');
+      if (skills) {
         window.scrollTo({
-          top: exp.getBoundingClientRect().top + window.scrollY + 200,
+          top: skills.getBoundingClientRect().top + window.scrollY + 200,
           behavior: 'instant',
         });
       }
     });
     await page.waitForTimeout(700);
 
-    const experienceTheme = await page.evaluate(
+    const skillsTheme = await page.evaluate(
       () => document.documentElement.dataset.theme,
     );
     assert(
-      experienceTheme === 'light',
-      `Expected theme at #experience to switch back to 'light', got '${experienceTheme}'`,
+      skillsTheme === 'light',
+      `Expected theme at #skills to switch back to 'light', got '${skillsTheme}'`,
     );
 
     await assertAllImagesLoaded(page, 'Desktop Home');
 
-    // Navigate to all 4 case study pages
+    // Navigate to both case study pages and check all captures load with 0 404s
     for (const slug of PROJECT_SLUGS) {
       await page.goto(`${BASE_URL}/projects/${slug}`, {
         waitUntil: 'networkidle',
@@ -206,7 +203,11 @@ async function runMobileCheck() {
 
     // Check horizontal overflow across full page scroll
     const overflowResults = await page.evaluate(() => {
-      const checks: Array<{ y: number; scrollWidth: number; innerWidth: number }> = [];
+      const checks: Array<{
+        y: number;
+        scrollWidth: number;
+        innerWidth: number;
+      }> = [];
       const maxScroll = document.documentElement.scrollHeight;
       for (const ratio of [0, 0.25, 0.5, 0.75, 1]) {
         const y = Math.floor(maxScroll * ratio);
@@ -227,7 +228,7 @@ async function runMobileCheck() {
       );
     }
 
-    // Verify vertical stacking of projects on mobile
+    // Verify vertical stacking of the 2 projects on mobile
     const articleTops = await page.evaluate(() => {
       const section = document.getElementById('projects');
       if (!section) return [];
@@ -238,15 +239,13 @@ async function runMobileCheck() {
     });
 
     assert(
-      articleTops.length === 3,
-      `Expected 3 visible vertical project cards on mobile, found ${articleTops.length}`,
+      articleTops.length === 2,
+      `Expected 2 visible vertical project cards on mobile, found ${articleTops.length}`,
     );
-    for (let i = 1; i < articleTops.length; i += 1) {
-      assert(
-        articleTops[i] > articleTops[i - 1],
-        `Mobile project card ${i} is not stacked vertically below card ${i - 1}`,
-      );
-    }
+    assert(
+      articleTops[1] > articleTops[0],
+      'Mobile project card 2 is not stacked vertically below card 1',
+    );
 
     assert(
       diag.consoleErrors.length === 0,
@@ -304,70 +303,9 @@ async function runReducedMotionCheck() {
   }
 }
 
-async function runShortDesktopCheck(width: number, height: number) {
-  const browser = await chromium.launch({ headless: true });
-  try {
-    const context = await browser.newContext({ viewport: { width, height } });
-    const page = await context.newPage();
-
-    await page.goto(BASE_URL, { waitUntil: 'networkidle' });
-    await page.evaluate(() => document.fonts.ready);
-
-    // Scroll to #projects and verify all project action buttons fit within the viewport height
-    const panels = await page.evaluate(() => {
-      const el = document.getElementById('projects');
-      if (!el) return null;
-      const top = el.getBoundingClientRect().top + window.scrollY;
-      const travel = Math.max(0, el.getBoundingClientRect().height - window.innerHeight);
-      return [0, 0.5, 0.99].map((ratio, idx) => ({
-        idx,
-        y: Math.round(top + travel * ratio),
-      }));
-    });
-
-    assert(panels !== null, '#projects section not found');
-    for (const panel of panels) {
-      await page.evaluate((y) => {
-        window.scrollTo({ top: y, behavior: 'instant' });
-      }, panel.y);
-      await page.waitForTimeout(350);
-
-      const clipped = await page.evaluate((panelIdx) => {
-        const articles = Array.from(
-          document.querySelectorAll('#projects [data-project-panel]'),
-        );
-        const article = articles[panelIdx];
-        if (!article) return ['article missing'];
-        const actions = Array.from(article.querySelectorAll('a'));
-        const issues: string[] = [];
-        for (const a of actions) {
-          const rect = a.getBoundingClientRect();
-          if (rect.height === 0 || rect.bottom > window.innerHeight) {
-            issues.push(
-              `${a.textContent?.trim() ?? 'link'} bottom=${Math.round(rect.bottom)} > innerHeight=${window.innerHeight}`,
-            );
-          }
-        }
-        return issues;
-      }, panel.idx);
-
-      assert(
-        clipped.length === 0,
-        `Viewport ${width}x${height} panel ${panel.idx + 1} clipped actions: ${clipped.join('; ')}`,
-      );
-    }
-  } finally {
-    await browser.close();
-  }
-}
-
 async function main() {
   await runDesktopCheck();
   console.log('✓ Desktop 1440x900 smoke check passed');
-  await runShortDesktopCheck(1280, 720);
-  console.log('✓ Short desktop 1280x720 action visibility check passed');
-  await runShortDesktopCheck(1024, 640);
-  console.log('✓ Compact desktop 1024x640 action visibility check passed');
   await runMobileCheck();
   console.log('✓ Mobile 390x844 smoke check passed');
   await runReducedMotionCheck();

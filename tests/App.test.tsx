@@ -84,18 +84,21 @@ describe('Portfolio App', () => {
     expect(
       await screen.findByRole('heading', {
         level: 1,
-        name: /Ingénierie logicielle/i,
+        name: /Ingénierie Data/i,
       }),
     ).toBeInTheDocument();
 
     expect(document.documentElement.lang).toBe('fr');
     expect(
-      screen.getByText(/Double culture Logiciel & Données/i),
-    ).toBeInTheDocument();
-    expect(
       screen.getByText(/Expériences & Formation/i),
     ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Études de cas Data & IA/i),
+    ).toBeInTheDocument();
     expect(screen.getByText(/Matrice technique/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/Socle pratiqué en entreprise & formation/i),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: /Disponible immédiatement/i }),
     ).toBeInTheDocument();
@@ -107,7 +110,7 @@ describe('Portfolio App', () => {
 
     await screen.findByRole('heading', {
       level: 1,
-      name: /Ingénierie logicielle/i,
+      name: /Ingénierie Data/i,
     });
 
     const enButton = screen.getByRole('button', { name: 'EN' });
@@ -119,7 +122,7 @@ describe('Portfolio App', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: /Software engineering/i,
+        name: /Data Engineering/i,
       }),
     ).toBeInTheDocument();
     expect(screen.getByText(/Technical matrix/i)).toBeInTheDocument();
@@ -133,7 +136,7 @@ describe('Portfolio App', () => {
     expect(screen.getByText(/Matrice technique/i)).toBeInTheDocument();
   });
 
-  it('filters SkillsMatrix by category', async () => {
+  it('filters SkillsMatrix by category across both tiers', async () => {
     const user = userEvent.setup();
     renderAt('/');
 
@@ -170,7 +173,7 @@ describe('Portfolio App', () => {
   });
 
   it.each(PROJECTS.map((project) => [project.slug, project.name] as const))(
-    'renders case study page /projects/%s',
+    'renders case study page /projects/%s with methodology and limitations',
     async (slug, name) => {
       renderAt(`/projects/${slug}`);
 
@@ -180,8 +183,14 @@ describe('Portfolio App', () => {
           name: new RegExp(name, 'i'),
         }),
       ).toBeInTheDocument();
-      expect(screen.getByText(/Métriques mesurées/i)).toBeInTheDocument();
-      expect(screen.getByText(/Projet suivant/i)).toBeInTheDocument();
+      expect(screen.getByText(/Indicateurs mesurés/i)).toBeInTheDocument();
+      expect(
+        screen.getByRole('heading', { name: /Mon rôle & méthodologie/i }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole('heading', { name: /Limites connues & validation/i }),
+      ).toBeInTheDocument();
+      expect(screen.getByText(/Autre projet/i)).toBeInTheDocument();
     },
   );
 
@@ -225,7 +234,9 @@ describe('Portfolio App', () => {
     await user.click(screen.getByRole('button', { name: /^Zoomer$/i }));
     expect(screen.getByText('125%')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: /Réinitialiser le zoom/i }));
+    await user.click(
+      screen.getByRole('button', { name: /Réinitialiser le zoom/i }),
+    );
     expect(screen.getByText('100%')).toBeInTheDocument();
 
     await user.keyboard('+');
