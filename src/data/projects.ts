@@ -137,7 +137,7 @@ export const PROJECTS: Project[] = [
     ],
     media: [
       {
-        src: '/media/pulselake-mlflow.webp',
+        src: '/media/pulselake-mlflow.webp?v=2',
         alt: {
           fr: 'Interface MLflow présentant le run lightgbm-fault-classifier et les métriques chronologiques t+1',
           en: 'MLflow UI displaying the lightgbm-fault-classifier run and chronological t+1 metrics',
@@ -149,7 +149,7 @@ export const PROJECTS: Project[] = [
         type: 'image',
       },
       {
-        src: '/media/pulselake-console.webp',
+        src: '/media/pulselake-console.webp?v=2',
         alt: {
           fr: 'Redpanda Console affichant le topic ev_telemetry avec 100 000 messages ingérés',
           en: 'Redpanda Console showing topic ev_telemetry with 100,000 ingested messages',
@@ -161,7 +161,7 @@ export const PROJECTS: Project[] = [
         type: 'image',
       },
       {
-        src: '/media/pulselake-evidently.webp',
+        src: '/media/pulselake-evidently.webp?v=2',
         alt: {
           fr: 'Rapport HTML Evidently AI détectant une dérive contrôlée sur 4 colonnes sur 5',
           en: 'Evidently AI HTML report detecting controlled drift across 4 out of 5 columns',
@@ -342,7 +342,7 @@ export const PROJECTS: Project[] = [
     ],
     media: [
       {
-        src: '/media/agentflow-ui.webp',
+        src: '/media/agentflow-ui.webp?v=2',
         alt: {
           fr: "Interface React 19 d'AgentFlow Studio avec réponse RAG, citations cliquables, Trace Inspector rempli et métriques Prometheus",
           en: 'AgentFlow Studio React 19 UI with grounded RAG answer, clickable citations, populated Trace Inspector, and Prometheus metrics',
@@ -354,14 +354,14 @@ export const PROJECTS: Project[] = [
         type: 'image',
       },
       {
-        src: '/media/agentflow-grafana.webp',
+        src: '/media/agentflow-grafana.webp?v=2',
         alt: {
           fr: 'Dashboard Grafana AgentFlow Studio alimenté par Prometheus lors du benchmark Docker live',
           en: 'Grafana AgentFlow Studio dashboard fed by Prometheus during the live Docker benchmark',
         },
         caption: {
-          fr: 'Observabilité Prometheus & Grafana — Latence P50/P95, Semantic Cache Hit Rate (23.8%), tokens et webhooks',
-          en: 'Prometheus & Grafana observability — P50/P95 latency, Semantic Cache Hit Rate (23.8%), tokens, and webhooks',
+          fr: 'Observabilité Prometheus & Grafana — Latence P50/P95, cache hit rate sémantique (session cumulée benchmark + UI), tokens et webhooks',
+          en: 'Prometheus & Grafana observability — P50/P95 latency, semantic cache hit rate (cumulative benchmark + UI session), tokens, and webhooks',
         },
         type: 'image',
       },
