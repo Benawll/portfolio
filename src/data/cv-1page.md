@@ -1,7 +1,10 @@
 # Benjamin PEQUIN
 **Ingénieur Informatique Junior — Data, Full-Stack (Java/Angular, Python) & IA Appliquée**
-La Chapelle-sur-Erdre (Mobilité : Nantes, Paris & France) · pequinb@gmail.com · 07 67 98 88 51 · Disponibilité immédiate (CDI · CDD · Freelance)
+La Chapelle-sur-Erdre (Nantes, Paris & France) · pequinb@gmail.com · 07 67 98 88 51 · Dispo immédiate (CDI · CDD · Freelance)
 [LinkedIn](https://www.linkedin.com/in/benjamin-p%C3%A9quin) · [GitHub : github.com/Benawll](https://github.com/Benawll) · [Portfolio : benjamin-pequin-portfolio.vercel.app](https://benjamin-pequin-portfolio.vercel.app)
+
+## Profil
+Ingénieur informatique diplômé de **Polytech Nantes** (Bac+5 CTI, semestre Erasmus IA en anglais à **Umeå University**), fort de **4 stages** en entreprise (Sopra Steria, ENGIE Vianeo, ENGIE Digital, Albearson) en **Data Engineering (Python/AWS)** et **Full-Stack (Java/Angular, architecture hexagonale)**. Disponible immédiatement pour un premier poste (**CDI, CDD ou freelance**) en Data, Full-Stack ou IA appliquée — **Nantes, Paris & mobilité France**.
 
 ## Expériences professionnelles (Stages)
 
@@ -26,7 +29,7 @@ La Chapelle-sur-Erdre (Mobilité : Nantes, Paris & France) · pequinb@gmail.com 
   - *NLP* : classification & détection de fake news (**TF-IDF, GloVe, DistilBERT**) et analyse de sentiment (**Flan-T5**, PyTorch, Hugging Face).
   - *Autonomous Vehicles* : détection 2D/3D (**CNN, ResNet**), prédiction de trajectoires (**Transformer**) et agent RL **DQN** (TensorFlow, Gymnasium).
 
-## Projets personnels Data & IA
+## Projets personnels Data, Full-Stack & IA
 *Cadrage, architecture cible, exécution locale Docker et validation critique ; implémentation accélérée avec assistance d'agents IA.*
 
 ### PulseLake MLOps — Pipeline Data Engineering & ML sur télémétrie VE *(github.com/Benawll/PulseLake-MLOps)*

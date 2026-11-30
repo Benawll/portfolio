@@ -50,7 +50,7 @@ export const fr = {
   projects: {
     index: '03',
     eyebrow: 'Projets personnels',
-    title: 'Études de cas Data & IA',
+    title: 'Études de cas Data, Full-Stack & IA',
     subtitle:
       "Deux projets personnels exploratoires prolongeant mes stages (télémétrie VE / architecture hexagonale), développés avec assistance d'agents IA puis exécutés sur Docker, mesurés et documentés avec leurs limites.",
     viewCaseStudy: "Lire l'étude de cas",

@@ -52,7 +52,7 @@ export const en: Translations = {
   projects: {
     index: '03',
     eyebrow: 'Personal projects',
-    title: 'Data & AI Case Studies',
+    title: 'Data, Full-Stack & AI Case Studies',
     subtitle:
       'Two exploratory personal projects extending my internships (EV telemetry / hexagonal architecture), built with AI coding agent assistance, then executed locally on Docker, measured, and documented with known limitations.',
     viewCaseStudy: 'Read case study',

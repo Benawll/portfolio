@@ -93,7 +93,7 @@ describe('Portfolio App', () => {
       screen.getByText(/Expériences & Formation/i),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/Études de cas Data & IA/i),
+      screen.getByText(/Études de cas Data, Full-Stack & IA/i),
     ).toBeInTheDocument();
     expect(screen.getByText(/Matrice technique/i)).toBeInTheDocument();
     expect(
