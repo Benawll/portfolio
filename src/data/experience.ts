@@ -84,8 +84,8 @@ export const WORK_EXPERIENCES: WorkExperience[] = [
       en: 'La Défense (Paris) / Nantes — Hybrid',
     },
     role: {
-      fr: 'Stagiaire Data Engineer / Développeur Python',
-      en: 'Data Engineer / Python Developer Intern',
+      fr: 'Data Engineer / Développeur Python',
+      en: 'Data Engineer / Python Developer',
     },
     contractType: {
       fr: 'Stage ingénieur · 3 mois',
