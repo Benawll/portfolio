@@ -188,6 +188,6 @@ export const CANDIDATE_PROFILE = {
   email: 'pequinb@gmail.com',
   githubUrl: 'https://github.com/Benawll',
   linkedinUrl: 'https://www.linkedin.com/in/benjamin-p%C3%A9quin',
-  cvPath: '/cv/Benjamin-Pequin-CV.pdf',
+  cvPath: '/cv/Benjamin-Pequin-CV.pdf?v=3',
   toeicScore: 845,
 } as const;

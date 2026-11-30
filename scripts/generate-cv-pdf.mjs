@@ -116,45 +116,45 @@ async function main() {
 <meta charset="utf-8" />
 <title>Benjamin PEQUIN — CV</title>
 <style>
-  @page { size: A4; margin: 9mm 12mm; }
+  @page { size: A4; margin: 8mm 12mm; }
   * { box-sizing: border-box; }
   body {
     font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-    font-size: 8.45pt;
-    line-height: 1.33;
-    color: #18181b;
+    font-size: 8.35pt;
+    line-height: 1.32;
+    color: #1f1f23;
     margin: 0;
   }
   .cv-header {
     border-bottom: 1.5px solid #141413;
-    padding-bottom: 5pt;
-    margin-bottom: 6.5pt;
+    padding-bottom: 4.5pt;
+    margin-bottom: 5.5pt;
   }
   h1 {
     font-size: 18pt;
     font-weight: 700;
     letter-spacing: -0.02em;
-    margin: 0 0 2pt 0;
+    margin: 0 0 1.5pt 0;
     color: #141413;
   }
   .meta {
     margin: 1.2pt 0;
-    font-size: 8.1pt;
+    font-size: 8pt;
     color: #3f3f46;
   }
   .meta strong {
     color: #9a3412;
-    font-size: 9.2pt;
+    font-size: 9pt;
   }
   h2 {
-    font-size: 9pt;
+    font-size: 8.7pt;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.07em;
+    letter-spacing: 0.08em;
     color: #9a3412;
     border-bottom: 0.85px solid #d4d4d8;
-    padding-bottom: 1.8pt;
-    margin: 7.5pt 0 3.5pt 0;
+    padding-bottom: 1.5pt;
+    margin: 6.5pt 0 3pt 0;
     page-break-after: avoid;
   }
   h3 {
@@ -162,35 +162,36 @@ async function main() {
     justify-content: space-between;
     align-items: baseline;
     gap: 8pt;
-    font-size: 8.6pt;
+    font-size: 8.55pt;
     font-weight: 700;
-    margin: 4.5pt 0 1.5pt 0;
+    margin: 4pt 0 1.2pt 0;
     color: #141413;
     page-break-after: avoid;
   }
   .h3-meta {
-    font-size: 7.8pt;
+    font-size: 7.75pt;
     font-weight: 500;
     color: #52525b;
     white-space: nowrap;
     flex-shrink: 0;
   }
-  p { margin: 1.5pt 0 3pt 0; }
+  p { margin: 1.2pt 0 2.5pt 0; }
   .profile-summary {
     border-left: 2.5px solid #c84b31;
     padding-left: 7.5pt;
-    margin: 2.5pt 0 3pt 0;
+    margin: 2pt 0 2.5pt 0;
     color: #27272a;
-    font-size: 8.4pt;
-    line-height: 1.35;
+    font-size: 8.3pt;
+    line-height: 1.34;
   }
   .section-note {
-    font-size: 7.9pt;
+    font-size: 7.75pt;
     color: #52525b;
-    margin: 1pt 0 3pt 0;
+    margin: 0.5pt 0 2.5pt 0;
   }
-  ul { margin: 1pt 0 3pt 0; padding-left: 12.5pt; }
-  li { margin: 1.3pt 0; }
+  ul { margin: 1pt 0 2.5pt 0; padding-left: 12pt; }
+  li { margin: 1.1pt 0; }
+  li em { color: #52525b; }
   code {
     font-family: Consolas, 'Courier New', monospace;
     font-size: 7.7pt;
@@ -215,7 +216,7 @@ ${bodyHtml}
       path: OUT_PDF_PATH,
       format: 'A4',
       printBackground: true,
-      margin: { top: '9mm', right: '12mm', bottom: '9mm', left: '12mm' },
+      margin: { top: '8mm', right: '12mm', bottom: '8mm', left: '12mm' },
     });
     console.log(`Generated ${OUT_PDF_PATH}`);
   } finally {
