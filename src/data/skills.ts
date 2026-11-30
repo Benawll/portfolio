@@ -57,19 +57,19 @@ export const SKILLS: SkillItem[] = [
     proofs: ['ENGIE Vianeo'],
   },
   {
-    name: 'Databricks, Parquet / Avro & Power BI',
+    name: 'Databricks (prototypage), Parquet / Avro & Power BI',
     category: 'data-cloud',
     tier: 'core',
     proofs: ['ENGIE Vianeo'],
   },
   {
-    name: 'SQL / SOQL, Oracle Database & MySQL',
+    name: 'SQL / SOQL, Oracle, PostgreSQL & MySQL',
     category: 'data-cloud',
     tier: 'core',
-    proofs: ['Sopra Steria', 'ENGIE Vianeo', 'Albearson'],
+    proofs: ['Sopra Steria', 'ENGIE Vianeo', 'ENGIE Digital', 'Albearson'],
   },
   {
-    name: 'Java 17 (Quarkus), JPA / JPQL & MapStruct',
+    name: 'Java 17 (Quarkus, Spring Boot), JPA / JPQL & MapStruct',
     category: 'full-stack',
     tier: 'core',
     proofs: ['Sopra Steria', 'ENGIE Digital'],
@@ -87,7 +87,7 @@ export const SKILLS: SkillItem[] = [
     proofs: ['Sopra Steria', 'ENGIE Digital', 'AgentFlow Studio'],
   },
   {
-    name: 'PHP (MVC) & Interfaces d’administration CRUD',
+    name: 'PHP (MVC), JavaScript / AJAX & Bootstrap',
     category: 'full-stack',
     tier: 'core',
     proofs: ['Albearson'],

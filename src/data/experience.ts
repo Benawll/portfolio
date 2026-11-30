@@ -34,7 +34,7 @@ export const WORK_EXPERIENCES: WorkExperience[] = [
   {
     id: 'sopra-steria',
     company: 'Sopra Steria',
-    location: { fr: 'Saint-Herblain, France', en: 'Saint-Herblain, France' },
+    location: { fr: 'Saint-Herblain (Nantes), France', en: 'Saint-Herblain (Nantes), France' },
     role: {
       fr: 'Développeur Full-Stack Java / Angular',
       en: 'Full-Stack Java / Angular Developer',
@@ -45,21 +45,21 @@ export const WORK_EXPERIENCES: WorkExperience[] = [
     },
     period: '02/2025 – 07/2025',
     context: {
-      fr: 'Client France Travail — Équipe Agile Scrum (~15 personnes)',
-      en: 'Client France Travail — Agile Scrum Team (~15 people)',
+      fr: 'Client France Travail (Secteur Public) — Équipe Agile Scrum (~15 personnes · sprints de 3 semaines)',
+      en: 'Client France Travail (Public Sector) — Agile Scrum Team (~15 people · 3-week sprints)',
     },
     highlights: [
       {
-        fr: "Conception et développement de fonctionnalités full-stack pour moderniser la gestion des aides aux entreprises (France Travail) en architecture hexagonale.",
-        en: 'Designed and developed full-stack features to modernize business grant management (France Travail) using Hexagonal Architecture.',
+        fr: "Refonte du système historique Contrix (aides à l'emploi POEI, POEC, AFPR, Emplois Francs) en architecture hexagonale : modélisation de la base paiement DA214 (8 tables Oracle via Oracle Data Modeler), entités JPA/JPQL, convertisseurs MapStruct et API REST Java 17 / Quarkus.",
+        en: 'Modernized the legacy Contrix system (POEI, POEC, AFPR, Emplois Francs employment grants) in Hexagonal Architecture: modeled the 8-table DA214 Oracle payment schema (Oracle Data Modeler), JPA/JPQL entities, MapStruct mappers, and Java 17 / Quarkus REST APIs.',
       },
       {
-        fr: "Modélisation d'une base Oracle de 8 tables avec Oracle Data Modeler, API REST Java 17 / Quarkus (JPA, MapStruct), composants Angular (affichage conditionnel, gestion des IBAN) et tests automatisés (Cypress/Gherkin, TU).",
-        en: 'Modeled an 8-table Oracle database with Oracle Data Modeler, built Java 17 / Quarkus REST APIs (JPA, MapStruct), implemented Angular components (conditional views, IBAN handling), and automated tests (Cypress/Gherkin, unit tests).',
+        fr: "Création complète du composant PN436 (IHM Angular + BFF Java/Quarkus) et développement du volet Coordonnées bancaires / IBAN (interrogation du référentiel AndromAides, affichage conditionnel actif/inactif).",
+        en: 'Bootstrapped the PN436 component end to end (Angular UI + Java/Quarkus BFF) and built the IBAN / bank details workflow (AndromAides registry integration, conditional active/inactive UI states).',
       },
       {
-        fr: 'Intégration CI/CD via GitLab CI, Concourse et SonarQube, documentation des API avec Swagger et suivi sur Confluence.',
-        en: 'Integrated CI/CD pipelines with GitLab CI, Concourse, and SonarQube, documented APIs with Swagger, and managed documentation in Confluence.',
+        fr: 'Couverture par tests unitaires (Java/Angular) et tests d’intégration composant (Cypress / Gherkin), intégration CI/CD via GitLab CI, Concourse, SonarQube, documentation Swagger et Confluence.',
+        en: 'Delivered unit tests (Java/Angular) and component integration tests (Cypress / Gherkin), CI/CD pipelines via GitLab CI, Concourse, and SonarQube, plus Swagger and Confluence documentation.',
       },
     ],
     stack: [
@@ -79,28 +79,35 @@ export const WORK_EXPERIENCES: WorkExperience[] = [
   {
     id: 'engie-vianeo',
     company: 'ENGIE Vianeo',
-    location: { fr: 'Nantes, France', en: 'Nantes, France' },
+    location: {
+      fr: 'La Défense (Paris) / Nantes — Hybride',
+      en: 'La Défense (Paris) / Nantes — Hybrid',
+    },
     role: {
-      fr: 'Développeur Python Cloud & Data',
-      en: 'Python Cloud & Data Developer',
+      fr: 'Stagiaire Data Engineer / Développeur Python',
+      en: 'Data Engineer / Python Developer Intern',
     },
     contractType: {
-      fr: 'Stage ingénieur · 4 mois',
-      en: 'Engineering internship · 4 months',
+      fr: 'Stage ingénieur · 3 mois',
+      en: 'Engineering internship · 3 months',
     },
     period: '05/2024 – 08/2024',
+    context: {
+      fr: 'DSI ENGIE Vianeo (opérateur de bornes VE) — Équipe IT/Data (~28 personnes · Agile Scrum / SAFe)',
+      en: 'ENGIE Vianeo IT/DSI (EV Charging Operator) — IT/Data Team (~28 people · Agile Scrum / SAFe)',
+    },
     highlights: [
       {
-        fr: 'Conception et développement de pipelines ETL automatisés en Python sur AWS (Lambda, S3, EventBridge, Secrets Manager) et Databricks pour le traitement des données.',
-        en: 'Designed and built automated Python ETL pipelines on AWS (Lambda, S3, EventBridge, Secrets Manager) and Databricks for cloud data processing.',
+        fr: 'Prototypage initial sous Databricks puis arbitrage coût (FinOps) vers une architecture serverless Python sur AWS (Lambda, S3, EventBridge, Secrets Manager) : pipeline quotidien SiteTracker (Salesforce/SOQL) → Command Data Hub avec conversion JSON → Avro sur S3.',
+        en: 'Initial prototyping on Databricks followed by a FinOps cost trade-off to AWS serverless Python (Lambda, S3, EventBridge, Secrets Manager): daily SiteTracker (Salesforce/SOQL) → Command Data Hub pipeline converting JSON to Avro on S3.',
       },
       {
-        fr: 'Extraction de données depuis Salesforce via requêtes SOQL, transformation de formats (JSON vers Avro et Parquet) et consolidation multi-sources.',
-        en: 'Extracted data from Salesforce via SOQL queries, converted formats (JSON to Avro and Parquet), and consolidated multi-source datasets.',
+        fr: 'Automatisation réglementaire vers la plateforme gouvernementale Qualicharge (programme TIRUERT) : 2 fonctions AWS Lambda Python pour transmettre Locations/Sessions (quotidien) et statuts des points de recharge (toutes les 6 minutes).',
+        en: 'Automated regulatory reporting to the French government Qualicharge API (TIRUERT program): two Python AWS Lambdas dispatching Locations/Sessions daily and charge-point statuses every 6 minutes.',
       },
       {
-        fr: 'Contrôles de cohérence et de qualité des données pour détecter les anomalies, puis mise à disposition dans Power BI via Amazon Athena.',
-        en: 'Implemented data consistency and quality checks to detect anomalies, enabling Power BI analytics via Amazon Athena.',
+        fr: 'Contrôle et fiabilisation multi-sources (GFX, ChargeTrip, SiteTracker, Google APIs) : détection et segmentation d’anomalies (Segments 0/1/2), export Parquet sur S3, requêtage Amazon Athena et tableaux de bord Power BI.',
+        en: 'Built multi-source data quality reconciliation (GFX, ChargeTrip, SiteTracker, Google APIs): anomaly segmentation (Segments 0/1/2), Parquet output on S3, Amazon Athena querying, and Power BI dashboards.',
       },
     ],
     stack: [
@@ -109,41 +116,55 @@ export const WORK_EXPERIENCES: WorkExperience[] = [
       'AWS S3',
       'EventBridge',
       'Secrets Manager',
-      'Databricks',
       'Amazon Athena',
+      'Databricks (prototypage)',
       'Salesforce SOQL',
       'Parquet / Avro',
       'Power BI',
+      'Scrum / SAFe',
     ],
   },
   {
     id: 'albearson',
     company: 'Albearson',
-    location: { fr: 'Sucé-sur-Erdre, France', en: 'Sucé-sur-Erdre, France' },
+    location: { fr: 'Sucé-sur-Erdre (Nantes), France', en: 'Sucé-sur-Erdre (Nantes), France' },
     role: {
-      fr: 'Développeur PHP Full-Stack',
-      en: 'PHP Full-Stack Developer',
+      fr: 'Développeur Web PHP Full-Stack',
+      en: 'PHP Full-Stack Web Developer',
     },
     contractType: {
       fr: 'Stage · 2 mois',
       en: 'Internship · 2 months',
     },
     period: '06/2023 – 07/2023',
+    context: {
+      fr: 'Projet produit interne en autonomie (PME conseil & tech · suivi direct par le fondateur)',
+      en: 'Autonomous internal product prototype (Tech consulting SME · direct founder mentoring)',
+    },
     highlights: [
       {
-        fr: "Développement d'une application web administrable en PHP suivant une architecture MVC.",
-        en: 'Built a manageable web application in PHP following MVC architecture.',
+        fr: "Conception et développement from scratch d'un prototype de site vitrine administrable en PHP natif (architecture MVC, routeur personnalisé, requêtes préparées MySQL anti-injection SQL) et maquettage Balsamiq.",
+        en: 'Designed and built from scratch a manageable showcase website prototype in native PHP (MVC architecture, custom router, prepared MySQL queries preventing SQL injection) with Balsamiq wireframes.',
       },
       {
-        fr: "Réalisation d'un back-office comprenant 6 modules CRUD et une gestion des rôles utilisateurs.",
-        en: 'Developed an administration back-office featuring 6 CRUD modules and role-based access management.',
+        fr: "Réalisation d'un back-office modulaire (Bootstrap 4, JS/AJAX, DataTables, Summernote) comprenant 6 modules de contenu CRUD, gestion des rôles (Admin / Webmaster), paramétrage global et gestion SEO/meta.",
+        en: 'Delivered a modular administration back-office (Bootstrap 4, JS/AJAX, DataTables, Summernote) featuring 6 CRUD content modules, Admin/Webmaster RBAC, global settings, and SEO/meta controls.',
       },
       {
-        fr: 'Participation à la mise en ligne et à la validation du déploiement.',
-        en: 'Contributed to production deployment and post-release verification.',
+        fr: 'Intégration sur deux fronts publics (mono-page et multi-page), intégration Google Analytics et déploiement sur serveur web.',
+        en: 'Integrated modules across two public front-ends (single-page and multi-page), added Google Analytics tracking, and deployed to a web server.',
       },
     ],
-    stack: ['PHP', 'MVC', 'MySQL', 'HTML / CSS', 'CRUD & Back-office'],
+    stack: [
+      'PHP',
+      'MVC',
+      'MySQL',
+      'JavaScript / AJAX',
+      'Bootstrap 4',
+      'DataTables',
+      'Balsamiq',
+      'SEO',
+    ],
   },
   {
     id: 'engie-digital',
@@ -159,28 +180,30 @@ export const WORK_EXPERIENCES: WorkExperience[] = [
     },
     period: '05/2022 – 07/2022',
     context: {
-      fr: "Plateforme Livin' (supervision urbaine) — Agile Scrum / SAFe",
-      en: "Livin' platform (urban supervision) — Agile Scrum / SAFe",
+      fr: "Hyperviseur urbain Livin' (collectivités) — Équipe Projet (~10 pers.) & transverse Data (~11 pers.) · Scrum / SAFe",
+      en: "Livin' urban hypervisor (municipalities) — Project Team (~10 people) & cross-functional Data Team (~11 people) · Scrum / SAFe",
     },
     highlights: [
       {
-        fr: "Développement front-end Angular et back-end Java en architecture propre et hexagonale sur la plateforme de supervision urbaine Livin'.",
-        en: "Developed Angular front-end and Java back-end features applying Clean and Hexagonal Architecture for the Livin' urban supervision platform.",
+        fr: "Développement front-end Angular / TypeScript (pattern Feature Service) et back-end Java / Spring Boot en Clean & Hexagonal Architecture sur l'hyperviseur urbain Livin' (Angers Loire Métropole, La Baule, Livorno).",
+        en: "Built Angular / TypeScript front-end features (Feature Service pattern) and Java / Spring Boot back-end services in Clean & Hexagonal Architecture for the Livin' urban hypervisor (Angers Loire Métropole, La Baule, Livorno).",
       },
       {
-        fr: "Implémentation d'un système de notifications et sécurisation des API avec SecuredQuery.",
-        en: 'Implemented a notification workflow and secured REST APIs using SecuredQuery.',
+        fr: "Implémentation de bout en bout de la fonctionnalité Notifications (composants Angular, permissions back-end, base PostgreSQL) et sécurisation d'API REST via SecuredQuery et génération de jetons utilisateur.",
+        en: 'Implemented the Notifications feature end to end (Angular components, back-end permissions, PostgreSQL database) and secured REST APIs using SecuredQuery and user token generation.',
       },
       {
-        fr: "Collaboration au sein d'une équipe Agile Scrum/SAFe en TypeScript et Java.",
-        en: 'Collaborated within an Agile Scrum/SAFe engineering team in TypeScript and Java.',
+        fr: "Immersion Agile Scrum / SAFe (PI Planning, sprints de 2 semaines, Jira) et participation bi-mensuelle aux sessions Data Practice de l'équipe Data (Data Engineers & Data Scientists).",
+        en: 'Worked in Agile Scrum / SAFe (PI Planning, 2-week sprints, Jira) and joined bi-weekly Data Practice sessions with the cross-functional Data Engineering & Data Science team.',
       },
     ],
     stack: [
       'Java',
+      'Spring Boot',
       'Angular',
       'TypeScript',
-      'Hexagonal Architecture',
+      'PostgreSQL',
+      'Clean / Hexagonal Arch',
       'SecuredQuery',
       'Scrum / SAFe',
     ],
