@@ -1,16 +1,16 @@
 # Benjamin PEQUIN
 **Ingénieur Informatique Junior | Data, Full-Stack (Java/Angular, Python) & IA Appliquée**
-La Chapelle-sur-Erdre (Nantes, Paris & France) · pequinb@gmail.com · 07 67 98 88 51 · Dispo immédiate (CDI, CDD)
+La Chapelle-sur-Erdre (Mobilité : Nantes, Paris & nationale) · pequinb@gmail.com · 07 67 98 88 51 · Dispo immédiate (CDI, CDD)
 [LinkedIn](https://www.linkedin.com/in/benjamin-p%C3%A9quin) · [GitHub : github.com/Benawll](https://github.com/Benawll) · [Portfolio : benjamin-pequin-portfolio.vercel.app](https://benjamin-pequin-portfolio.vercel.app)
 
 ## Profil
-Diplômé ingénieur informatique de **Polytech Nantes** (Bac+5 CTI, semestre Erasmus IA en anglais à **Umeå University**), avec **4 stages** en entreprise en Data Engineering (Python/AWS) et Full-Stack (Java/Angular, architecture hexagonale). Disponible immédiatement (CDI ou CDD) à Nantes, Paris ou ailleurs en France.
+Diplômé ingénieur informatique de **Polytech Nantes** (Bac+5 CTI, semestre Erasmus IA en anglais à **Umeå University**), avec **4 stages** en entreprise en Data Engineering (Python/AWS) et Full-Stack (Java/Angular, architecture hexagonale). Habitué aux environnements Agile Scrum/SAFe, aux tests automatisés (JUnit, Cypress/Gherkin) et à la CI/CD (GitLab CI, Concourse, SonarQube).
 
 ## Expériences professionnelles (Stages)
 
 ### Sopra Steria | Développeur Full-Stack Java / Angular *(Stage PFE · 6 mois · 02/2025 - 07/2025 · Nantes)*
 - Refonte du système **Contrix** (France Travail, équipe Scrum ~15 pers.) en architecture hexagonale : modélisation d'une base de paiement **Oracle** (8 tables) et API REST **Java 17 / Quarkus** (JPA, MapStruct).
-- Création d'un module de gestion des aides agents (IHM Angular + BFF Java/Quarkus), volet IBAN, tests **Cypress / Gherkin** et CI/CD (GitLab CI, Concourse, SonarQube).
+- Création d'un module de gestion des aides agents (IHM Angular + BFF Java/Quarkus), volet IBAN, tests **JUnit, Cypress / Gherkin** et CI/CD (GitLab CI, Concourse, SonarQube).
 
 ### ENGIE Vianeo | Data Engineer / Développeur Python *(Stage ingénieur · 3 mois · 05/2024 - 08/2024 · La Défense / Nantes)*
 - Prototypage **Databricks** (DSI, équipe IT/Data ~28 pers., Scrum/SAFe) puis arbitrage FinOps vers **AWS serverless** (Python, Lambda, S3, EventBridge, Secrets Manager) pour le pipeline SiteTracker (Salesforce/SOQL) vers CDH (JSON vers Avro).
@@ -44,10 +44,10 @@ Diplômé ingénieur informatique de **Polytech Nantes** (Bac+5 CTI, semestre Er
 - **Langages :** Python, Java 17, TypeScript, SQL / SOQL, PHP
 - **Data & Cloud :** AWS (Lambda, S3, EventBridge, Athena, Secrets Manager), Databricks *(prototypage)*, Parquet / Avro, Power BI *(Projets : PySpark, Redpanda/Kafka, dbt Core, DuckDB)*
 - **Backend & Full-Stack :** Quarkus, Spring Boot, Angular, JPA / MapStruct, Architecture Hexagonale, Oracle, PostgreSQL, MySQL *(Projets : FastAPI, React 19, Redis, pgvector)*
-- **IA & Machine Learning :** PyTorch, Hugging Face (DistilBERT, Flan-T5), TensorFlow / Keras, Scikit-learn *(Projets : LangGraph, RAG Hybride, LightGBM, MLflow, Evidently AI)*
+- **IA & Machine Learning (académique & projets) :** PyTorch, Hugging Face (DistilBERT, Flan-T5), TensorFlow/Keras, Scikit-learn *(Projets persos : LangGraph, RAG Hybride, LightGBM, MLflow, Evidently AI)*
 - **Qualité, Tests & DevOps :** Cypress (Gherkin), JUnit, GitLab CI, Concourse, SonarQube, Agile Scrum / SAFe *(Projets : Docker Compose, Pytest, Vitest, Prometheus / Grafana, workflows dev IA, notions Terraform & K8s)*
 
 ## Langues & Centres d'intérêt
 
 - **Langues :** Français (natif) · Anglais professionnel (**TOEIC 845**, semestre universitaire en anglais en Suède)
-- **Centres d'intérêt :** Lecture (Mangas), Nouvelles technologies, Sports (ski, tennis de table)
+- **Centres d'intérêt :** Lecture (mangas), Nouvelles technologies, Sports (ski, tennis de table)
