@@ -143,8 +143,8 @@ export const PROJECTS: Project[] = [
           en: 'MLflow UI displaying the lightgbm-fault-classifier run and chronological t+1 metrics',
         },
         caption: {
-          fr: 'MLflow Tracking & Registry (Docker + MinIO) — Run LightGBM t→t+1 (F1 0.7193, ROC-AUC 0.8838, PR-AUC 0.6124)',
-          en: 'MLflow Tracking & Registry (Docker + MinIO) — LightGBM t→t+1 run (F1 0.7193, ROC-AUC 0.8838, PR-AUC 0.6124)',
+          fr: 'MLflow Tracking & Registry (Docker + MinIO) : Run LightGBM t→t+1 (F1 0.7193, ROC-AUC 0.8838, PR-AUC 0.6124)',
+          en: 'MLflow Tracking & Registry (Docker + MinIO): LightGBM t→t+1 run (F1 0.7193, ROC-AUC 0.8838, PR-AUC 0.6124)',
         },
         type: 'image',
       },
@@ -155,8 +155,8 @@ export const PROJECTS: Project[] = [
           en: 'Redpanda Console showing topic ev_telemetry with 100,000 ingested messages',
         },
         caption: {
-          fr: 'Redpanda Console — Topic ev_telemetry (100 000 messages, 9.28 MiB ingérés en 3.17 s)',
-          en: 'Redpanda Console — ev_telemetry topic (100,000 messages, 9.28 MiB ingested in 3.17 s)',
+          fr: 'Redpanda Console : Topic ev_telemetry (100 000 messages, 9.28 MiB ingérés en 3.17 s)',
+          en: 'Redpanda Console: ev_telemetry topic (100,000 messages, 9.28 MiB ingested in 3.17 s)',
         },
         type: 'image',
       },
@@ -167,8 +167,8 @@ export const PROJECTS: Project[] = [
           en: 'Evidently AI HTML report detecting controlled drift across 4 out of 5 columns',
         },
         caption: {
-          fr: 'Rapport Evidently AI — Détection de dérive sur batch synthétique dérivé (drift_share: 0.8)',
-          en: 'Evidently AI Report — Drift detection on shifted synthetic batch (drift_share: 0.8)',
+          fr: 'Rapport Evidently AI : Détection de dérive sur batch synthétique dérivé (drift_share: 0.8)',
+          en: 'Evidently AI Report: Drift detection on shifted synthetic batch (drift_share: 0.8)',
         },
         type: 'image',
       },
@@ -348,8 +348,8 @@ export const PROJECTS: Project[] = [
           en: 'AgentFlow Studio React 19 UI with grounded RAG answer, clickable citations, populated Trace Inspector, and Prometheus metrics',
         },
         caption: {
-          fr: 'Interface React 19 — Streaming SSE, citations cliquables, Trace Inspector (router → hybrid_rag) et métriques live',
-          en: 'React 19 UI — SSE streaming, clickable citations, Trace Inspector (router → hybrid_rag), and live metrics',
+          fr: 'Interface React 19 : Streaming SSE, citations cliquables, Trace Inspector (router → hybrid_rag) et métriques live',
+          en: 'React 19 UI: SSE streaming, clickable citations, Trace Inspector (router → hybrid_rag), and live metrics',
         },
         type: 'image',
       },
@@ -360,8 +360,8 @@ export const PROJECTS: Project[] = [
           en: 'Grafana AgentFlow Studio dashboard fed by Prometheus during the live Docker benchmark',
         },
         caption: {
-          fr: 'Observabilité Prometheus & Grafana — Latence P50/P95, cache hit rate sémantique (session cumulée benchmark + UI), tokens et webhooks',
-          en: 'Prometheus & Grafana observability — P50/P95 latency, semantic cache hit rate (cumulative benchmark + UI session), tokens, and webhooks',
+          fr: 'Observabilité Prometheus & Grafana : Latence P50/P95, cache hit rate sémantique (session cumulée benchmark + UI), tokens et webhooks',
+          en: 'Prometheus & Grafana observability: P50/P95 latency, semantic cache hit rate (cumulative benchmark + UI session), tokens, and webhooks',
         },
         type: 'image',
       },
@@ -377,8 +377,8 @@ export const PROJECTS: Project[] = [
     decisions: [
       {
         title: {
-          fr: 'ADR-001 — PostgreSQL + pgvector plutôt qu’une base vectorielle dédiée',
-          en: 'ADR-001 — PostgreSQL + pgvector over a dedicated vector database',
+          fr: 'ADR-001 : PostgreSQL + pgvector plutôt qu’une base vectorielle dédiée',
+          en: 'ADR-001: PostgreSQL + pgvector over a dedicated vector database',
         },
         description: {
           fr: 'Unification de la recherche dense (`pgvector` cosinus) et lexicale (`tsvector` FTS) fusionnées par Reciprocal Rank Fusion (`k=60`) dans une seule base relationnelle transactionnelle à 0 €.',
@@ -387,8 +387,8 @@ export const PROJECTS: Project[] = [
       },
       {
         title: {
-          fr: 'ADR-002 — Séparation stricte CI mockée vs benchmark Docker live',
-          en: 'ADR-002 — Strict separation between mocked CI smoke-test and live Docker benchmark',
+          fr: 'ADR-002 : Séparation stricte CI mockée vs benchmark Docker live',
+          en: 'ADR-002: Strict separation between mocked CI smoke-test and live Docker benchmark',
         },
         description: {
           fr: "Grâce aux ports hexagonaux (`LLMPort`, `DocumentStorePort`, `SemanticCachePort`), la CI exécute un smoke-test fonctionnel rapide à 0 € sans jamais rapporter la latence mockée comme latence LLM ; les latences P50/P95 sont mesurées sur la vraie stack Docker avec Gemini.",
@@ -397,8 +397,8 @@ export const PROJECTS: Project[] = [
       },
       {
         title: {
-          fr: 'ADR-003 — Cache sémantique Redis & webhooks idempotents avec DLQ',
-          en: 'ADR-003 — Redis semantic cache & idempotent webhooks with DLQ',
+          fr: 'ADR-003 : Cache sémantique Redis & webhooks idempotents avec DLQ',
+          en: 'ADR-003: Redis semantic cache & idempotent webhooks with DLQ',
         },
         description: {
           fr: 'Le cache Redis (seuil cosinus `0.70` sur embeddings 384-d) ramène la latence P50 de `1.60 s` à `47.7 ms` sur requêtes répétées ou paraphrasées, couplé à un dispatcher webhook avec clé d’idempotence, backoff exponentiel et file de lettres mortes (DLQ).',
@@ -412,8 +412,8 @@ export const PROJECTS: Project[] = [
         en: 'Structural (not semantic) citation guardrail: the domain enforces indexed citations (`CitationRequiredError` otherwise), but does not yet run automated claim-level RAGAS or LLM-as-a-judge faithfulness scoring.',
       },
       {
-        fr: 'Routeur déterministe par mots-clés : le nœud `router` classe vers `webhook_tool` sur mots-clés (`ticket`, `alert`, `webhook`, `crm`, `escalate`) — rapide et à 0 token, mais une question documentaire contenant un de ces mots peut être mal routée ; en production, il faudrait un classifieur dédié ou du tool-calling structuré.',
-        en: 'Deterministic keyword router: the `router` node routes to `webhook_tool` via keyword matching (`ticket`, `alert`, `webhook`, `crm`, `escalate`) — fast at 0 tokens, though documentary queries containing those words could misroute; production would use a dedicated classifier or structured tool-calling.',
+        fr: 'Routeur déterministe par mots-clés : le nœud `router` classe vers `webhook_tool` sur mots-clés (`ticket`, `alert`, `webhook`, `crm`, `escalate`). C’est rapide et à 0 token, mais une question documentaire contenant un de ces mots peut être mal routée ; en production, il faudrait un classifieur dédié ou du tool-calling structuré.',
+        en: 'Deterministic keyword router: the `router` node routes to `webhook_tool` via keyword matching (`ticket`, `alert`, `webhook`, `crm`, `escalate`). This is fast at 0 tokens, though documentary queries containing those words could misroute; production would use a dedicated classifier or structured tool-calling.',
       },
       {
         fr: 'Scan séquentiel du cache Redis (`O(N)`) et embeddings de hachage par défaut : l’adaptateur parcourt jusqu’à 200 clés récentes en Python ; pour passer à l’échelle, il faudrait migrer vers Redis Stack (`FT.SEARCH` HNSW) ou `pgvector` HNSW avec embeddings neuronaux (`nomic-embed-text` / `bge-small`).',

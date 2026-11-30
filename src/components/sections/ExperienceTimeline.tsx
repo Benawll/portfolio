@@ -70,7 +70,7 @@ export function ExperienceTimeline() {
           {/* Left Sticky Column (Swiss editorial index) */}
           <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
             <p className="font-mono-metric mb-3 text-xs tracking-[0.14em] text-fg-muted uppercase">
-              <span className="text-accent">{t.experience.index}</span> —{' '}
+              <span className="text-accent">{t.experience.index}</span> ·{' '}
               {t.experience.eyebrow}
             </p>
             <h2 id="experience-heading" className="display-section text-fg">

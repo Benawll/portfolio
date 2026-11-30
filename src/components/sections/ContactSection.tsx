@@ -38,7 +38,7 @@ export function ContactSection() {
         {/* Eyebrow & status */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
           <p className="font-mono-metric text-xs tracking-[0.14em] text-fg-muted uppercase">
-            <span className="text-accent">{t.contact.index}</span> —{' '}
+            <span className="text-accent">{t.contact.index}</span> ·{' '}
             {t.contact.eyebrow}
           </p>
           <p className="font-mono-metric inline-flex items-center gap-2 text-xs tracking-[0.12em] text-accent-tech uppercase">

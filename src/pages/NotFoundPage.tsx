@@ -10,7 +10,7 @@ export function NotFoundPage() {
   const { t, lang } = useLanguage();
 
   useEffect(() => {
-    document.title = `404 — ${t.meta.title}`;
+    document.title = `404 | ${t.meta.title}`;
     return () => {
       document.title = t.meta.title;
     };

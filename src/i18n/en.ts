@@ -2,9 +2,9 @@ import type { Translations } from './fr';
 
 export const en: Translations = {
   meta: {
-    title: 'Benjamin PEQUIN — Junior Software, Data & AI Engineer',
+    title: 'Benjamin PEQUIN | Junior Software, Data & AI Engineer',
     description:
-      'Portfolio of Benjamin PEQUIN — Junior Computer Science Engineer (Polytech Nantes · Umeå University): Data Engineering, Full-Stack (Java/Angular, Python) & Applied AI.',
+      'Portfolio of Benjamin PEQUIN, Junior Computer Science Engineer (Polytech Nantes · Umeå University): Data Engineering, Full-Stack (Java/Angular, Python) & Applied AI.',
   },
   nav: {
     experience: 'Experience',
@@ -18,8 +18,8 @@ export const en: Translations = {
   },
   hero: {
     eyebrow:
-      'JUNIOR SOFTWARE, DATA & AI ENGINEER — AVAILABLE IMMEDIATELY (NANTES · PARIS · FRANCE MOBILITY)',
-    sectionCounter: '01 / 05 — POLYTECH NANTES · UMEÅ UNIVERSITY',
+      'JUNIOR SOFTWARE, DATA & AI ENGINEER · AVAILABLE IMMEDIATELY (NANTES · PARIS · FRANCE MOBILITY)',
+    sectionCounter: '01 / 05 · POLYTECH NANTES · UMEÅ UNIVERSITY',
     titleLine1: 'Data Engineering,',
     titleLine2: 'Full-Stack &',
     titleLine3: 'Applied AI.',
@@ -47,7 +47,7 @@ export const en: Translations = {
       'Four industry internships delivered in Agile Scrum/SAFe teams, backed by a French Engineering degree and an English-taught AI exchange semester.',
     workHeading: 'Industry Experience (Internships)',
     educationHeading: 'Education',
-    academicProjectsHeading: 'Academic Projects — Umeå University',
+    academicProjectsHeading: 'Academic Projects · Umeå University',
   },
   projects: {
     index: '03',
@@ -100,14 +100,14 @@ export const en: Translations = {
     eyebrow: 'Contact & Availability',
     title: 'Available immediately',
     subtitle:
-      'Open to permanent (CDI), fixed-term (CDD), or freelance roles in Data Engineering, Full-Stack Development (Java/Angular, Python), or Applied AI — Nantes, Paris, or across France.',
+      'Open to permanent (CDI), fixed-term (CDD), or freelance roles in Data Engineering, Full-Stack Development (Java/Angular, Python), or Applied AI (Nantes, Paris, or across France).',
     copyEmail: 'Copy email',
     emailCopied: 'Email copied',
     sendEmail: 'Send an email',
     downloadCv: 'Download Resume (PDF)',
     location: 'La Chapelle-sur-Erdre (Nantes) · Open to Nantes, Paris & France',
     contracts: 'Permanent · Fixed-term · Freelance',
-    footerRights: 'Benjamin PEQUIN — Junior Software, Data & AI Engineer · Nantes · Paris · France.',
+    footerRights: 'Benjamin PEQUIN | Junior Software, Data & AI Engineer · Nantes · Paris · France.',
   },
   notFound: {
     code: '404',

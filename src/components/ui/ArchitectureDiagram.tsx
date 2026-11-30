@@ -69,8 +69,8 @@ function AgentFlowDiagram({ isFr }: { isFr: boolean }) {
     >
       <title>
         {isFr
-          ? "Architecture Hexagonale & LLMOps — AgentFlow Studio"
-          : 'Hexagonal & LLMOps Architecture — AgentFlow Studio'}
+          ? "Architecture Hexagonale & IA Appliquée | AgentFlow Studio"
+          : 'Hexagonal & Applied AI Architecture | AgentFlow Studio'}
       </title>
       <ArrowDefs idPrefix="af" />
 
@@ -86,7 +86,7 @@ function AgentFlowDiagram({ isFr }: { isFr: boolean }) {
         fontFamily={C.mono}
         letterSpacing="1.6"
       >
-        FIG 01 — HEXAGONAL ARCHITECTURE · LANGGRAPH + HYBRID RAG + REDIS
+        FIG 01 · HEXAGONAL ARCHITECTURE · LANGGRAPH + HYBRID RAG + REDIS
       </text>
       <line x1="28" y1="42" x2="932" y2="42" stroke={C.border} strokeWidth="1" />
 
@@ -523,8 +523,8 @@ function PulseLakeDiagram({ isFr }: { isFr: boolean }) {
     >
       <title>
         {isFr
-          ? 'Lakehouse Streaming & MLOps — PulseLake MLOps'
-          : 'Streaming Lakehouse & MLOps — PulseLake MLOps'}
+          ? 'Lakehouse Streaming & MLOps | PulseLake MLOps'
+          : 'Streaming Lakehouse & MLOps | PulseLake MLOps'}
       </title>
       <ArrowDefs idPrefix="pl" />
 
@@ -538,7 +538,7 @@ function PulseLakeDiagram({ isFr }: { isFr: boolean }) {
         fontFamily={C.mono}
         letterSpacing="1.6"
       >
-        FIG 02 — EV TELEMETRY LAKEHOUSE · MEDALLION + DBT + MLFLOW + DRIFT
+        FIG 02 · EV TELEMETRY LAKEHOUSE · MEDALLION + DBT + MLFLOW + DRIFT
       </text>
       <line x1="28" y1="42" x2="932" y2="42" stroke={C.border} strokeWidth="1" />
 
@@ -1009,7 +1009,7 @@ function PulseLakeDiagram({ isFr }: { isFr: boolean }) {
       {/* Footer IaC bar */}
       <line x1="28" y1="372" x2="932" y2="372" stroke={C.border} strokeWidth="1" />
       <text x="28" y="392" fill={C.muted} fontSize="9.5" fontFamily={C.mono}>
-        IAC &amp; CI — TERRAFORM · KUBERNETES (KUBECONFORM -STRICT) · DOCKER COMPOSE · GITHUB ACTIONS · €0 BUDGET
+        IAC &amp; CI : TERRAFORM · KUBERNETES (KUBECONFORM -STRICT) · DOCKER COMPOSE · GITHUB ACTIONS · €0 BUDGET
       </text>
     </svg>
   );

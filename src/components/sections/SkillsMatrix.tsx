@@ -64,7 +64,7 @@ export function SkillsMatrix() {
         <div className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="font-mono-metric mb-3 text-xs tracking-[0.14em] text-fg-muted uppercase">
-              <span className="text-accent">{t.skills.index}</span> —{' '}
+              <span className="text-accent">{t.skills.index}</span> ·{' '}
               {t.skills.eyebrow}
             </p>
             <h2 id="skills-heading" className="display-section text-fg">

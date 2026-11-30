@@ -1,8 +1,8 @@
 export const fr = {
   meta: {
-    title: 'Benjamin PEQUIN — Ingénieur Informatique Junior · Data, Full-Stack & IA',
+    title: 'Benjamin PEQUIN | Ingénieur Informatique Junior · Data, Full-Stack & IA',
     description:
-      'Portfolio de Benjamin PEQUIN — Ingénieur informatique junior diplômé de Polytech Nantes (Erasmus IA à Umeå) : Data Engineering, Full-Stack (Java/Angular, Python) & IA appliquée.',
+      'Portfolio de Benjamin PEQUIN, ingénieur informatique junior diplômé de Polytech Nantes (Erasmus IA à Umeå) : Data Engineering, Full-Stack (Java/Angular, Python) & IA appliquée.',
   },
   nav: {
     experience: 'Parcours',
@@ -16,13 +16,13 @@ export const fr = {
   },
   hero: {
     eyebrow:
-      'INGÉNIEUR INFORMATIQUE JUNIOR · DATA, FULL-STACK & IA — DISPONIBLE IMMÉDIATEMENT (NANTES · PARIS · MOBILITÉ FRANCE)',
-    sectionCounter: '01 / 05 — POLYTECH NANTES · UMEÅ UNIVERSITY',
+      'INGÉNIEUR INFORMATIQUE JUNIOR · DATA, FULL-STACK & IA · DISPONIBLE IMMÉDIATEMENT (NANTES · PARIS · MOBILITÉ FRANCE)',
+    sectionCounter: '01 / 05 · POLYTECH NANTES · UMEÅ UNIVERSITY',
     titleLine1: 'Ingénierie Data,',
     titleLine2: 'Full-Stack &',
     titleLine3: 'IA appliquée.',
     subtitle:
-      "Diplômé ingénieur informatique de Polytech Nantes (semestre Erasmus IA à l'Université d'Umeå, Suède), avec 4 stages en entreprise : Full-Stack Java/Angular chez Sopra Steria et ENGIE Digital, Python/AWS/Data chez ENGIE Vianeo et PHP MVC chez Albearson. Je recherche un premier poste (CDI, CDD ou freelance) en Data Engineering, développement Full-Stack / Python ou IA appliquée — Nantes, Paris ou ailleurs en France.",
+      "Diplômé ingénieur informatique de Polytech Nantes (semestre Erasmus IA à l'Université d'Umeå, Suède), avec 4 stages en entreprise : Full-Stack Java/Angular chez Sopra Steria et ENGIE Digital, Python/AWS/Data chez ENGIE Vianeo et PHP MVC chez Albearson. Je recherche un premier poste (CDI, CDD ou freelance) en Data Engineering, développement Full-Stack / Python ou IA appliquée à Nantes, Paris ou ailleurs en France.",
     ctaExperience: 'Voir le parcours',
     ctaProjects: 'Explorer les projets',
     ctaCv: 'Télécharger le CV (1 page)',
@@ -45,7 +45,7 @@ export const fr = {
       "Quatre stages réalisés en entreprise en environnement Agile Scrum/SAFe, complétés par un diplôme d'ingénieur CTI et un semestre spécialisé en IA en anglais.",
     workHeading: 'Expériences professionnelles (stages)',
     educationHeading: 'Formation académique',
-    academicProjectsHeading: 'Projets académiques — Umeå University',
+    academicProjectsHeading: 'Projets académiques · Umeå University',
   },
   projects: {
     index: '03',
@@ -98,14 +98,14 @@ export const fr = {
     eyebrow: 'Contact & Disponibilité',
     title: 'Disponible immédiatement',
     subtitle:
-      'Ouvert aux opportunités CDI, CDD ou missions freelance en Data Engineering, Développement Full-Stack (Java/Angular, Python) ou IA Appliquée — Nantes, Paris et mobilité France.',
+      'Ouvert aux opportunités CDI, CDD ou missions freelance en Data Engineering, Développement Full-Stack (Java/Angular, Python) ou IA Appliquée (Nantes, Paris et mobilité France).',
     copyEmail: "Copier l'email",
     emailCopied: 'Email copié',
     sendEmail: 'Envoyer un email',
     downloadCv: 'Télécharger le CV (PDF)',
     location: 'La Chapelle-sur-Erdre (Nantes) · Mobilité Nantes, Paris & France',
     contracts: 'CDI · CDD · Freelance',
-    footerRights: 'Benjamin PEQUIN — Ingénieur Informatique Junior · Nantes · Paris · Mobilité France.',
+    footerRights: 'Benjamin PEQUIN | Ingénieur Informatique Junior · Nantes · Paris · Mobilité France.',
   },
   notFound: {
     code: '404',

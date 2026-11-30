@@ -67,7 +67,7 @@ export function ProjectDetailPage() {
     if (!project) {
       return;
     }
-    document.title = `${project.name} — ${t.meta.title}`;
+    document.title = `${project.name} | ${t.meta.title}`;
     return () => {
       document.title = t.meta.title;
     };
@@ -211,7 +211,7 @@ export function ProjectDetailPage() {
                 id="metrics-heading"
                 className="font-mono-metric text-xs tracking-[0.14em] text-fg-muted uppercase"
               >
-                <span className="text-accent">01</span> —{' '}
+                <span className="text-accent">01</span> ·{' '}
                 {t.projects.sections.metrics}
               </h2>
               <span className="font-mono-metric text-[11px] text-accent-tech">
@@ -255,7 +255,7 @@ export function ProjectDetailPage() {
                 id="gallery-heading"
                 className="font-mono-metric text-xs tracking-[0.14em] text-fg-muted uppercase"
               >
-                <span className="text-accent">02</span> —{' '}
+                <span className="text-accent">02</span> ·{' '}
                 {t.projects.sections.gallery}
               </h2>
               <span className="font-mono-metric text-[11px] text-fg-muted">
@@ -303,7 +303,7 @@ export function ProjectDetailPage() {
           >
             <div className="lg:col-span-4">
               <p className="font-mono-metric text-xs tracking-[0.14em] text-fg-muted uppercase">
-                <span className="text-accent">03</span> —{' '}
+                <span className="text-accent">03</span> ·{' '}
                 {t.projects.sections.problem}
               </p>
               <h2
@@ -329,7 +329,7 @@ export function ProjectDetailPage() {
             <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 py-14 lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-20">
               <div className="lg:col-span-4">
                 <p className="font-mono-metric text-xs tracking-[0.14em] text-fg-muted uppercase">
-                  <span className="text-accent">04</span> —{' '}
+                  <span className="text-accent">04</span> ·{' '}
                   {t.projects.sections.methodology}
                 </p>
                 <h2
@@ -358,7 +358,7 @@ export function ProjectDetailPage() {
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12">
               <div className="lg:col-span-4">
                 <p className="font-mono-metric text-xs tracking-[0.14em] text-fg-muted uppercase">
-                  <span className="text-accent">05</span> —{' '}
+                  <span className="text-accent">05</span> ·{' '}
                   {t.projects.sections.architecture}
                 </p>
                 <h2
@@ -389,7 +389,7 @@ export function ProjectDetailPage() {
             <div className="lg:col-span-4">
               <div className="lg:sticky lg:top-24">
                 <p className="font-mono-metric text-xs tracking-[0.14em] text-fg-muted uppercase">
-                  <span className="text-accent">06</span> —{' '}
+                  <span className="text-accent">06</span> ·{' '}
                   {t.projects.sections.decisions}
                 </p>
                 <h2
@@ -430,7 +430,7 @@ export function ProjectDetailPage() {
           >
             <div className="lg:col-span-4">
               <p className="font-mono-metric text-xs tracking-[0.14em] text-fg-muted uppercase">
-                <span className="text-accent">07</span> —{' '}
+                <span className="text-accent">07</span> ·{' '}
                 {t.projects.sections.limitations}
               </p>
               <h2

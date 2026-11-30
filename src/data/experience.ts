@@ -45,8 +45,8 @@ export const WORK_EXPERIENCES: WorkExperience[] = [
     },
     period: '02/2025 – 07/2025',
     context: {
-      fr: 'Client France Travail (Secteur Public) — Équipe Agile Scrum (~15 personnes · sprints de 3 semaines)',
-      en: 'Client France Travail (Public Sector) — Agile Scrum Team (~15 people · 3-week sprints)',
+      fr: 'Client France Travail (Secteur Public) · Équipe Agile Scrum (~15 personnes, sprints de 3 semaines)',
+      en: 'Client France Travail (Public Sector) · Agile Scrum Team (~15 people, 3-week sprints)',
     },
     highlights: [
       {
@@ -80,8 +80,8 @@ export const WORK_EXPERIENCES: WorkExperience[] = [
     id: 'engie-vianeo',
     company: 'ENGIE Vianeo',
     location: {
-      fr: 'La Défense (Paris) / Nantes — Hybride',
-      en: 'La Défense (Paris) / Nantes — Hybrid',
+      fr: 'La Défense (Paris) / Nantes (Hybride)',
+      en: 'La Défense (Paris) / Nantes (Hybrid)',
     },
     role: {
       fr: 'Data Engineer / Développeur Python',
@@ -93,8 +93,8 @@ export const WORK_EXPERIENCES: WorkExperience[] = [
     },
     period: '05/2024 – 08/2024',
     context: {
-      fr: 'DSI ENGIE Vianeo (opérateur de bornes VE) — Équipe IT/Data (~28 personnes · Agile Scrum / SAFe)',
-      en: 'ENGIE Vianeo IT/DSI (EV Charging Operator) — IT/Data Team (~28 people · Agile Scrum / SAFe)',
+      fr: 'DSI ENGIE Vianeo (opérateur de bornes VE) · Équipe IT/Data (~28 personnes, Agile Scrum / SAFe)',
+      en: 'ENGIE Vianeo IT/DSI (EV Charging Operator) · IT/Data Team (~28 people, Agile Scrum / SAFe)',
     },
     highlights: [
       {
@@ -180,8 +180,8 @@ export const WORK_EXPERIENCES: WorkExperience[] = [
     },
     period: '05/2022 – 07/2022',
     context: {
-      fr: "Hyperviseur urbain Livin' (collectivités) — Équipe Projet (~10 pers.) & transverse Data (~11 pers.) · Scrum / SAFe",
-      en: "Livin' urban hypervisor (municipalities) — Project Team (~10 people) & cross-functional Data Team (~11 people) · Scrum / SAFe",
+      fr: "Hyperviseur urbain Livin' (collectivités) · Équipe Projet (~10 pers.) & transverse Data (~11 pers.), Scrum / SAFe",
+      en: "Livin' urban hypervisor (municipalities) · Project Team (~10 people) & cross-functional Data Team (~11 people), Scrum / SAFe",
     },
     highlights: [
       {
@@ -226,8 +226,8 @@ export const EDUCATION: EducationItem[] = [
     institution: 'Umeå University',
     location: { fr: 'Umeå, Suède', en: 'Umeå, Sweden' },
     degree: {
-      fr: 'Semestre Erasmus en anglais — IA & Algorithmes',
-      en: 'Erasmus Exchange Semester (English) — AI & Algorithms',
+      fr: 'Semestre Erasmus en anglais (IA & Algorithmes)',
+      en: 'Erasmus Exchange Semester in English (AI & Algorithms)',
     },
     period: '08/2024 – 01/2025',
     details: {
@@ -250,8 +250,8 @@ export const EDUCATION: EducationItem[] = [
     institution: 'Lycée Monge La Chauvinière',
     location: { fr: 'Nantes, France', en: 'Nantes, France' },
     degree: {
-      fr: 'Baccalauréat Scientifique — SI & ISN (Mention Bien)',
-      en: 'French Scientific Baccalaureate — Engineering & CS (Honors)',
+      fr: 'Baccalauréat Scientifique (SI & ISN, Mention Bien)',
+      en: 'French Scientific Baccalaureate (Engineering & CS, Honors)',
     },
     period: '09/2017 – 07/2020',
   },
