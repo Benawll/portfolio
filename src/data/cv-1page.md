@@ -35,10 +35,10 @@ Diplômé ingénieur informatique de **Polytech Nantes** (Bac+5 CTI, semestre Er
 *Cadrage, architecture cible, exécution locale Docker et audit critique (implémentation accélérée par agents IA).*
 
 ### PulseLake MLOps | Pipeline Data Engineering & ML (télémétrie VE) *(github.com/Benawll/PulseLake-MLOps)*
-- Pipeline local sur données synthétiques : ingestion **Redpanda/Kafka** (100k msg), **PySpark Medallion** (quarantaine 4,89 %), **dbt Core / DuckDB** (31/31 tests), **LightGBM** (`t -> t+1`, F1 0.719 / ROC-AUC 0.884 sous MLflow), drift Evidently AI et API FastAPI.
+- Pipeline local sur données synthétiques : ingestion **Redpanda/Kafka** (100k msg), **PySpark Medallion** (quarantaine 4,89 %), **dbt Core / DuckDB** (31/31 tests), **LightGBM** (t -> t+1, F1 0.719 / ROC-AUC 0.884 sous MLflow), drift Evidently AI et API FastAPI.
 
 ### AgentFlow Studio | Plateforme Full-Stack Hexagonale & RAG Hybride *(github.com/Benawll/Agentflow-studio)*
-- **FastAPI** (architecture hexagonale, SSE) + **React 19 / TypeScript** : agent **LangGraph**, RAG hybride **PostgreSQL** (`pgvector` + `tsvector` RRF), cache sémantique **Redis** (1,60 s vers 47,7 ms P50 sur Docker live), Grafana, 54 tests Pytest (94 %) et 12 Vitest.
+- **FastAPI** (architecture hexagonale, SSE) + **React 19 / TypeScript** : agent **LangGraph**, RAG hybride **PostgreSQL** (pgvector + tsvector RRF), cache sémantique **Redis** (1,60 s vers 47,7 ms P50 sur Docker live), Grafana, 54 tests Pytest (94 %) et 12 Vitest.
 
 ## Compétences techniques
 
