@@ -1,10 +1,10 @@
 # Benjamin PEQUIN
 **Ingénieur Informatique Junior | Data, Full-Stack (Java/Angular, Python) & IA Appliquée**
-La Chapelle-sur-Erdre (Nantes, Paris & France) · pequinb@gmail.com · 07 67 98 88 51 · Dispo immédiate (CDI, CDD, Freelance)
+La Chapelle-sur-Erdre (Nantes, Paris & France) · pequinb@gmail.com · 07 67 98 88 51 · Dispo immédiate (CDI, CDD)
 [LinkedIn](https://www.linkedin.com/in/benjamin-p%C3%A9quin) · [GitHub : github.com/Benawll](https://github.com/Benawll) · [Portfolio : benjamin-pequin-portfolio.vercel.app](https://benjamin-pequin-portfolio.vercel.app)
 
 ## Profil
-Diplômé ingénieur informatique de **Polytech Nantes** (Bac+5 CTI, semestre Erasmus IA en anglais à **Umeå University**), avec **4 stages** en entreprise en Data Engineering (Python/AWS) et Full-Stack (Java/Angular, architecture hexagonale). Disponible immédiatement (CDI, CDD ou freelance) à Nantes, Paris ou ailleurs en France.
+Diplômé ingénieur informatique de **Polytech Nantes** (Bac+5 CTI, semestre Erasmus IA en anglais à **Umeå University**), avec **4 stages** en entreprise en Data Engineering (Python/AWS) et Full-Stack (Java/Angular, architecture hexagonale). Disponible immédiatement (CDI ou CDD) à Nantes, Paris ou ailleurs en France.
 
 ## Expériences professionnelles (Stages)
 
@@ -32,13 +32,12 @@ Diplômé ingénieur informatique de **Polytech Nantes** (Bac+5 CTI, semestre Er
 - **Autonomous Vehicles :** détection 2D/3D (CNN, ResNet), prédiction de trajectoires (Transformer) et agent RL DQN (TensorFlow, Gymnasium).
 
 ## Projets personnels Data, Full-Stack & IA
-*Cadrage, architecture cible, exécution locale Docker et audit critique (implémentation accélérée par agents IA).*
 
 ### PulseLake MLOps | Pipeline Data Engineering & ML (télémétrie VE) *(github.com/Benawll/PulseLake-MLOps)*
-- Pipeline local sur données synthétiques : ingestion **Redpanda/Kafka** (100k msg), **PySpark Medallion** (quarantaine 4,89 %), **dbt Core / DuckDB** (31/31 tests), **LightGBM** (t -> t+1, F1 0.719 / ROC-AUC 0.884 sous MLflow), drift Evidently AI et API FastAPI.
+- Pipeline local sur données synthétiques : ingestion **Redpanda/Kafka** (100k événements, ~31k evt/s), **PySpark Medallion** (quarantaine Pandera), **dbt Core / DuckDB** (31/31 tests), **LightGBM** (prédiction chronologique t -> t+1 sous MLflow), drift Evidently AI et API FastAPI (~6 ms P50).
 
-### AgentFlow Studio | Plateforme Full-Stack Hexagonale & RAG Hybride *(github.com/Benawll/Agentflow-studio)*
-- **FastAPI** (architecture hexagonale, SSE) + **React 19 / TypeScript** : agent **LangGraph**, RAG hybride **PostgreSQL** (pgvector + tsvector RRF), cache sémantique **Redis** (1,60 s vers 47,7 ms P50 sur Docker live), Grafana, 54 tests Pytest (94 %) et 12 Vitest.
+### AgentFlow Studio | Plateforme Full-Stack Hexagonale & IA Appliquée *(github.com/Benawll/Agentflow-studio)*
+- **FastAPI** (architecture hexagonale, SSE) + **React 19 / TypeScript** : agent **LangGraph**, RAG hybride **PostgreSQL** (pgvector + tsvector RRF), cache sémantique **Redis** (latence 1,6 s vers ~48 ms sous Docker live), Grafana et **66 tests automatisés** (94 % back / 80 % front, mypy strict).
 
 ## Compétences techniques
 
@@ -46,7 +45,7 @@ Diplômé ingénieur informatique de **Polytech Nantes** (Bac+5 CTI, semestre Er
 - **Data & Cloud :** AWS (Lambda, S3, EventBridge, Athena, Secrets Manager), Databricks *(prototypage)*, Parquet / Avro, Power BI *(Projets : PySpark, Redpanda/Kafka, dbt Core, DuckDB)*
 - **Backend & Full-Stack :** Quarkus, Spring Boot, Angular, JPA / MapStruct, Architecture Hexagonale, Oracle, PostgreSQL, MySQL *(Projets : FastAPI, React 19, Redis, pgvector)*
 - **IA & Machine Learning :** PyTorch, Hugging Face (DistilBERT, Flan-T5), TensorFlow / Keras, Scikit-learn *(Projets : LangGraph, RAG Hybride, LightGBM, MLflow, Evidently AI)*
-- **Qualité, Tests & DevOps :** Cypress (Gherkin), JUnit, GitLab CI, Concourse, SonarQube, Agile Scrum / SAFe *(Projets : Docker Compose, Pytest, Vitest, Prometheus / Grafana, notions Terraform & K8s)*
+- **Qualité, Tests & DevOps :** Cypress (Gherkin), JUnit, GitLab CI, Concourse, SonarQube, Agile Scrum / SAFe, workflows dev IA *(Projets : Docker Compose, Pytest, Vitest, Prometheus / Grafana, notions Terraform & K8s)*
 
 ## Langues & Centres d'intérêt
 
