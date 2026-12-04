@@ -1,9 +1,15 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Route, Routes } from 'react-router';
+import { Analytics } from '@vercel/analytics/react';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { ThemeProvider } from './lib/ThemeContext';
 import { SmoothScrollProvider } from './components/layout/SmoothScrollProvider';
 import { HomePage } from './pages/HomePage';
+
+const isLocalHost =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1');
 
 const ProjectDetailPage = lazy(() =>
   import('./pages/ProjectDetailPage').then((m) => ({
@@ -29,6 +35,7 @@ export function App() {
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>
+            {!isLocalHost && <Analytics />}
           </SmoothScrollProvider>
         </BrowserRouter>
       </LanguageProvider>
