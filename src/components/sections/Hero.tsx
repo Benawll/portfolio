@@ -34,25 +34,31 @@ export function Hero() {
   return (
     <section
       aria-label="Introduction"
-      className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-between pt-28 pb-12 lg:pt-32 lg:pb-14"
+      className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-between pt-24 pb-10 lg:pt-28 lg:pb-12"
     >
       <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-6 lg:px-10">
-        {/* Top editorial eyebrow */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
-          <p className="font-mono-metric inline-flex items-center gap-2.5 text-[11px] tracking-[0.14em] text-fg-muted uppercase">
-            <span
-              className="inline-block h-2 w-2 rounded-full bg-accent-tech"
-              aria-hidden="true"
-            />
+        {/* Top editorial status bar — scannable, non-squished live dot */}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+          <p className="font-mono-metric inline-flex items-center gap-2.5 text-xs tracking-[0.06em] text-fg">
+            <span className="relative inline-flex h-2.5 w-2.5 shrink-0 items-center justify-center">
+              <span
+                className="animate-status-pulse absolute inset-0 rounded-full bg-accent-tech"
+                aria-hidden="true"
+              />
+              <span
+                className="relative inline-block h-2 w-2 rounded-full bg-accent-tech"
+                aria-hidden="true"
+              />
+            </span>
             <span>{t.hero.eyebrow}</span>
           </p>
-          <span className="font-mono-metric hidden text-[11px] tracking-[0.14em] text-fg-muted uppercase md:inline">
+          <span className="font-mono-metric hidden text-xs tracking-[0.08em] text-fg-muted md:inline">
             {t.hero.sectionCounter}
           </span>
         </div>
 
         {/* Centerpiece monumental headline — LCP-safe (opacity always 1 on first paint) */}
-        <div className="my-auto py-12 lg:py-16">
+        <div className="my-auto py-10 lg:py-14">
           <h1 className="display-hero max-w-5xl text-fg">
             <span className="block overflow-hidden pb-1">
               <motion.span
@@ -94,33 +100,39 @@ export function Hero() {
             </span>
           </h1>
 
-          {/* Subtitle + Dual CTA */}
-          <div className="mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
-            <p className="max-w-2xl text-base leading-relaxed text-fg-muted md:text-lg lg:col-span-7">
+          {/* Subtitle + Dual CTA aligned cleanly on one row on desktop */}
+          <div className="mt-9 grid gap-8 lg:grid-cols-12 lg:items-end">
+            <p className="max-w-2xl text-base leading-relaxed text-fg-muted md:text-[17px] lg:col-span-7">
               {t.hero.subtitle}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:justify-end">
+            <div className="flex flex-wrap items-center gap-3.5 lg:col-span-5 lg:flex-nowrap lg:justify-end">
               <a
                 href="#experience"
                 onClick={(e) => {
                   e.preventDefault();
                   scrollTo('#experience');
                 }}
-                className="font-mono-metric inline-flex items-center gap-2 border border-fg bg-fg px-5 py-3 text-xs tracking-[0.12em] text-bg uppercase transition-colors hover:border-accent hover:bg-accent"
+                className="editorial-cta-primary font-mono-metric group inline-flex min-h-11 items-center gap-2.5 border border-fg bg-fg px-5 py-3 text-xs tracking-[0.1em] text-bg uppercase whitespace-nowrap"
               >
                 <span>{t.hero.ctaExperience}</span>
-                <ArrowDownRight className="h-4 w-4" strokeWidth={1.5} />
+                <ArrowDownRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
+                  strokeWidth={1.5}
+                />
               </a>
 
               <a
                 href={CANDIDATE_PROFILE.cvPath}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono-metric inline-flex items-center gap-2 border border-border bg-transparent px-5 py-3 text-xs tracking-[0.12em] text-fg uppercase transition-colors hover:border-fg hover:bg-surface"
+                className="editorial-cta-secondary font-mono-metric group inline-flex min-h-11 items-center gap-2.5 border border-border bg-bg px-5 py-3 text-xs tracking-[0.1em] text-fg uppercase whitespace-nowrap hover:border-fg"
               >
                 <span>{t.hero.ctaCv}</span>
-                <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  strokeWidth={1.5}
+                />
               </a>
             </div>
           </div>
@@ -133,7 +145,7 @@ export function Hero() {
               key={item.label}
               className="flex flex-col gap-1 pr-4 lg:border-r lg:border-border lg:last:border-r-0"
             >
-              <dt className="font-mono-metric text-[11px] tracking-[0.12em] text-fg-muted uppercase">
+              <dt className="font-mono-metric text-xs tracking-[0.06em] text-fg-muted">
                 {item.label}
               </dt>
               <dd

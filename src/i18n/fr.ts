@@ -1,8 +1,8 @@
 export const fr = {
   meta: {
-    title: 'Benjamin PEQUIN | Ingénieur Informatique Junior · Data, Full-Stack & IA',
+    title: 'Benjamin PEQUIN | Ingénieur Junior · Data, Full-Stack & IA',
     description:
-      'Portfolio de Benjamin PEQUIN, ingénieur informatique junior diplômé de Polytech Nantes (Erasmus IA à Umeå) : Data Engineering, Full-Stack (Java/Angular, Python) & IA appliquée.',
+      'Portfolio de Benjamin PEQUIN, ingénieur informatique junior (Polytech Nantes · Umeå) : Data Engineering, Full-Stack Java/Angular, Python/AWS & IA.',
   },
   nav: {
     experience: 'Parcours',
@@ -16,8 +16,8 @@ export const fr = {
   },
   hero: {
     eyebrow:
-      'INGÉNIEUR INFORMATIQUE JUNIOR · DATA, FULL-STACK & IA · DISPONIBLE IMMÉDIATEMENT (NANTES · PARIS · MOBILITÉ FRANCE)',
-    sectionCounter: '01 / 05 · POLYTECH NANTES · UMEÅ UNIVERSITY',
+      'Ingénieur informatique junior · Disponible immédiatement (Nantes, Paris & France)',
+    sectionCounter: 'Polytech Nantes · Umeå University',
     titleLine1: 'Ingénierie Data,',
     titleLine2: 'Full-Stack &',
     titleLine3: 'IA appliquée.',
@@ -25,7 +25,7 @@ export const fr = {
       "Diplômé ingénieur informatique de Polytech Nantes (semestre Erasmus IA à l'Université d'Umeå, Suède), avec 4 stages en entreprise : Full-Stack Java/Angular chez Sopra Steria et ENGIE Digital, Python/AWS/Data chez ENGIE Vianeo et PHP MVC chez Albearson. Je recherche un premier poste (CDI, CDD ou freelance) en Data Engineering, développement Full-Stack / Python ou IA appliquée à Nantes, Paris ou ailleurs en France.",
     ctaExperience: 'Voir le parcours',
     ctaProjects: 'Explorer les projets',
-    ctaCv: 'Télécharger le CV (1 page)',
+    ctaCv: 'Télécharger le CV',
     proofs: {
       degreeLabel: 'Diplôme CTI (Bac+5)',
       degreeValue: 'Polytech Nantes',

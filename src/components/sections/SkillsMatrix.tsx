@@ -91,10 +91,10 @@ export function SkillsMatrix() {
                 role="tab"
                 aria-selected={isSelected}
                 onClick={() => setActiveFilter(filter.id)}
-                className={`font-mono-metric relative cursor-pointer border px-4 py-2 text-xs tracking-[0.1em] uppercase transition-colors ${
+                className={`font-mono-metric relative inline-flex min-h-10 cursor-pointer items-center border px-4 py-2 text-xs tracking-[0.08em] uppercase transition-all duration-200 ${
                   isSelected
-                    ? 'border-fg text-bg'
-                    : 'border-border text-fg-muted hover:border-fg hover:text-fg'
+                    ? 'border-fg text-bg hover:-translate-y-px hover:border-accent'
+                    : 'border-border text-fg-muted hover:-translate-y-px hover:border-fg hover:bg-surface hover:text-fg'
                 }`}
               >
                 {isSelected && (
@@ -107,7 +107,11 @@ export function SkillsMatrix() {
                 )}
                 <span className="relative z-10 inline-flex items-center gap-2">
                   <span>{filter.label}</span>
-                  <span className="opacity-70">
+                  <span
+                    className={
+                      isSelected ? 'text-bg/85' : 'text-fg-muted'
+                    }
+                  >
                     {String(filter.count).padStart(2, '0')}
                   </span>
                 </span>
@@ -122,20 +126,26 @@ export function SkillsMatrix() {
             const tierMeta = t.skills.tiers[tier];
             return (
               <div key={tier}>
-                <div className="mb-5 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-                  <div>
+                <div className="mb-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+                  <div className="flex flex-wrap items-baseline gap-3">
+                    <h3 className="font-display-editorial text-2xl text-fg md:text-3xl">
+                      {tierMeta.title}
+                    </h3>
                     <span
-                      className={`font-mono-metric inline-block border px-2.5 py-0.5 text-[10px] tracking-[0.12em] uppercase ${
+                      className={`font-mono-metric inline-flex items-center gap-1.5 border px-2.5 py-0.5 text-xs ${
                         tier === 'core'
                           ? 'border-accent-tech/40 bg-surface text-accent-tech'
                           : 'border-border bg-surface text-fg-muted'
                       }`}
                     >
-                      {tierMeta.badge}
+                      <span
+                        className={`inline-block h-1.5 w-1.5 shrink-0 rounded-full ${
+                          tier === 'core' ? 'bg-accent-tech' : 'bg-fg-muted'
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <span>{String(items.length).padStart(2, '0')}</span>
                     </span>
-                    <h3 className="font-display-editorial mt-2 text-2xl text-fg md:text-3xl">
-                      {tierMeta.title}
-                    </h3>
                   </div>
                   <p className="max-w-xl text-xs leading-relaxed text-fg-muted sm:text-right">
                     {tierMeta.description}
@@ -155,10 +165,18 @@ export function SkillsMatrix() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.98 }}
                         transition={{ duration: 0.22, ease: 'easeOut' }}
-                        className="flex flex-col justify-between border-r border-b border-border bg-bg p-6 transition-colors hover:bg-surface"
+                        className="group relative flex flex-col justify-between border-r border-b border-border bg-bg p-6 transition-colors duration-200 hover:bg-surface/80"
                       >
+                        {/* Tactile top hairline accent sweep on hover */}
+                        <span
+                          aria-hidden="true"
+                          className={`pointer-events-none absolute top-0 right-0 left-0 h-[2px] origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100 ${
+                            tier === 'core' ? 'bg-accent-tech' : 'bg-accent'
+                          }`}
+                        />
+
                         <div>
-                          <span className="font-mono-metric text-[10px] tracking-[0.14em] text-accent uppercase">
+                          <span className="font-mono-metric text-xs tracking-[0.08em] text-accent uppercase">
                             {categoryLabelMap.get(skill.category)}
                           </span>
                           <h4 className="mt-2 text-base font-medium leading-snug text-fg">
@@ -167,7 +185,7 @@ export function SkillsMatrix() {
                         </div>
 
                         <div className="mt-5 border-t border-border pt-3">
-                          <span className="font-mono-metric block text-[10px] tracking-[0.12em] text-fg-muted uppercase">
+                          <span className="font-mono-metric block text-xs text-fg-muted">
                             {t.skills.proofLabel}
                           </span>
                           <ul className="mt-1.5 flex flex-wrap gap-x-2 gap-y-1">

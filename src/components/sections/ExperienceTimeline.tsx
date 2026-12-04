@@ -89,14 +89,14 @@ export function ExperienceTimeline() {
                     <button
                       type="button"
                       onClick={() => scrollTo(`#step-${step.id}`)}
-                      className={`-ml-px flex w-full cursor-pointer items-baseline justify-between border-l-2 py-2.5 pl-4 text-left transition-colors ${
+                      className={`-ml-px flex w-full cursor-pointer items-baseline justify-between border-l-2 py-2.5 pl-4 text-left transition-all duration-200 hover:pl-5 ${
                         isActive
-                          ? 'border-accent text-fg'
-                          : 'border-transparent text-fg-muted hover:border-fg-muted hover:text-fg'
+                          ? 'border-accent bg-surface/60 text-fg hover:bg-surface'
+                          : 'border-transparent text-fg-muted hover:border-fg hover:bg-surface/40 hover:text-fg'
                       }`}
                     >
                       <span className="text-sm font-medium">{step.label}</span>
-                      <span className="font-mono-metric text-[11px] text-fg-muted">
+                      <span className="font-mono-metric text-xs text-fg-muted">
                         {step.period}
                       </span>
                     </button>
@@ -140,7 +140,7 @@ export function ExperienceTimeline() {
                       <span className="font-medium text-fg">
                         {pick(exp.role)}
                       </span>
-                      <span className="font-mono-metric border border-accent/40 bg-surface px-2 py-0.5 text-[10px] tracking-[0.08em] text-accent uppercase">
+                      <span className="font-mono-metric border border-accent/40 bg-surface px-2.5 py-0.5 text-xs text-accent">
                         {pick(exp.contractType)}
                       </span>
                       <span className="text-fg-muted" aria-hidden="true">
@@ -173,7 +173,7 @@ export function ExperienceTimeline() {
                       {exp.stack.map((tech) => (
                         <li
                           key={tech}
-                          className="font-mono-metric border border-border bg-surface px-2 py-0.5 text-[11px] text-fg-muted"
+                          className="font-mono-metric border border-border bg-surface px-2.5 py-0.5 text-xs text-fg-muted"
                         >
                           {tech}
                         </li>
@@ -198,21 +198,21 @@ export function ExperienceTimeline() {
                 {EDUCATION.map((edu) => (
                   <article
                     key={edu.id}
-                    className="flex flex-col justify-between border-r border-b border-border p-6"
+                    className="flex flex-col justify-between border-r border-b border-border p-6 transition-colors duration-200 hover:bg-surface/40"
                   >
                     <div>
-                      <div className="font-mono-metric flex items-center justify-between gap-2 text-[11px] text-fg-muted">
-                        <span>{edu.period}</span>
-                        <span>{pick(edu.location)}</span>
-                      </div>
-                      <h4 className="font-display-editorial mt-3 text-2xl text-fg">
+                      <h4 className="font-display-editorial text-2xl text-fg">
                         {edu.institution}
                       </h4>
                       <p className="mt-1.5 text-sm font-medium text-fg">
                         {pick(edu.degree)}
                       </p>
+                      <div className="font-mono-metric mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3 text-xs text-fg-muted">
+                        <span>{edu.period}</span>
+                        <span>{pick(edu.location)}</span>
+                      </div>
                       {edu.details && (
-                        <p className="font-mono-metric mt-3 text-[11px] leading-relaxed text-fg-muted">
+                        <p className="font-mono-metric mt-2.5 text-xs leading-relaxed text-fg-muted">
                           {pick(edu.details)}
                         </p>
                       )}
@@ -235,13 +235,13 @@ export function ExperienceTimeline() {
                     className="flex flex-col justify-between border border-border bg-surface p-6"
                   >
                     <div>
-                      <div className="font-mono-metric flex items-center justify-between text-[11px] text-fg-muted">
+                      <h4 className="font-display-editorial text-2xl text-fg">
+                        {proj.title}
+                      </h4>
+                      <div className="font-mono-metric mt-2 flex items-center justify-between text-xs text-fg-muted">
                         <span>{proj.institution}</span>
                         <span>{proj.period}</span>
                       </div>
-                      <h4 className="font-display-editorial mt-2 text-2xl text-fg">
-                        {proj.title}
-                      </h4>
                       <ul className="mt-4 space-y-2 text-sm leading-relaxed text-fg-muted">
                         {proj.highlights.map((h) => (
                           <li key={h.fr} className="flex gap-2.5">
@@ -259,7 +259,7 @@ export function ExperienceTimeline() {
                       {proj.stack.map((tech) => (
                         <li
                           key={tech}
-                          className="font-mono-metric border border-border bg-bg px-2 py-0.5 text-[11px] text-fg-muted"
+                          className="font-mono-metric border border-border bg-bg px-2.5 py-0.5 text-xs text-fg-muted"
                         >
                           {tech}
                         </li>

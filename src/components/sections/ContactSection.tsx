@@ -41,11 +41,17 @@ export function ContactSection() {
             <span className="text-accent">{t.contact.index}</span> ·{' '}
             {t.contact.eyebrow}
           </p>
-          <p className="font-mono-metric inline-flex items-center gap-2 text-xs tracking-[0.12em] text-accent-tech uppercase">
-            <span
-              className="inline-block h-2 w-2 rounded-full bg-accent-tech"
-              aria-hidden="true"
-            />
+          <p className="font-mono-metric inline-flex items-center gap-2.5 text-xs tracking-[0.1em] text-accent-tech uppercase">
+            <span className="relative inline-flex h-2.5 w-2.5 shrink-0 items-center justify-center">
+              <span
+                className="animate-status-pulse absolute inset-0 rounded-full bg-accent-tech"
+                aria-hidden="true"
+              />
+              <span
+                className="relative inline-block h-2 w-2 rounded-full bg-accent-tech"
+                aria-hidden="true"
+              />
+            </span>
             <span>{t.contact.contracts}</span>
           </p>
         </div>
@@ -60,7 +66,7 @@ export function ContactSection() {
             {t.contact.subtitle}
           </p>
 
-          <p className="font-mono-metric mt-4 text-xs tracking-[0.1em] text-fg-muted uppercase">
+          <p className="font-mono-metric mt-4 text-xs tracking-[0.06em] text-fg-muted">
             {t.contact.location}
           </p>
 
@@ -70,7 +76,7 @@ export function ContactSection() {
               type="button"
               onClick={handleCopyEmail}
               aria-live="polite"
-              className="font-mono-metric inline-flex cursor-pointer items-center gap-2.5 border border-fg bg-fg px-6 py-3.5 text-xs tracking-[0.12em] text-bg uppercase transition-colors hover:border-accent hover:bg-accent"
+              className="editorial-cta-primary font-mono-metric group inline-flex min-h-12 cursor-pointer items-center gap-2.5 border border-fg bg-fg px-6 py-3.5 text-xs tracking-[0.1em] text-bg uppercase"
             >
               {copied ? (
                 <>
@@ -79,7 +85,10 @@ export function ContactSection() {
                 </>
               ) : (
                 <>
-                  <Copy className="h-4 w-4" strokeWidth={1.5} />
+                  <Copy
+                    className="h-4 w-4 transition-transform duration-200 group-hover:scale-110"
+                    strokeWidth={1.5}
+                  />
                   <span>{CANDIDATE_PROFILE.email}</span>
                 </>
               )}
@@ -87,9 +96,12 @@ export function ContactSection() {
 
             <a
               href={`mailto:${CANDIDATE_PROFILE.email}`}
-              className="font-mono-metric inline-flex items-center gap-2 border border-border px-5 py-3.5 text-xs tracking-[0.12em] text-fg uppercase transition-colors hover:border-fg hover:bg-surface"
+              className="editorial-cta-secondary font-mono-metric group inline-flex min-h-12 items-center gap-2 border border-border bg-bg px-5 py-3.5 text-xs tracking-[0.1em] text-fg uppercase hover:border-fg"
             >
-              <Mail className="h-4 w-4" strokeWidth={1.5} />
+              <Mail
+                className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5"
+                strokeWidth={1.5}
+              />
               <span>{t.contact.sendEmail}</span>
             </a>
 
@@ -97,10 +109,13 @@ export function ContactSection() {
               href={CANDIDATE_PROFILE.cvPath}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono-metric inline-flex items-center gap-2 border border-border px-5 py-3.5 text-xs tracking-[0.12em] text-fg uppercase transition-colors hover:border-accent hover:text-accent"
+              className="editorial-cta-secondary font-mono-metric group inline-flex min-h-12 items-center gap-2 border border-border bg-bg px-5 py-3.5 text-xs tracking-[0.1em] text-fg uppercase hover:border-accent hover:text-accent"
             >
               <span>{t.contact.downloadCv}</span>
-              <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+              <ArrowUpRight
+                className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                strokeWidth={1.5}
+              />
             </a>
           </div>
         </div>
@@ -111,10 +126,10 @@ export function ContactSection() {
             href={CANDIDATE_PROFILE.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center justify-between py-6 sm:pr-8"
+            className="group flex items-center justify-between py-6 transition-colors sm:pr-8"
           >
             <div>
-              <span className="font-mono-metric block text-[11px] tracking-[0.14em] text-fg-muted uppercase">
+              <span className="font-mono-metric block text-xs tracking-[0.12em] text-fg-muted uppercase">
                 GitHub
               </span>
               <span className="font-display-editorial mt-1 block text-3xl text-fg transition-colors group-hover:text-accent">
@@ -122,7 +137,7 @@ export function ContactSection() {
               </span>
             </div>
             <ArrowUpRight
-              className="h-5 w-5 text-fg-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+              className="h-5 w-5 text-fg-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent"
               strokeWidth={1.5}
             />
           </a>
@@ -131,10 +146,10 @@ export function ContactSection() {
             href={CANDIDATE_PROFILE.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center justify-between py-6 sm:pl-8"
+            className="group flex items-center justify-between py-6 transition-colors sm:pl-8"
           >
             <div>
-              <span className="font-mono-metric block text-[11px] tracking-[0.14em] text-fg-muted uppercase">
+              <span className="font-mono-metric block text-xs tracking-[0.12em] text-fg-muted uppercase">
                 LinkedIn
               </span>
               <span className="font-display-editorial mt-1 block text-3xl text-fg transition-colors group-hover:text-accent">
@@ -142,7 +157,7 @@ export function ContactSection() {
               </span>
             </div>
             <ArrowUpRight
-              className="h-5 w-5 text-fg-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+              className="h-5 w-5 text-fg-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent"
               strokeWidth={1.5}
             />
           </a>

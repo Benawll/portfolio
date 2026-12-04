@@ -4,7 +4,7 @@ export const en: Translations = {
   meta: {
     title: 'Benjamin PEQUIN | Junior Software, Data & AI Engineer',
     description:
-      'Portfolio of Benjamin PEQUIN, Junior Computer Science Engineer (Polytech Nantes · Umeå University): Data Engineering, Full-Stack (Java/Angular, Python) & Applied AI.',
+      'Portfolio of Benjamin PEQUIN, Junior CS Engineer (Polytech Nantes · Umeå): Data Engineering, Full-Stack Java/Angular, Python/AWS & Applied AI.',
   },
   nav: {
     experience: 'Experience',
@@ -18,8 +18,8 @@ export const en: Translations = {
   },
   hero: {
     eyebrow:
-      'JUNIOR SOFTWARE, DATA & AI ENGINEER · AVAILABLE IMMEDIATELY (NANTES · PARIS · FRANCE MOBILITY)',
-    sectionCounter: '01 / 05 · POLYTECH NANTES · UMEÅ UNIVERSITY',
+      'Junior Software, Data & AI Engineer · Available immediately (Nantes, Paris & France)',
+    sectionCounter: 'Polytech Nantes · Umeå University',
     titleLine1: 'Data Engineering,',
     titleLine2: 'Full-Stack &',
     titleLine3: 'Applied AI.',
@@ -27,7 +27,7 @@ export const en: Translations = {
       'Computer Science Engineering graduate from Polytech Nantes (AI Erasmus semester at Umeå University, Sweden), with 4 industry internships: Full-Stack Java/Angular at Sopra Steria and ENGIE Digital, Python/AWS/Data at ENGIE Vianeo, and PHP MVC at Albearson. Seeking a first role (Permanent, Fixed-term, or Freelance) in Data Engineering, Full-Stack / Python development, or Applied AI in Nantes, Paris, or across France.',
     ctaExperience: 'View background',
     ctaProjects: 'Explore projects',
-    ctaCv: 'Download Resume (1 page)',
+    ctaCv: 'Download Resume',
     proofs: {
       degreeLabel: 'M.Eng. Degree (CTI)',
       degreeValue: 'Polytech Nantes',

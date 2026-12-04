@@ -150,7 +150,7 @@ export function ProjectDetailPage() {
 
               <div className="flex flex-col gap-5 border-t border-border pt-6 lg:col-span-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
                 <div>
-                  <p className="font-mono-metric text-[11px] tracking-[0.14em] text-fg-muted uppercase">
+                  <p className="font-mono-metric text-xs tracking-[0.12em] text-fg-muted uppercase">
                     {lang === 'fr' ? 'Rôle' : 'Role'}
                   </p>
                   <p className="mt-1.5 text-sm font-medium text-fg">
@@ -163,17 +163,20 @@ export function ProjectDetailPage() {
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-mono-metric inline-flex items-center gap-2 border border-fg bg-fg px-5 py-2.5 text-xs tracking-[0.12em] text-bg uppercase transition-colors hover:border-accent hover:bg-accent"
+                    className="editorial-cta-primary font-mono-metric group inline-flex min-h-11 items-center gap-2 border border-fg bg-fg px-5 py-2.5 text-xs tracking-[0.1em] text-bg uppercase"
                   >
                     <span>
                       {lang === 'fr' ? 'Voir sur GitHub' : 'View on GitHub'}
                     </span>
-                    <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <ArrowUpRight
+                      className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      strokeWidth={1.5}
+                    />
                   </a>
 
                   <Link
                     to="/#projects"
-                    className="font-mono-metric inline-flex items-center gap-1.5 border border-border px-4 py-2.5 text-xs tracking-[0.12em] text-fg-muted uppercase transition-colors hover:border-fg hover:text-fg"
+                    className="editorial-cta-secondary font-mono-metric inline-flex min-h-11 items-center gap-1.5 border border-border bg-bg px-4 py-2.5 text-xs tracking-[0.1em] text-fg-muted uppercase hover:border-fg hover:text-fg"
                   >
                     <span>{t.projects.backToProjects}</span>
                   </Link>
@@ -183,14 +186,14 @@ export function ProjectDetailPage() {
 
             {/* Technical stack tags */}
             <div className="mt-10 border-t border-border pt-6">
-              <p className="font-mono-metric mb-3 text-[11px] tracking-[0.14em] text-fg-muted uppercase">
+              <p className="font-mono-metric mb-3 text-xs tracking-[0.12em] text-fg-muted uppercase">
                 {t.projects.sections.stack}
               </p>
               <ul className="flex flex-wrap gap-2">
                 {project.stack.map((tech) => (
                   <li
                     key={tech}
-                    className="font-mono-metric border border-border bg-surface/60 px-2.5 py-1 text-[11px] text-fg"
+                    className="font-mono-metric border border-border bg-surface/60 px-2.5 py-1 text-xs text-fg"
                   >
                     {tech}
                   </li>
@@ -214,7 +217,7 @@ export function ProjectDetailPage() {
                 <span className="text-accent">01</span> ·{' '}
                 {t.projects.sections.metrics}
               </h2>
-              <span className="font-mono-metric text-[11px] text-accent-tech">
+              <span className="font-mono-metric text-xs text-accent-tech">
                 {t.projects.metricsBadge}
               </span>
             </div>
@@ -225,7 +228,7 @@ export function ProjectDetailPage() {
                   key={metric.label.fr + metric.value}
                   className="flex flex-col justify-between border-r border-b border-border bg-bg p-5 sm:p-6"
                 >
-                  <dt className="font-mono-metric text-[11px] tracking-[0.1em] text-fg-muted uppercase">
+                  <dt className="font-mono-metric text-xs tracking-[0.08em] text-fg-muted uppercase">
                     {pick(metric.label)}
                   </dt>
                   <dd className="mt-3">
@@ -258,7 +261,7 @@ export function ProjectDetailPage() {
                 <span className="text-accent">02</span> ·{' '}
                 {t.projects.sections.gallery}
               </h2>
-              <span className="font-mono-metric text-[11px] text-fg-muted">
+              <span className="font-mono-metric text-xs text-fg-muted">
                 {lang === 'fr'
                   ? 'Cliquer sur une capture pour agrandir'
                   : 'Click any capture to enlarge'}
@@ -483,7 +486,7 @@ export function ProjectDetailPage() {
                 </p>
               </div>
 
-              <span className="font-mono-metric inline-flex shrink-0 items-center gap-2 border border-fg bg-fg px-5 py-3 text-xs tracking-[0.12em] text-bg uppercase transition-colors group-hover:border-accent group-hover:bg-accent">
+              <span className="editorial-cta-primary font-mono-metric inline-flex min-h-11 shrink-0 items-center gap-2 border border-fg bg-fg px-5 py-3 text-xs tracking-[0.1em] text-bg uppercase">
                 <span>{t.projects.viewCaseStudy}</span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"

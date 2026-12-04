@@ -5,13 +5,13 @@ interface ArchitectureDiagramProps {
 }
 
 const C = {
-  bg: '#F5F2EB',
-  surface: '#ECE8DF',
-  ink: '#141413',
-  muted: '#5E5B54',
-  border: '#D8D3C8',
-  accent: '#C84B31',
-  tech: '#2D6A4F',
+  bg: 'var(--bg)',
+  surface: 'var(--surface)',
+  ink: 'var(--fg)',
+  muted: 'var(--fg-muted)',
+  border: 'var(--border)',
+  accent: 'var(--accent)',
+  tech: 'var(--accent-tech)',
   mono: "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace",
 } as const;
 

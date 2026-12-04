@@ -16,7 +16,7 @@ export function Footer() {
               <span className="font-display-editorial text-2xl text-fg">
                 {CANDIDATE_PROFILE.monogram}
               </span>
-              <span className="font-mono-metric text-[11px] tracking-[0.14em] text-fg-muted uppercase">
+              <span className="font-mono-metric text-xs tracking-[0.12em] text-fg-muted uppercase">
                 {CANDIDATE_PROFILE.fullName}
               </span>
             </div>
@@ -25,41 +25,53 @@ export function Footer() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-6">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             <a
               href={CANDIDATE_PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono-metric inline-flex items-center gap-1 text-xs tracking-wider text-fg-muted uppercase transition-colors hover:text-accent"
+              className="font-mono-metric group inline-flex min-h-10 items-center gap-1 py-2 text-xs tracking-wider text-fg-muted uppercase transition-colors hover:text-accent"
             >
               <span>GitHub</span>
-              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <ArrowUpRight
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                strokeWidth={1.5}
+              />
             </a>
             <a
               href={CANDIDATE_PROFILE.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono-metric inline-flex items-center gap-1 text-xs tracking-wider text-fg-muted uppercase transition-colors hover:text-accent"
+              className="font-mono-metric group inline-flex min-h-10 items-center gap-1 py-2 text-xs tracking-wider text-fg-muted uppercase transition-colors hover:text-accent"
             >
               <span>LinkedIn</span>
-              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <ArrowUpRight
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                strokeWidth={1.5}
+              />
             </a>
             <a
               href={CANDIDATE_PROFILE.cvPath}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono-metric inline-flex items-center gap-1 text-xs tracking-wider text-fg-muted uppercase transition-colors hover:text-accent"
+              className="font-mono-metric group inline-flex min-h-10 items-center gap-1 py-2 text-xs tracking-wider text-fg-muted uppercase transition-colors hover:text-accent"
             >
               <span>{t.nav.cvPdf}</span>
-              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <ArrowUpRight
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                strokeWidth={1.5}
+              />
             </a>
             <button
               type="button"
               onClick={() => scrollTo(0)}
               aria-label={lang === 'fr' ? 'Retour en haut' : 'Back to top'}
-              className="font-mono-metric inline-flex cursor-pointer items-center gap-1.5 border border-border px-3 py-1.5 text-[11px] tracking-wider text-fg-muted uppercase transition-colors hover:border-fg hover:text-fg"
+              className="editorial-cta-secondary font-mono-metric group inline-flex min-h-10 cursor-pointer items-center gap-1.5 border border-border px-3.5 py-2 text-xs tracking-wider text-fg-muted uppercase hover:border-fg hover:text-fg"
             >
-              <ArrowUp className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <ArrowUp
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5"
+                strokeWidth={1.5}
+              />
               <span>{lang === 'fr' ? 'Haut' : 'Top'}</span>
             </button>
           </div>

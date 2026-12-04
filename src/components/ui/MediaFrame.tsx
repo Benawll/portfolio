@@ -95,15 +95,23 @@ export function MediaFrame({
           />
           <span
             aria-hidden="true"
-            className="font-mono-metric absolute top-3 right-3 inline-flex items-center gap-1.5 border border-border bg-bg/92 px-2.5 py-1 text-[10px] tracking-[0.12em] text-fg uppercase opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+            className="pointer-events-none absolute top-2.5 left-2.5 h-3 w-3 border-t-2 border-l-2 border-accent opacity-0 transition-all duration-300 group-hover:top-3 group-hover:left-3 group-hover:opacity-100"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute right-2.5 bottom-2.5 h-3 w-3 border-r-2 border-b-2 border-accent opacity-0 transition-all duration-300 group-hover:right-3 group-hover:bottom-3 group-hover:opacity-100"
+          />
+          <span
+            aria-hidden="true"
+            className="font-mono-metric absolute top-3 right-3 inline-flex items-center gap-1.5 border border-border bg-bg/95 px-3 py-1.5 text-xs tracking-[0.1em] text-fg uppercase opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
           >
-            <ZoomIn className="h-3 w-3" strokeWidth={1.5} />
+            <ZoomIn className="h-3.5 w-3.5" strokeWidth={1.5} />
             <span>{lang === 'fr' ? 'Agrandir' : 'Zoom'}</span>
           </span>
         </button>
       )}
 
-      <figcaption className="font-mono-metric mt-3 flex items-baseline justify-between gap-4 text-[11px] leading-relaxed text-fg-muted">
+      <figcaption className="font-mono-metric mt-3 flex items-baseline justify-between gap-4 text-xs leading-relaxed text-fg-muted">
         <span>{captionText}</span>
         <span className="shrink-0 uppercase">{indexLabel}</span>
       </figcaption>

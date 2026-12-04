@@ -5,3 +5,7 @@ dist-ssr
 .vercel
 coverage
 .DS_Store
+.agent/
+.agents/
+.jury/
+skills-lock.json

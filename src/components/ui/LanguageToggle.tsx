@@ -10,7 +10,7 @@ export function LanguageToggle() {
     <div
       role="group"
       aria-label="Language selector"
-      className="font-mono-metric inline-flex items-center border border-border p-0.5 text-[11px] tracking-wider uppercase"
+      className="font-mono-metric inline-flex h-9 items-center border border-border p-0.5 text-xs tracking-wider uppercase"
     >
       {LANGUAGES.map((code) => {
         const isActive = lang === code;
@@ -20,8 +20,10 @@ export function LanguageToggle() {
             type="button"
             onClick={() => setLang(code)}
             aria-pressed={isActive}
-            className={`relative cursor-pointer px-2.5 py-1 transition-colors ${
-              isActive ? 'text-bg' : 'text-fg-muted hover:text-fg'
+            className={`relative inline-flex h-full cursor-pointer items-center px-2.5 transition-all duration-200 ${
+              isActive
+                ? 'text-bg hover:opacity-85'
+                : 'text-fg-muted hover:bg-surface hover:text-fg'
             }`}
           >
             {isActive && (
