@@ -7,6 +7,7 @@ export const en: Translations = {
       'Portfolio of Benjamin PEQUIN, Junior CS Engineer (Polytech Nantes · Umeå): Data Engineering, Full-Stack Java/Angular, Python/AWS & Applied AI.',
   },
   nav: {
+    approach: 'Method',
     experience: 'Experience',
     projects: 'Projects',
     skills: 'Skills',
@@ -18,26 +19,71 @@ export const en: Translations = {
   },
   hero: {
     eyebrow:
-      'Junior Software, Data & AI Engineer · Available immediately (Nantes, Paris & France)',
+      'Junior Software, Data & AI Engineer · Available immediately (Western France, Paris Region & Remote France)',
     sectionCounter: 'Polytech Nantes · Umeå University',
     titleLine1: 'Data Engineering,',
     titleLine2: 'Full-Stack &',
     titleLine3: 'Applied AI.',
     subtitle:
-      'Computer Science Engineering graduate from Polytech Nantes (AI Erasmus semester at Umeå University, Sweden), with 4 industry internships: Full-Stack Java/Angular at Sopra Steria and ENGIE Digital, Python/AWS/Data at ENGIE Vianeo, and PHP MVC at Albearson. Seeking a first role (Permanent, Fixed-term, or Freelance) in Data Engineering, Full-Stack / Python development, or Applied AI in Nantes, Paris, or across France.',
+      'Computer Science Engineering graduate from Polytech Nantes (DUT -> M.Eng. track, AI Erasmus semester in English at Umeå University, Sweden), with 14 months in industry across 4 internships: Full-Stack Java/Angular at Sopra Steria and ENGIE Digital, Python/AWS/Data at ENGIE Vianeo, and PHP/MySQL at Albearson. Seeking a first permanent (CDI) or fixed-term (CDD) role in Data Engineering, Full-Stack / Python development, or Applied AI across Western France (Nantes, Brittany), Paris Region & Remote France.',
     ctaExperience: 'View background',
     ctaProjects: 'Explore projects',
     ctaCv: 'Download Resume',
     proofs: {
-      degreeLabel: 'M.Eng. Degree (CTI)',
-      degreeValue: 'Polytech Nantes',
-      experienceLabel: 'Industry experience',
-      experienceValue: '04 internships',
-      toeicLabel: 'Erasmus Sweden · English',
-      toeicValue: 'TOEIC 845',
-      availabilityLabel: 'Permanent · Fixed-term · Freelance',
-      availabilityValue: 'Immediate',
+      experienceTitle: '14 months in industry',
+      experienceDetail: '04 internships (incl. 6-mo capstone)',
+      degreeTitle: 'M.Eng. Degree (CTI)',
+      degreeDetail: 'Polytech Nantes · AI Erasmus Sweden',
+      stackTitle: 'Production & Quality Base',
+      stackDetail: 'Full-Stack, AWS Data, CI/CD & Tests',
+      availabilityTitle: 'CDI · CDD',
+      availabilityDetail: 'Available immediately',
     },
+  },
+  approach: {
+    index: '01',
+    eyebrow: 'Positioning',
+    title: 'Background & Method',
+    col1Title: 'My trajectory',
+    col1Paragraph1:
+      'Trained through hands-on engineering (DUT in Computer Science at IUT de Nantes, M.Eng. degree from Polytech Nantes, and an English-taught AI exchange semester at Umeå University), I completed 14 cumulative months of industry internships. Moving from an autonomous SME build (Albearson) to Agile Scrum/SAFe teams at Sopra Steria, ENGIE Vianeo, and ENGIE Digital grounded me in production culture: business context, maintainable code, access security, and FinOps cost trade-offs.',
+    col1Paragraph2:
+      'What drives me every day: making architectures more reliable, cutting latency or Cloud costs, and shipping verifiable systems as a team.',
+    milestones: [
+      { label: 'DUT Computer Science', meta: 'IUT de Nantes · 2020-2022' },
+      { label: 'Polytech Nantes (CTI)', meta: 'M.Eng. Degree · 2022-2025' },
+      { label: 'AI Erasmus · Umeå', meta: 'English · NLP & AV · TOEIC 845' },
+      { label: '14 months · 04 internships', meta: 'Autonomous SME & Agile Scrum/SAFe' },
+    ],
+    col2Title: 'Dual AI approach: Build & Govern',
+    col2Subtitle:
+      'Unconstrained generative AI introduces technical debt, statistical bias, and security flaws. I work across both sides.',
+    pillars: [
+      {
+        code: '01',
+        title: 'Design & integrate',
+        description:
+          'ML/NLP models (PyTorch, Transformers, LightGBM) and AI architectures (LangGraph, hybrid RAG, semantic cache).',
+      },
+      {
+        code: '02',
+        title: 'Frame before generating',
+        description:
+          'Specs, hexagonal architecture, ADRs, and security best practices defined upfront.',
+      },
+      {
+        code: '03',
+        title: 'Challenge every output',
+        description:
+          'Line-by-line critical review, rejection of black-box code, and scrutiny of flattering metrics.',
+      },
+      {
+        code: '04',
+        title: 'Verify & control costs',
+        description:
+          'Strict typing, automated tests, data contracts, real Docker benchmarks, and FinOps discipline.',
+      },
+    ],
   },
   experience: {
     index: '02',
@@ -54,7 +100,9 @@ export const en: Translations = {
     eyebrow: 'Personal projects',
     title: 'Data, Full-Stack & AI Case Studies',
     subtitle:
-      'Two exploratory personal projects extending my internships (EV telemetry / hexagonal architecture), built with AI coding agent assistance, then executed locally on Docker, measured, and documented with known limitations.',
+      'Two complete technical prototypes built with AI-augmented engineering: scoping, architecture, quality/security constraints, and critical audits of coding agents, executed locally on Docker and documented with their limitations (not deployed to production).',
+    aiAuditLabel: 'Critical Audit: Where I Challenged AI',
+    ciValidationLabel: 'CI & IaC Static Validation',
     viewCaseStudy: 'Read case study',
     viewGithub: 'GitHub',
     moreReposHint: 'Full source code and CI history available on',
@@ -77,7 +125,7 @@ export const en: Translations = {
     eyebrow: 'Skills & Practice Depth',
     title: 'Technical matrix',
     subtitle:
-      'Clear separation between technologies practiced during industry internships and academic coursework, versus stacks explored on AI-assisted personal projects.',
+      'Clear separation between technologies practiced during industry internships and academic coursework, versus stacks implemented on personal projects (architecture, Docker & CI).',
     allFilter: 'All',
     proofLabel: 'Applied on',
     tiers: {
@@ -88,10 +136,10 @@ export const en: Translations = {
           'Technologies applied hands-on during internships (Sopra Steria, ENGIE Vianeo, ENGIE Digital, Albearson) or engineering / AI Erasmus coursework.',
       },
       project: {
-        badge: 'Personal projects (AI)',
-        title: 'Explored on personal projects (AI-assisted)',
+        badge: 'Personal projects (Docker & CI)',
+        title: 'Implemented on personal projects (architecture, Docker & CI)',
         description:
-          'Stacks implemented across PulseLake MLOps and AgentFlow Studio, run locally via Docker and actively studied for deep mastery.',
+          'Documented prototypes executed locally on Docker and validated in CI, outside company production.',
       },
     },
   },
@@ -100,14 +148,16 @@ export const en: Translations = {
     eyebrow: 'Contact & Availability',
     title: 'Available immediately',
     subtitle:
-      'Open to permanent (CDI), fixed-term (CDD), or freelance roles in Data Engineering, Full-Stack Development (Java/Angular, Python), or Applied AI (Nantes, Paris, or across France).',
+      'Open to permanent (CDI) or fixed-term (CDD) roles in Data Engineering, Full-Stack Development (Java/Angular, Python), or Applied AI. Mobility: Western France (Nantes, Brittany), Paris Region & Remote France.',
     copyEmail: 'Copy email',
     emailCopied: 'Email copied',
     sendEmail: 'Send an email',
     downloadCv: 'Download Resume (PDF)',
-    location: 'La Chapelle-sur-Erdre (Nantes) · Open to Nantes, Paris & France',
-    contracts: 'Permanent · Fixed-term · Freelance',
-    footerRights: 'Benjamin PEQUIN | Junior Software, Data & AI Engineer · Nantes · Paris · France.',
+    location:
+      'La Chapelle-sur-Erdre · Western France (Nantes, Brittany), Paris Region & Remote France',
+    contracts: 'CDI · CDD',
+    footerRights:
+      'Benjamin PEQUIN | Junior Software, Data & AI Engineer · Western France, Paris Region & Remote France.',
   },
   notFound: {
     code: '404',

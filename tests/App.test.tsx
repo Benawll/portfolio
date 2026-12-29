@@ -77,6 +77,19 @@ function renderAt(path: string) {
   return render(<App />);
 }
 
+const BLACKLIST = [
+  /freelance/i,
+  /sunderbloom/i,
+  /token optimizer/i,
+  /awll disk utility/i,
+  /\bmvvm\b/i,
+  /F1 0\.9995/i,
+  /ROC-AUC 1\.0/i,
+  /16 892 evt\/s/i,
+  /P95 4\.68 ms/i,
+  /solutions IA industrialisées/i,
+];
+
 describe('Portfolio App', () => {
   it('renders the Home page in French by default with all main sections', async () => {
     renderAt('/');
@@ -89,19 +102,51 @@ describe('Portfolio App', () => {
     ).toBeInTheDocument();
 
     expect(document.documentElement.lang).toBe('fr');
+    expect(screen.getByText(/Parcours & Méthode/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/14 mois en entreprise/i).length).toBeGreaterThanOrEqual(2);
+    expect(screen.getByText(/Socle Prod & Qualité/i)).toBeInTheDocument();
     expect(
       screen.getByText(/Expériences & Formation/i),
     ).toBeInTheDocument();
     expect(
+      screen.getByText(/Développeur Full-Stack PHP \/ MySQL/i),
+    ).toBeInTheDocument();
+    expect(
       screen.getByText(/Études de cas Data, Full-Stack & IA/i),
     ).toBeInTheDocument();
+    expect(
+      screen.getAllByText(/Audit critique : où j'ai challengé l'IA/i).length,
+    ).toBe(PROJECTS.length);
     expect(screen.getByText(/Matrice technique/i)).toBeInTheDocument();
     expect(
-      screen.getByText(/Socle pratiqué en entreprise & formation/i),
+      screen.getByRole('heading', {
+        name: /Socle pratiqué en entreprise & formation/i,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        name: /Mis en œuvre sur projets personnels/i,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        name: /Bonnes pratiques sécurité/i,
+      }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: /Disponible immédiatement/i }),
     ).toBeInTheDocument();
+
+    const cvLinks = screen.getAllByRole('link', { name: /CV PDF|Télécharger le CV/i });
+    expect(cvLinks.length).toBeGreaterThanOrEqual(3);
+    for (const link of cvLinks) {
+      expect(link.getAttribute('href')).toContain('/cv/Benjamin-Pequin-CV.pdf');
+    }
+
+    const bodyText = document.body.textContent ?? '';
+    for (const pattern of BLACKLIST) {
+      expect(bodyText).not.toMatch(pattern);
+    }
   });
 
   it('toggles language between FR and EN and updates UI copy', async () => {
@@ -125,7 +170,36 @@ describe('Portfolio App', () => {
         name: /Data Engineering/i,
       }),
     ).toBeInTheDocument();
+    expect(screen.getByText(/Background & Method/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/14 months in industry/i).length).toBeGreaterThanOrEqual(2);
+    expect(
+      screen.getByText(/PHP \/ MySQL Full-Stack Developer/i),
+    ).toBeInTheDocument();
+    expect(
+      screen.getAllByText(/Critical Audit: Where I Challenged AI/i).length,
+    ).toBe(PROJECTS.length);
     expect(screen.getByText(/Technical matrix/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        name: /Implemented on personal projects/i,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        name: /Security best practices/i,
+      }),
+    ).toBeInTheDocument();
+
+    const enCvLinks = screen.getAllByRole('link', { name: /Resume PDF|Download Resume/i });
+    expect(enCvLinks.length).toBeGreaterThanOrEqual(3);
+    for (const link of enCvLinks) {
+      expect(link.getAttribute('href')).toContain('/cv/Benjamin-Pequin-CV.pdf');
+    }
+
+    const enBodyText = document.body.textContent ?? '';
+    for (const pattern of BLACKLIST) {
+      expect(enBodyText).not.toMatch(pattern);
+    }
 
     const frButton = screen.getByRole('button', { name: 'FR' });
     await user.click(frButton);
@@ -215,7 +289,23 @@ describe('Portfolio App', () => {
           name: new RegExp(name, 'i'),
         }),
       ).toBeInTheDocument();
+      expect(
+        screen.getByText(/Audit critique : où j'ai challengé l'IA/i),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByText(
+          /Architecture, cadrage technique, tests\/sécurité & audit critique de workflows IA/i,
+        ),
+      ).toBeInTheDocument();
       expect(screen.getByText(/Indicateurs mesurés/i)).toBeInTheDocument();
+      if (slug === 'pulselake-mlops') {
+        expect(
+          screen.getByText(/13\/13 Pytest · 0 erreur Ruff/i),
+        ).toBeInTheDocument();
+        expect(
+          screen.getByText(/kubeconform -strict 4\/4 valides/i),
+        ).toBeInTheDocument();
+      }
       expect(
         screen.getByRole('heading', { name: /Mon rôle & méthodologie/i }),
       ).toBeInTheDocument();

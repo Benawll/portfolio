@@ -94,14 +94,45 @@ async function runDesktopCheck() {
       `Expected initial desktop theme to be 'light', got '${initialTheme}'`,
     );
 
-    // Verify Experience section appears BEFORE Projects section
+    // Verify section ordering: #approach -> #experience -> #projects
     const sectionOrderOk = await page.evaluate(() => {
+      const approach = document.getElementById('approach');
       const exp = document.getElementById('experience');
       const proj = document.getElementById('projects');
-      if (!exp || !proj) return false;
-      return exp.getBoundingClientRect().top < proj.getBoundingClientRect().top;
+      if (!approach || !exp || !proj) return false;
+      const aTop = approach.getBoundingClientRect().top;
+      const eTop = exp.getBoundingClientRect().top;
+      const pTop = proj.getBoundingClientRect().top;
+      return aTop < eTop && eTop < pTop;
     });
-    assert(sectionOrderOk, 'Expected #experience to appear before #projects');
+    assert(
+      sectionOrderOk,
+      'Expected #approach before #experience and #experience before #projects',
+    );
+
+    // Verify no Freelance wording and new positioning renders in FR & EN
+    const frText = await page.evaluate(() => document.body.innerText);
+    assert(!/freelance/i.test(frText), 'Found forbidden "Freelance" in FR DOM');
+    assert(
+      frText.includes('14 mois en entreprise'),
+      'Missing KPI "14 mois en entreprise" in FR',
+    );
+    assert(
+      frText.includes('Parcours & Méthode'),
+      'Missing section "Parcours & Méthode" in FR',
+    );
+
+    // Quick EN check
+    await page.getByRole('button', { name: 'EN', exact: true }).click();
+    await page.waitForTimeout(150);
+    const enText = await page.evaluate(() => document.body.innerText);
+    assert(!/freelance/i.test(enText), 'Found forbidden "Freelance" in EN DOM');
+    assert(
+      enText.includes('Background & Method'),
+      'Missing section "Background & Method" in EN',
+    );
+    await page.getByRole('button', { name: 'FR', exact: true }).click();
+    await page.waitForTimeout(150);
 
     // Scroll to #projects and verify theme stays stable (no jarring scroll flash)
     await page.evaluate(() => {

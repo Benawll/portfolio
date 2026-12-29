@@ -129,8 +129,8 @@ export const WORK_EXPERIENCES: WorkExperience[] = [
     company: 'Albearson',
     location: { fr: 'Sucé-sur-Erdre (Nantes), France', en: 'Sucé-sur-Erdre (Nantes), France' },
     role: {
-      fr: 'Développeur Web PHP Full-Stack',
-      en: 'PHP Full-Stack Web Developer',
+      fr: 'Développeur Full-Stack PHP / MySQL',
+      en: 'PHP / MySQL Full-Stack Developer',
     },
     contractType: {
       fr: 'Stage · 2 mois',

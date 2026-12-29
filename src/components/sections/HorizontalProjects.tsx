@@ -89,6 +89,16 @@ function ProjectShowcaseCard({
                 </li>
               ))}
             </ul>
+
+            {/* Critical AI audit callout */}
+            <div className="mt-5 border-l-2 border-accent bg-bg/70 px-4 py-3">
+              <p className="font-mono-metric text-xs font-medium tracking-[0.06em] text-accent uppercase">
+                {t.projects.aiAuditLabel}
+              </p>
+              <p className="mt-1.5 text-xs leading-relaxed text-fg-muted sm:text-[13px]">
+                {pick(project.aiAudit.cardSummary)}
+              </p>
+            </div>
           </div>
 
           {/* Actions — tactile directional curtain sweep */}

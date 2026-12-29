@@ -159,7 +159,7 @@ export function SkillsMatrix() {
                   <AnimatePresence mode="popLayout">
                     {items.map((skill) => (
                       <motion.article
-                        key={skill.name}
+                        key={skill.name.fr}
                         layout
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -180,7 +180,7 @@ export function SkillsMatrix() {
                             {categoryLabelMap.get(skill.category)}
                           </span>
                           <h4 className="mt-2 text-base font-medium leading-snug text-fg">
-                            {skill.name}
+                            {pick(skill.name)}
                           </h4>
                         </div>
 

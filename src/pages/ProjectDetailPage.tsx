@@ -184,8 +184,26 @@ export function ProjectDetailPage() {
               </div>
             </div>
 
+            {/* Critical AI Audit callout */}
+            <div className="mt-10 border-y border-r border-l-2 border-y-border border-r-border border-l-accent bg-surface/50 p-5 sm:p-6">
+              <p className="font-mono-metric text-xs font-medium tracking-[0.1em] text-accent uppercase">
+                {t.projects.aiAuditLabel}
+              </p>
+              <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-fg">
+                {project.aiAudit.points.map((point) => (
+                  <li key={point.fr} className="flex gap-3">
+                    <span
+                      className="mt-2.5 h-px w-3 shrink-0 bg-accent"
+                      aria-hidden="true"
+                    />
+                    <span>{renderInlineCode(pick(point))}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             {/* Technical stack tags */}
-            <div className="mt-10 border-t border-border pt-6">
+            <div className="mt-8 border-t border-border pt-6">
               <p className="font-mono-metric mb-3 text-xs tracking-[0.12em] text-fg-muted uppercase">
                 {t.projects.sections.stack}
               </p>
@@ -244,6 +262,17 @@ export function ProjectDetailPage() {
                 </div>
               ))}
             </dl>
+
+            {project.ciValidation && (
+              <div className="mt-4 flex flex-col gap-1.5 border border-border bg-bg px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+                <span className="font-mono-metric text-xs tracking-[0.08em] text-accent-tech uppercase">
+                  {t.projects.ciValidationLabel}
+                </span>
+                <span className="font-mono-metric text-xs font-medium text-fg">
+                  {pick(project.ciValidation)}
+                </span>
+              </div>
+            )}
           </div>
         </section>
 

@@ -18,6 +18,11 @@ export interface EngineeringDecision {
   description: LocalizedText;
 }
 
+export interface AiAudit {
+  cardSummary: LocalizedText;
+  points: LocalizedText[];
+}
+
 export interface Project {
   id: string;
   slug: string;
@@ -30,6 +35,8 @@ export interface Project {
   summary: LocalizedText;
   role: LocalizedText;
   methodology: LocalizedText;
+  aiAudit: AiAudit;
+  ciValidation?: LocalizedText;
   highlightMetrics: ProjectMetric[];
   allMetrics: ProjectMetric[];
   media: ProjectMedia[];
@@ -61,12 +68,32 @@ export const PROJECTS: Project[] = [
       en: 'Personal project extending my ENGIE Vianeo internship (EV mobility, €0 budget): 100,000 synthetic events ingested into Redpanda, Bronze/Silver/Quarantine/Gold layers in PySpark, dbt analytics models tested on DuckDB, chronological t → t+1 fault prediction tracked in MLflow, FastAPI scoring API, and Evidently AI drift monitoring.',
     },
     role: {
-      fr: 'Cadrage, architecture cible, validation locale Docker & audit critique (implémentation assistée par agents IA)',
-      en: 'Scoping, target architecture, local Docker verification & critical audit (AI-agent-assisted implementation)',
+      fr: 'Architecture, cadrage technique, tests/sécurité & audit critique de workflows IA',
+      en: 'Architecture, technical scoping, testing/security & critical audit of AI workflows',
     },
     methodology: {
       fr: "J'ai défini le cas d'usage métier (en écho à mon stage chez ENGIE Vianeo), le schéma Medallion, les règles de quarantaine et les critères de validation CI. L'implémentation a été accélérée à l'aide d'agents de développement IA (Antigravity), suivie d'une reprise critique : correction d'un biais initial de séparabilité ML (passage d'une classification instantanée à une prédiction chronologique `t → t+1` avec bruit), exécution réelle de la stack Docker (Redpanda, MinIO, MLflow, Prometheus) et vérification complète des tests.",
       en: 'I defined the domain use case (echoing my ENGIE Vianeo internship), Medallion layout, quarantine rules, and CI quality gates. Implementation was accelerated using AI coding agents (Antigravity), followed by a critical review pass: fixing an initial ML separability bias (moving from instantaneous classification to noisy chronological `t → t+1` prediction), running the full local Docker stack (Redpanda, MinIO, MLflow, Prometheus), and verifying all automated tests.',
+    },
+    aiAudit: {
+      cardSummary: {
+        fr: "Rejet d'un F1 artificiel (~0.999) dû à une fuite temporelle → prédiction chronologique t → t+1 (F1 0.7193, ROC-AUC 0.884) et remplacement des UDF Python par des expressions PySpark natives.",
+        en: 'Rejected an artificial ~0.999 F1 caused by temporal leakage → switched to chronological t → t+1 prediction (F1 0.7193, ROC-AUC 0.884) and replaced Python UDFs with native PySpark expressions.',
+      },
+      points: [
+        {
+          fr: "Fuite temporelle détectée et corrigée : la première version prédisait `connector_status == 'FAULT'` sur la même ligne (F1 artificiel ~0.999). Reprise vers une prédiction chronologique `t → t+1` (`next_event_fault`) sur split 80/20 (F1 `0.7193`, ROC-AUC `0.884`, PR-AUC `0.612`).",
+          en: 'Temporal leakage detected and fixed: the initial draft predicted `connector_status == "FAULT"` on the same row (~0.999 artificial F1). Reworked into chronological `t → t+1` prediction (`next_event_fault`) with an 80/20 split (F1 `0.7193`, ROC-AUC `0.884`, PR-AUC `0.612`).',
+        },
+        {
+          fr: "Exécution distribuée propre : remplacement d'UDF Python coûteuses par des expressions PySpark natives `F.col(...)` miroir du contrat Pandera, isolant les 4 887 anomalies (4.89%) sans collecte driver.",
+          en: 'Clean Spark execution: replaced slow Python UDFs with native PySpark `F.col(...)` expressions mirroring the Pandera contract, routing all 4,887 anomalies (4.89%) without driver collection.',
+        },
+      ],
+    },
+    ciValidation: {
+      fr: '13/13 Pytest · 0 erreur Ruff · terraform validate OK · kubeconform -strict 4/4 valides (validation statique CI)',
+      en: '13/13 Pytest · 0 Ruff errors · terraform validate OK · kubeconform -strict 4/4 valid (static CI validation)',
     },
     highlightMetrics: [
       {
@@ -266,12 +293,32 @@ export const PROJECTS: Project[] = [
       en: 'Personal project applying the Hexagonal Architecture practiced in Java/Angular at Sopra Steria and ENGIE Digital to Python/React: 3-node LangGraph workflow, PostgreSQL Hybrid RAG (`pgvector` + `tsvector` fused via RRF `k=60`), Redis semantic cache benchmarked against a real LLM (Gemini Free Tier), idempotent webhooks with DLQ, and Prometheus/Grafana monitoring.',
     },
     role: {
-      fr: 'Cadrage, architecture hexagonale, exécution Docker live & analyse critique (implémentation assistée par agents IA)',
-      en: 'Scoping, hexagonal architecture, live Docker benchmarking & critical review (AI-agent-assisted implementation)',
+      fr: 'Architecture, cadrage technique, tests/sécurité & audit critique de workflows IA',
+      en: 'Architecture, technical scoping, testing/security & critical audit of AI workflows',
     },
     methodology: {
       fr: "J'ai défini le périmètre MVP, le découpage hexagonal (`domain/`, `application/`, `adapters/`), les 3 ADR et les critères de tests. L'implémentation a été accélérée par des agents IA (Antigravity), puis j'ai repris l'évaluation pour séparer strictement le smoke-test CI mocké d'un vrai benchmark Docker (PostgreSQL/`pgvector`, Redis 7 et Gemini Free Tier réel) et documenter honnêtement les limites du prototype.",
       en: 'I defined the MVP scope, hexagonal layering (`domain/`, `application/`, `adapters/`), 3 ADRs, and test gates. Implementation was accelerated with AI coding agents (Antigravity), then I reworked evaluation to strictly separate the mocked CI smoke-test from a live Docker benchmark (PostgreSQL/`pgvector`, Redis 7, and real Gemini Free Tier) and document concrete prototype limitations.',
+    },
+    aiAudit: {
+      cardSummary: {
+        fr: 'Ports hexagonaux stricts (zéro couplage SDK), séparation nette entre CI mockée et benchmark live Gemini sous Docker (1.60 s → 47.7 ms via Redis) et garde-fou citations structurel.',
+        en: 'Strict hexagonal ports (zero SDK coupling), clean split between mocked CI and live Docker Gemini benchmark (1.60 s → 47.7 ms via Redis), and structural citation guardrail.',
+      },
+      points: [
+        {
+          fr: 'Ports hexagonaux stricts : isolation du domaine derrière `LLMPort`, `DocumentStorePort` et `SemanticCachePort` pour refuser tout couplage direct aux SDK LLM générés.',
+          en: 'Strict hexagonal ports: isolated domain logic behind `LLMPort`, `DocumentStorePort`, and `SemanticCachePort` to prevent direct coupling to generated LLM SDK calls.',
+        },
+        {
+          fr: 'CI mockée vs benchmark live Docker : séparation explicite empêchant de confondre latence mockée et latence réelle ; mesures live Gemini Free Tier (`1.60 s` → `47.7 ms` P50 avec cache sémantique Redis).',
+          en: 'Mocked CI vs live Docker benchmark: explicit boundary preventing mock latency from being reported as LLM latency; live Gemini Free Tier run (`1.60 s` → `47.7 ms` P50 via Redis semantic cache).',
+        },
+        {
+          fr: 'Citations structurelles & limites explicites : garde-fou `CitationRequiredError` imposé dans le domaine, en documentant honnêtement l’absence d’évaluation sémantique RAGAS / LLM-as-a-judge et le statut prototype local.',
+          en: 'Structural citations & explicit limits: domain-enforced `CitationRequiredError` guardrail, honestly documenting the lack of semantic RAGAS / LLM-as-a-judge scoring and local prototype status.',
+        },
+      ],
     },
     highlightMetrics: [
       {

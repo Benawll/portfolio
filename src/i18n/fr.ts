@@ -5,6 +5,7 @@ export const fr = {
       'Portfolio de Benjamin PEQUIN, ingénieur informatique junior (Polytech Nantes · Umeå) : Data Engineering, Full-Stack Java/Angular, Python/AWS & IA.',
   },
   nav: {
+    approach: 'Méthode',
     experience: 'Parcours',
     projects: 'Projets',
     skills: 'Compétences',
@@ -16,26 +17,71 @@ export const fr = {
   },
   hero: {
     eyebrow:
-      'Ingénieur informatique junior · Disponible immédiatement (Nantes, Paris & France)',
+      'Ingénieur informatique junior · Disponible immédiatement (Grand Ouest, Île-de-France & télétravail France)',
     sectionCounter: 'Polytech Nantes · Umeå University',
     titleLine1: 'Ingénierie Data,',
     titleLine2: 'Full-Stack &',
     titleLine3: 'IA appliquée.',
     subtitle:
-      "Diplômé ingénieur informatique de Polytech Nantes (semestre Erasmus IA à l'Université d'Umeå, Suède), avec 4 stages en entreprise : Full-Stack Java/Angular chez Sopra Steria et ENGIE Digital, Python/AWS/Data chez ENGIE Vianeo et PHP MVC chez Albearson. Je recherche un premier poste (CDI, CDD ou freelance) en Data Engineering, développement Full-Stack / Python ou IA appliquée à Nantes, Paris ou ailleurs en France.",
+      "Diplômé ingénieur informatique de Polytech Nantes (parcours DUT -> Ingénieur, semestre Erasmus IA en anglais à l'Université d'Umeå, Suède), avec 14 mois en entreprise (4 stages) : Full-Stack Java/Angular chez Sopra Steria et ENGIE Digital, Python/AWS/Data chez ENGIE Vianeo et PHP/MySQL chez Albearson. Je recherche un premier poste (CDI ou CDD) en Data Engineering, développement Full-Stack / Python ou IA appliquée : Grand Ouest (Nantes, Vannes, Rennes, Angers), Île-de-France & télétravail France.",
     ctaExperience: 'Voir le parcours',
     ctaProjects: 'Explorer les projets',
     ctaCv: 'Télécharger le CV',
     proofs: {
-      degreeLabel: 'Diplôme CTI (Bac+5)',
-      degreeValue: 'Polytech Nantes',
-      experienceLabel: 'Expériences en entreprise',
-      experienceValue: '04 stages',
-      toeicLabel: 'Erasmus Suède · Anglais',
-      toeicValue: 'TOEIC 845',
-      availabilityLabel: 'CDI · CDD · Freelance',
-      availabilityValue: 'Immédiate',
+      experienceTitle: '14 mois en entreprise',
+      experienceDetail: '04 stages (dont PFE 6 mois)',
+      degreeTitle: 'Ingénieur CTI (Bac+5)',
+      degreeDetail: 'Polytech Nantes · Erasmus IA Suède',
+      stackTitle: 'Socle Prod & Qualité',
+      stackDetail: 'Full-Stack, Data AWS, CI/CD & Tests',
+      availabilityTitle: 'CDI · CDD',
+      availabilityDetail: 'Disponible immédiatement',
     },
+  },
+  approach: {
+    index: '01',
+    eyebrow: 'Positionnement',
+    title: 'Parcours & Méthode',
+    col1Title: 'Mon fil conducteur',
+    col1Paragraph1:
+      "Formé par la pratique (DUT Informatique à l'IUT de Nantes, diplôme d'ingénieur Polytech Nantes, puis semestre IA en anglais à Umeå University), j'ai cumulé 14 mois de stages en entreprise. Passer d'un projet en autonomie en PME (Albearson) aux équipes Agile Scrum/SAFe de Sopra Steria, ENGIE Vianeo et ENGIE Digital m'a ancré dans la culture production : compréhension métier, code maintenable, sécurité des accès et arbitrage des coûts FinOps.",
+    col1Paragraph2:
+      "Ce qui me motive au quotidien : fiabiliser une architecture, réduire une latence ou un coût Cloud, et livrer en équipe des systèmes vérifiables.",
+    milestones: [
+      { label: 'DUT Informatique', meta: 'IUT de Nantes · 2020-2022' },
+      { label: 'Polytech Nantes (CTI)', meta: 'Ingénieur Bac+5 · 2022-2025' },
+      { label: 'Erasmus IA · Umeå', meta: 'Anglais · NLP & AV · TOEIC 845' },
+      { label: '14 mois · 04 stages', meta: 'PME autonome & Agile Scrum/SAFe' },
+    ],
+    col2Title: 'Double approche IA : Concevoir & Cadrer',
+    col2Subtitle:
+      "Une IA générative non cadrée produit de la dette technique, des biais statistiques et des failles de sécurité. J'interviens sur les deux versants.",
+    pillars: [
+      {
+        code: '01',
+        title: 'Concevoir & intégrer',
+        description:
+          'Modèles ML/NLP (PyTorch, Transformers, LightGBM) et architectures IA (LangGraph, RAG hybride, cache sémantique).',
+      },
+      {
+        code: '02',
+        title: 'Cadrer avant de générer',
+        description:
+          'Specs, architecture hexagonale, ADR et bonnes pratiques sécurité définis en amont.',
+      },
+      {
+        code: '03',
+        title: 'Challenger les sorties',
+        description:
+          'Revue critique ligne à ligne, refus du code boîte noire et chasse aux métriques flatteuses.',
+      },
+      {
+        code: '04',
+        title: 'Vérifier & maîtriser les coûts',
+        description:
+          'Typage strict, tests automatisés, contrats de données, benchmarks Docker réels et FinOps.',
+      },
+    ],
   },
   experience: {
     index: '02',
@@ -52,7 +98,9 @@ export const fr = {
     eyebrow: 'Projets personnels',
     title: 'Études de cas Data, Full-Stack & IA',
     subtitle:
-      "Deux projets personnels exploratoires prolongeant mes stages (télémétrie VE / architecture hexagonale), développés avec assistance d'agents IA puis exécutés sur Docker, mesurés et documentés avec leurs limites.",
+      "Deux prototypes techniques complets menés en mode ingénierie augmentée par l'IA : cadrage, architecture, contraintes qualité/sécurité et audit critique des agents de code, exécutés localement sous Docker et documentés avec leurs limites (non déployés en production).",
+    aiAuditLabel: "Audit critique : où j'ai challengé l'IA",
+    ciValidationLabel: 'Validation statique CI & IaC',
     viewCaseStudy: "Lire l'étude de cas",
     viewGithub: 'GitHub',
     moreReposHint: 'Code source complet et historique CI disponibles sur',
@@ -75,7 +123,7 @@ export const fr = {
     eyebrow: 'Compétences & Niveau de pratique',
     title: 'Matrice technique',
     subtitle:
-      'Distinction explicite entre le socle pratiqué en entreprise et en formation, et les technologies explorées sur projets personnels assistés par IA.',
+      'Distinction explicite entre le socle pratiqué en entreprise et en formation, et les stacks mises en œuvre sur projets personnels (architecture, Docker & CI).',
     allFilter: 'Tous',
     proofLabel: 'Appliqué sur',
     tiers: {
@@ -86,10 +134,10 @@ export const fr = {
           'Technologies utilisées concrètement en stage (Sopra Steria, ENGIE Vianeo, ENGIE Digital, Albearson) ou en cursus ingénieur / Erasmus IA.',
       },
       project: {
-        badge: 'Projets personnels (IA)',
-        title: 'Exploré sur projets personnels (assistés par IA)',
+        badge: 'Projets personnels (Docker & CI)',
+        title: 'Mis en œuvre sur projets personnels (architecture, Docker & CI)',
         description:
-          "Stacks mises en œuvre sur PulseLake MLOps et AgentFlow Studio, exécutées localement sous Docker et en cours d'approfondissement continu.",
+          'Prototypes documentés exécutés localement sous Docker et validés en CI, hors production entreprise.',
       },
     },
   },
@@ -98,14 +146,16 @@ export const fr = {
     eyebrow: 'Contact & Disponibilité',
     title: 'Disponible immédiatement',
     subtitle:
-      'Ouvert aux opportunités CDI, CDD ou missions freelance en Data Engineering, Développement Full-Stack (Java/Angular, Python) ou IA Appliquée (Nantes, Paris et mobilité France).',
+      'Ouvert aux opportunités CDI ou CDD en Data Engineering, Développement Full-Stack (Java/Angular, Python) ou IA Appliquée. Mobilité : Grand Ouest (Nantes, Vannes, Rennes, Angers), Île-de-France & télétravail France.',
     copyEmail: "Copier l'email",
     emailCopied: 'Email copié',
     sendEmail: 'Envoyer un email',
     downloadCv: 'Télécharger le CV (PDF)',
-    location: 'La Chapelle-sur-Erdre (Nantes) · Mobilité Nantes, Paris & France',
-    contracts: 'CDI · CDD · Freelance',
-    footerRights: 'Benjamin PEQUIN | Ingénieur Informatique Junior · Nantes · Paris · Mobilité France.',
+    location:
+      'La Chapelle-sur-Erdre · Grand Ouest (Nantes, Vannes, Rennes, Angers), Île-de-France & télétravail France',
+    contracts: 'CDI · CDD',
+    footerRights:
+      'Benjamin PEQUIN | Ingénieur Informatique Junior · Grand Ouest, Île-de-France & télétravail France.',
   },
   notFound: {
     code: '404',

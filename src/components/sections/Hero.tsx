@@ -10,23 +10,23 @@ export function Hero() {
 
   const proofs = [
     {
-      label: t.hero.proofs.degreeLabel,
-      value: t.hero.proofs.degreeValue,
+      title: t.hero.proofs.experienceTitle,
+      detail: t.hero.proofs.experienceDetail,
       highlight: false,
     },
     {
-      label: t.hero.proofs.experienceLabel,
-      value: t.hero.proofs.experienceValue,
+      title: t.hero.proofs.degreeTitle,
+      detail: t.hero.proofs.degreeDetail,
       highlight: false,
     },
     {
-      label: t.hero.proofs.toeicLabel,
-      value: t.hero.proofs.toeicValue,
+      title: t.hero.proofs.stackTitle,
+      detail: t.hero.proofs.stackDetail,
       highlight: false,
     },
     {
-      label: t.hero.proofs.availabilityLabel,
-      value: t.hero.proofs.availabilityValue,
+      title: t.hero.proofs.availabilityTitle,
+      detail: t.hero.proofs.availabilityDetail,
       highlight: true,
     },
   ];
@@ -139,21 +139,21 @@ export function Hero() {
         </div>
 
         {/* Bottom factual proofs bar (Swiss hairline grid) */}
-        <dl className="grid grid-cols-2 gap-y-6 border-t border-border pt-6 lg:grid-cols-4 lg:gap-x-8">
+        <dl className="grid grid-cols-1 gap-y-5 border-t border-border pt-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-x-6">
           {proofs.map((item) => (
             <div
-              key={item.label}
+              key={item.title}
               className="flex flex-col gap-1 pr-4 lg:border-r lg:border-border lg:last:border-r-0"
             >
-              <dt className="font-mono-metric text-xs tracking-[0.06em] text-fg-muted">
-                {item.label}
-              </dt>
-              <dd
-                className={`font-mono-metric text-xl font-medium tracking-tight md:text-2xl ${
+              <dt
+                className={`order-1 font-mono-metric text-base font-medium tracking-tight sm:text-lg ${
                   item.highlight ? 'text-accent-tech' : 'text-fg'
                 }`}
               >
-                {item.value}
+                {item.title}
+              </dt>
+              <dd className="order-2 font-mono-metric text-xs leading-snug text-fg-muted">
+                {item.detail}
               </dd>
             </div>
           ))}

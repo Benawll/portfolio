@@ -8,7 +8,7 @@ import { LanguageToggle } from '../ui/LanguageToggle';
 import { ThemeToggle } from '../ui/ThemeToggle';
 import { useSmoothScroll } from './SmoothScrollProvider';
 
-const SECTION_IDS = ['experience', 'projects', 'skills', 'contact'] as const;
+const SECTION_IDS = ['approach', 'experience', 'projects', 'skills', 'contact'] as const;
 
 export function Navbar() {
   const { t } = useLanguage();
@@ -63,6 +63,7 @@ export function Navbar() {
   }, [pathname]);
 
   const navItems = [
+    { id: 'approach', href: '#approach', label: t.nav.approach },
     { id: 'experience', href: '#experience', label: t.nav.experience },
     { id: 'projects', href: '#projects', label: t.nav.projects },
     { id: 'skills', href: '#skills', label: t.nav.skills },
