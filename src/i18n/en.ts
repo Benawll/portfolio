@@ -25,7 +25,7 @@ export const en: Translations = {
     titleLine2: 'Full-Stack &',
     titleLine3: 'Applied AI.',
     subtitle:
-      'Computer Science Engineering graduate from Polytech Nantes (DUT -> M.Eng. track, AI Erasmus semester in English at Umeå University, Sweden), with 14 months in industry across 4 internships: Full-Stack Java/Angular at Sopra Steria and ENGIE Digital, Python/AWS/Data at ENGIE Vianeo, and PHP/MySQL at Albearson. Seeking a first permanent (CDI) or fixed-term (CDD) role in Data Engineering, Full-Stack / Python development, or Applied AI across Western France (Nantes, Brittany), Paris Region & Remote France.',
+      'Computer Science Engineering graduate from Polytech Nantes (DUT -> M.Eng. track, AI Erasmus semester in English at Umeå University, Sweden), with 14 months in industry across 4 internships: Full-Stack Java/Angular at Sopra Steria and ENGIE Digital, Python/AWS/Data at ENGIE Vianeo, and PHP/MySQL at Albearson. Seeking a first permanent (CDI) or fixed-term (CDD) role in Data Engineering, Full-Stack / Python development, or Applied AI across Western France, Paris Region & Remote France.',
     ctaExperience: 'View background',
     ctaProjects: 'Explore projects',
     ctaCv: 'Download Resume',
@@ -148,13 +148,13 @@ export const en: Translations = {
     eyebrow: 'Contact & Availability',
     title: 'Available immediately',
     subtitle:
-      'Open to permanent (CDI) or fixed-term (CDD) roles in Data Engineering, Full-Stack Development (Java/Angular, Python), or Applied AI. Mobility: Western France (Nantes, Brittany), Paris Region & Remote France.',
+      'Open to permanent (CDI) or fixed-term (CDD) roles in Data Engineering, Full-Stack Development (Java/Angular, Python), or Applied AI. Mobility: Western France, Paris Region & Remote France.',
     copyEmail: 'Copy email',
     emailCopied: 'Email copied',
     sendEmail: 'Send an email',
     downloadCv: 'Download Resume (PDF)',
     location:
-      'La Chapelle-sur-Erdre · Western France (Nantes, Brittany), Paris Region & Remote France',
+      'La Chapelle-sur-Erdre (44) · Mobility: Western France, Paris Region & Remote France',
     contracts: 'CDI · CDD',
     footerRights:
       'Benjamin PEQUIN | Junior Software, Data & AI Engineer · Western France, Paris Region & Remote France.',

@@ -23,7 +23,7 @@ export const fr = {
     titleLine2: 'Full-Stack &',
     titleLine3: 'IA appliquée.',
     subtitle:
-      "Diplômé ingénieur informatique de Polytech Nantes (parcours DUT -> Ingénieur, semestre Erasmus IA en anglais à l'Université d'Umeå, Suède), avec 14 mois en entreprise (4 stages) : Full-Stack Java/Angular chez Sopra Steria et ENGIE Digital, Python/AWS/Data chez ENGIE Vianeo et PHP/MySQL chez Albearson. Je recherche un premier poste (CDI ou CDD) en Data Engineering, développement Full-Stack / Python ou IA appliquée : Grand Ouest (Nantes, Vannes, Rennes, Angers), Île-de-France & télétravail France.",
+      "Diplômé ingénieur informatique de Polytech Nantes (parcours DUT -> Ingénieur, semestre Erasmus IA en anglais à l'Université d'Umeå, Suède), avec 14 mois en entreprise (4 stages) : Full-Stack Java/Angular chez Sopra Steria et ENGIE Digital, Python/AWS/Data chez ENGIE Vianeo et PHP/MySQL chez Albearson. Je recherche un premier poste (CDI ou CDD) en Data Engineering, développement Full-Stack / Python ou IA appliquée : Grand Ouest, Île-de-France & télétravail France.",
     ctaExperience: 'Voir le parcours',
     ctaProjects: 'Explorer les projets',
     ctaCv: 'Télécharger le CV',
@@ -146,13 +146,13 @@ export const fr = {
     eyebrow: 'Contact & Disponibilité',
     title: 'Disponible immédiatement',
     subtitle:
-      'Ouvert aux opportunités CDI ou CDD en Data Engineering, Développement Full-Stack (Java/Angular, Python) ou IA Appliquée. Mobilité : Grand Ouest (Nantes, Vannes, Rennes, Angers), Île-de-France & télétravail France.',
+      'Ouvert aux opportunités CDI ou CDD en Data Engineering, Développement Full-Stack (Java/Angular, Python) ou IA Appliquée. Mobilité : Grand Ouest, Île-de-France & télétravail France.',
     copyEmail: "Copier l'email",
     emailCopied: 'Email copié',
     sendEmail: 'Envoyer un email',
     downloadCv: 'Télécharger le CV (PDF)',
     location:
-      'La Chapelle-sur-Erdre · Grand Ouest (Nantes, Vannes, Rennes, Angers), Île-de-France & télétravail France',
+      'La Chapelle-sur-Erdre (44) · Mobilité : Grand Ouest, Île-de-France & Télétravail France',
     contracts: 'CDI · CDD',
     footerRights:
       'Benjamin PEQUIN | Ingénieur Informatique Junior · Grand Ouest, Île-de-France & télétravail France.',

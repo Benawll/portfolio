@@ -1,7 +1,7 @@
 # Benjamin PEQUIN
 
 **Ingénieur Informatique Junior | Full-Stack (Java/Angular, Python), Data \& IA Appliquée**
-La Chapelle-sur-Erdre (Grand Ouest : Nantes, Vannes, Rennes, Angers · Île-de-France · Télétravail France)
+La Chapelle-sur-Erdre (44) · Mobilité : Grand Ouest, Île-de-France \& Télétravail France
 pequinb@gmail.com · 07 67 98 88 51 · Dispo immédiate (CDI, CDD) · [LinkedIn](https://www.linkedin.com/in/benjamin-p%C3%A9quin) · [GitHub : github.com/Benawll](https://github.com/Benawll)
 
 ## Profil
