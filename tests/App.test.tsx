@@ -97,7 +97,7 @@ describe('Portfolio App', () => {
     expect(
       await screen.findByRole('heading', {
         level: 1,
-        name: /Ingénierie Data/i,
+        name: /Ingénierie Logicielle/i,
       }),
     ).toBeInTheDocument();
 
@@ -155,7 +155,7 @@ describe('Portfolio App', () => {
 
     await screen.findByRole('heading', {
       level: 1,
-      name: /Ingénierie Data/i,
+      name: /Ingénierie Logicielle/i,
     });
 
     const enButton = screen.getByRole('button', { name: 'EN' });
@@ -167,7 +167,7 @@ describe('Portfolio App', () => {
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: /Data Engineering/i,
+        name: /Software, Data & Applied AI Engineering/i,
       }),
     ).toBeInTheDocument();
     expect(screen.getByText(/Background & Method/i)).toBeInTheDocument();
@@ -216,7 +216,7 @@ describe('Portfolio App', () => {
 
     await screen.findByRole('heading', {
       level: 1,
-      name: /Ingénierie Data/i,
+      name: /Ingénierie Logicielle/i,
     });
 
     expect(document.documentElement.dataset.theme).toBe('light');

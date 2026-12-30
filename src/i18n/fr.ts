@@ -1,8 +1,8 @@
 export const fr = {
   meta: {
-    title: 'Benjamin PEQUIN | Ingénieur Junior · Data, Full-Stack & IA',
+    title: 'Benjamin PEQUIN | Ingénieur Junior · Full-Stack, Data & IA',
     description:
-      'Portfolio de Benjamin PEQUIN, ingénieur informatique junior (Polytech Nantes · Umeå) : Data Engineering, Full-Stack Java/Angular, Python/AWS & IA.',
+      'Portfolio de Benjamin PEQUIN, ingénieur informatique junior (Polytech Nantes · Umeå) : Full-Stack Java/Angular, Data Engineering, Python/AWS & IA.',
   },
   nav: {
     approach: 'Méthode',
@@ -19,11 +19,11 @@ export const fr = {
     eyebrow:
       'Ingénieur informatique junior · Disponible immédiatement (Grand Ouest, Île-de-France & télétravail France)',
     sectionCounter: 'Polytech Nantes · Umeå University',
-    titleLine1: 'Ingénierie Data,',
-    titleLine2: 'Full-Stack &',
+    titleLine1: 'Ingénierie Logicielle,',
+    titleLine2: 'Data &',
     titleLine3: 'IA appliquée.',
     subtitle:
-      "Diplômé ingénieur informatique de Polytech Nantes (parcours DUT -> Ingénieur, semestre Erasmus IA en anglais à l'Université d'Umeå, Suède), avec 14 mois en entreprise (4 stages) : Full-Stack Java/Angular chez Sopra Steria et ENGIE Digital, Python/AWS/Data chez ENGIE Vianeo et PHP/MySQL chez Albearson. Je recherche un premier poste (CDI ou CDD) en Data Engineering, développement Full-Stack / Python ou IA appliquée : Grand Ouest, Île-de-France & télétravail France.",
+      "Diplômé ingénieur informatique de Polytech Nantes (parcours DUT → Ingénieur, semestre Erasmus IA en anglais à l'Université d'Umeå, Suède), avec 14 mois en entreprise (4 stages) : Full-Stack Java/Angular chez Sopra Steria et ENGIE Digital, Python/AWS/Data chez ENGIE Vianeo et PHP/MySQL chez Albearson. Je recherche un premier poste (CDI ou CDD) en Data Engineering, développement Full-Stack / Python ou IA appliquée : Grand Ouest, Île-de-France & télétravail France.",
     ctaExperience: 'Voir le parcours',
     ctaProjects: 'Explorer les projets',
     ctaCv: 'Télécharger le CV',

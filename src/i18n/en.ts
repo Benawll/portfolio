@@ -4,7 +4,7 @@ export const en: Translations = {
   meta: {
     title: 'Benjamin PEQUIN | Junior Software, Data & AI Engineer',
     description:
-      'Portfolio of Benjamin PEQUIN, Junior CS Engineer (Polytech Nantes · Umeå): Data Engineering, Full-Stack Java/Angular, Python/AWS & Applied AI.',
+      'Portfolio of Benjamin PEQUIN, Junior CS Engineer (Polytech Nantes · Umeå): Full-Stack Java/Angular, Data Engineering, Python/AWS & Applied AI.',
   },
   nav: {
     approach: 'Method',
@@ -21,11 +21,11 @@ export const en: Translations = {
     eyebrow:
       'Junior Software, Data & AI Engineer · Available immediately (Western France, Paris Region & Remote France)',
     sectionCounter: 'Polytech Nantes · Umeå University',
-    titleLine1: 'Data Engineering,',
-    titleLine2: 'Full-Stack &',
-    titleLine3: 'Applied AI.',
+    titleLine1: 'Software, Data &',
+    titleLine2: 'Applied AI',
+    titleLine3: 'Engineering.',
     subtitle:
-      'Computer Science Engineering graduate from Polytech Nantes (DUT -> M.Eng. track, AI Erasmus semester in English at Umeå University, Sweden), with 14 months in industry across 4 internships: Full-Stack Java/Angular at Sopra Steria and ENGIE Digital, Python/AWS/Data at ENGIE Vianeo, and PHP/MySQL at Albearson. Seeking a first permanent (CDI) or fixed-term (CDD) role in Data Engineering, Full-Stack / Python development, or Applied AI across Western France, Paris Region & Remote France.',
+      'Computer Science Engineering graduate from Polytech Nantes (DUT → M.Eng. track, AI Erasmus semester in English at Umeå University, Sweden), with 14 months in industry across 4 internships: Full-Stack Java/Angular at Sopra Steria and ENGIE Digital, Python/AWS/Data at ENGIE Vianeo, and PHP/MySQL at Albearson. Seeking a first permanent (CDI) or fixed-term (CDD) role in Data Engineering, Full-Stack / Python development, or Applied AI across Western France, Paris Region & Remote France.',
     ctaExperience: 'View background',
     ctaProjects: 'Explore projects',
     ctaCv: 'Download Resume',
