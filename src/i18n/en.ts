@@ -2,9 +2,9 @@ import type { Translations } from './fr';
 
 export const en: Translations = {
   meta: {
-    title: 'Benjamin PEQUIN | Junior Software, Data & AI Engineer',
+    title: 'Benjamin PÉQUIN | Junior Software, Data & AI Engineer',
     description:
-      'Portfolio of Benjamin PEQUIN, Junior CS Engineer (Polytech Nantes · Umeå): Full-Stack Java/Angular, Data Engineering, Python/AWS & Applied AI.',
+      'Portfolio of Benjamin PÉQUIN, Junior CS Engineer (Polytech Nantes · Umeå): Full-Stack Java/Angular, Data Engineering, Python/AWS & Applied AI.',
   },
   nav: {
     approach: 'Method',
@@ -157,7 +157,7 @@ export const en: Translations = {
       'La Chapelle-sur-Erdre (44) · Mobility: Western France, Paris Region & Remote France',
     contracts: 'CDI · CDD',
     footerRights:
-      'Benjamin PEQUIN | Junior Software, Data & AI Engineer · Western France, Paris Region & Remote France.',
+      'Benjamin PÉQUIN | Junior Software, Data & AI Engineer · Western France, Paris Region & Remote France.',
   },
   notFound: {
     code: '404',

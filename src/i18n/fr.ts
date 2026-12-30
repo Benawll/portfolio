@@ -1,8 +1,8 @@
 export const fr = {
   meta: {
-    title: 'Benjamin PEQUIN | Ingénieur Junior · Full-Stack, Data & IA',
+    title: 'Benjamin PÉQUIN | Ingénieur Junior · Full-Stack, Data & IA',
     description:
-      'Portfolio de Benjamin PEQUIN, ingénieur informatique junior (Polytech Nantes · Umeå) : Full-Stack Java/Angular, Data Engineering, Python/AWS & IA.',
+      'Portfolio de Benjamin PÉQUIN, ingénieur informatique junior (Polytech Nantes · Umeå) : Full-Stack Java/Angular, Data Engineering, Python/AWS & IA.',
   },
   nav: {
     approach: 'Méthode',
@@ -155,7 +155,7 @@ export const fr = {
       'La Chapelle-sur-Erdre (44) · Mobilité : Grand Ouest, Île-de-France & Télétravail France',
     contracts: 'CDI · CDD',
     footerRights:
-      'Benjamin PEQUIN | Ingénieur Informatique Junior · Grand Ouest, Île-de-France & télétravail France.',
+      'Benjamin PÉQUIN | Ingénieur Informatique Junior · Grand Ouest, Île-de-France & télétravail France.',
   },
   notFound: {
     code: '404',

@@ -1,4 +1,4 @@
-# Benjamin PEQUIN
+# Benjamin PÉQUIN
 
 **Ingénieur Informatique Junior | Full-Stack (Java/Angular, Python), Data \& IA Appliquée**
 La Chapelle-sur-Erdre (44) · Mobilité : Grand Ouest, Île-de-France \& Télétravail France

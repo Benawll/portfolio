@@ -264,7 +264,7 @@ for term in blacklist:
     if term.lower() in lower_text:
         errors.append(f"Blacklisted term found in PDF text: {term!r}")
 
-for required in ["Java", "Python", "GitLab CI", "Evidently AI", "benjamin-pequin-portfolio.vercel.app"]:
+for required in ["Benjamin PÉQUIN", "Java", "Python", "GitLab CI", "Evidently AI", "benjamin-pequin-portfolio.vercel.app"]:
     if required not in text:
         errors.append(f"Required token missing or corrupted in PDF text: {required!r}")
 
@@ -336,7 +336,7 @@ async function main() {
 <html lang="fr">
 <head>
 <meta charset="utf-8" />
-<title>Benjamin PEQUIN - CV</title>
+<title>Benjamin PÉQUIN - CV</title>
 <style>
   ${fontFaceCss}
   @page { size: A4; margin: 8.5mm 11mm; }

@@ -153,7 +153,7 @@ export function ContactSection() {
                 LinkedIn
               </span>
               <span className="font-display-editorial mt-1 block text-3xl text-fg transition-colors group-hover:text-accent">
-                Benjamin PEQUIN
+                {CANDIDATE_PROFILE.fullName}
               </span>
             </div>
             <ArrowUpRight

@@ -258,7 +258,7 @@ export const SKILLS: SkillItem[] = [
 ];
 
 export const CANDIDATE_PROFILE = {
-  fullName: 'Benjamin PEQUIN',
+  fullName: 'Benjamin PÉQUIN',
   monogram: 'B.P',
   email: 'pequinb@gmail.com',
   githubUrl: 'https://github.com/Benawll',

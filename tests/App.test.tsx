@@ -144,6 +144,8 @@ describe('Portfolio App', () => {
     }
 
     const bodyText = document.body.textContent ?? '';
+    expect(screen.getAllByText(/Benjamin PÉQUIN/).length).toBeGreaterThanOrEqual(3);
+    expect(bodyText).not.toContain('Benjamin PEQUIN');
     for (const pattern of BLACKLIST) {
       expect(bodyText).not.toMatch(pattern);
     }
@@ -197,6 +199,8 @@ describe('Portfolio App', () => {
     }
 
     const enBodyText = document.body.textContent ?? '';
+    expect(screen.getAllByText(/Benjamin PÉQUIN/).length).toBeGreaterThanOrEqual(3);
+    expect(enBodyText).not.toContain('Benjamin PEQUIN');
     for (const pattern of BLACKLIST) {
       expect(enBodyText).not.toMatch(pattern);
     }

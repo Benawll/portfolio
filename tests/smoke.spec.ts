@@ -112,6 +112,14 @@ async function runDesktopCheck() {
 
     // Verify no Freelance wording and new positioning renders in FR & EN
     const frText = await page.evaluate(() => document.body.innerText);
+    assert(
+      frText.includes('Benjamin PÉQUIN'),
+      'Missing "Benjamin PÉQUIN" in FR DOM',
+    );
+    assert(
+      !frText.includes('Benjamin PEQUIN'),
+      'Found unaccented "Benjamin PEQUIN" in FR DOM',
+    );
     assert(!/freelance/i.test(frText), 'Found forbidden "Freelance" in FR DOM');
     assert(
       frText.includes('14 mois en entreprise'),
@@ -126,6 +134,14 @@ async function runDesktopCheck() {
     await page.getByRole('button', { name: 'EN', exact: true }).click();
     await page.waitForTimeout(150);
     const enText = await page.evaluate(() => document.body.innerText);
+    assert(
+      enText.includes('Benjamin PÉQUIN'),
+      'Missing "Benjamin PÉQUIN" in EN DOM',
+    );
+    assert(
+      !enText.includes('Benjamin PEQUIN'),
+      'Found unaccented "Benjamin PEQUIN" in EN DOM',
+    );
     assert(!/freelance/i.test(enText), 'Found forbidden "Freelance" in EN DOM');
     assert(
       enText.includes('Background & Method'),
